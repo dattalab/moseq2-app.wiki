@@ -1,5 +1,43 @@
-Finally we have some PC coefficients and scores and a model fit.  Let's say your directory now looks like this,
+Finally we have some PC coefficients and scores and a model fit. 
 
+## Jupyter Notebook Instructions
+
+Assume a dataset with 48 sessions as the input to the follow notebook cells.
+
+The notebook offers cells that can read and display the index file contents in a user-friendly format:
+
+[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/check_groups.png]]
+
+You can then specify groups by identifying the substring within the SessionName or SubjectName:
+
+[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/add_group_by_session.png]]
+
+Assuming that you already aggregated all of your extraction results, you can graph the scalar summary from the contents of your index file:
+
+[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/compute_scalars_example.png]]
+
+[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/example_scalars_summary.png]]
+
+To plot group-based position heatmaps, run plotting cell located directly under the scalar summary to produce:
+
+[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/example_group_heatmaps.png]]
+
+To plot syllable usages, run the following cell with these default parameters:
+
+[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/usage_plot_example.png]]
+
+To plot syllable speeds,
+
+[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/syll_speed_plot_example.png]]
+
+Finally, transition graphs,
+
+[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/transition_plot_example.png]]
+[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/example_transition.png]] 
+
+## CLI Instructions
+
+Let's say your directory now looks like this,
 ```bash
 .
 ├── _pca
@@ -45,7 +83,7 @@ Finally we have some PC coefficients and scores and a model fit.  Let's say your
 Let's make an index file which will tell MoSeq2 where to find the extractions and the PCA results,
 
 ```bash
-moseq2-viz generate-index 
+moseq2-extract generate-index 
 ```
 
 If you used a custom filename, you can pass this as an option to `generate-index` (use `--help` to figure out which options to use here).  Now we can make some crowd movies,
@@ -107,7 +145,7 @@ files:
 pca_path: _pca/pca_scores.h5
 ```
 
-Here, the metadata for each session, stored in `metadata.json`, comes in handy, since this is loaded into the `metadata` field for each file, which is now assigned a unique key (so if you move your data around we can keep track of it).  Say you have recorded two sessions from two mice, each from a separate treatment group, which we'll call `group1 and `group2`.  You can use `moseq2-viz add-group` to specify groups in the index.  
+Here, the metadata for each session, stored in `metadata.json`, comes in handy, since this is loaded into the `metadata` field for each file, which is now assigned a unique key (so if you move your data around we can keep track of it).  Say you have recorded two sessions from two mice, each from a separate treatment group, which we'll call `group1` and `group2`.  You can use `moseq2-viz add-group` to specify groups in the index.  
 
 ```bash
 moseq2-viz add-group -k SubjectName -v "mouse1" -g group1 moseq2-index.yaml
@@ -131,10 +169,28 @@ With the groups specified we can visualize things a few different ways. First, w
 moseq2-viz plot-usages moseq2-index.yaml my_model.p --group group1 --group group2
 ```
 
+To plot the average centroid speed of the rodent for each syllable,
+
+```bash
+moseq2-viz plot-syllable-speeds moseq2-index.yaml my_model.p --group group1 --group group2
+```
+
 Next we can visualize what we call `scalars` such as velocity and average height,
 
 ```bash
 moseq2-viz plot-scalar-summary moseq2-index.yaml
+```
+
+To visualize the position density heatmaps per group,
+
+```bash
+moseq2-viz plot-group-position-heatmaps moseq2-index.yaml
+```
+
+To visualize the position density heatmaps per sessions,
+
+```bash
+moseq2-viz plot-verbose-position-heatmaps moseq2-index.yaml
 ```
 
 You don't need to specify groups or a model here, by default each group is shown separately. Finally, we can visualize the transition graphs and their differences,
