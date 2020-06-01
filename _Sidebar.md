@@ -1,0 +1,23 @@
+* **[Home](https://github.com/dattalab/moseq2-app/wiki/)**
+* **[Changelog](https://github.com/dattalab/moseq2-app/wiki/Changelog)**
+* **[Roadmap](https://github.com/dattalab/moseq2-app/wiki/Roadmap)**
+* **[Setup](https://github.com/dattalab/moseq2-app/wiki/Setup)**
+  * [Bill of materials](https://github.com/dattalab/moseq2-app/wiki/Setup:-bill-of-materials)
+  * [MoSeq2 cage](https://github.com/dattalab/moseq2-app/wiki/Setup:-moseq2-cage)
+  * [Bucket preparation](https://github.com/dattalab/moseq2-app/wiki/Setup:-moseq2-bucket)
+  * [System requirements](https://github.com/dattalab/moseq2-app/wiki/Setup:-system-requirements)
+  * [Acquisition software](https://github.com/dattalab/moseq2-app/wiki/Setup:-acquisition-software)
+  * [MoSeq2 pipeline](https://github.com/dattalab/moseq2-app/wiki/Setup:-moseq2-pipeline)
+* **[Acquiring data](https://github.com/dattalab/moseq2-app/wiki/Acquisition)**
+* **[Analyzing data](https://github.com/dattalab/moseq2-app/wiki/Analysis)**
+  * [Extracting and aligning data](https://github.com/dattalab/moseq2-app/wiki/Analysis:-extraction)
+  * [Running PCA on extracted data](https://github.com/dattalab/moseq2-app/wiki/Analysis:-pca)
+  * [Computing model-free changepoints](https://github.com/dattalab/moseq2-app/wiki/Analysis:-changepoints)
+  * [Modeling the data](https://github.com/dattalab/moseq2-app/wiki/Analysis:-modeling)
+  * [Running model parameter scans](https://github.com/dattalab/moseq2-app/wiki/Batch-mode:-running-scaling-up-extractions-and-modeling)
+  * [Visualizing the results](https://github.com/dattalab/moseq2-app/wiki/Analysis:-visualization)
+  * [Statistical testing](https://github.com/dattalab/moseq2-app/wiki/Syllable-statistical-testing)
+* **[Troubleshooting](https://github.com/dattalab/moseq2-app/wiki/Troubleshooting)**
+  * [Hardware](http://github.com/dattalab/moseq2-app/wiki/Troubleshooting:-hardware)
+  * [Acquisition software](http://github.com/dattalab/moseq2-app/wiki/Troubleshooting:-acquisition)
+  * [Analysis pipeline](http://github.com/dattalab/moseq2-app/wiki/Troubleshooting:-analysis)
