@@ -1,0 +1,6 @@
+1. [Bill of materials/parts list](https://github.com/dattalab/moseq2-app/wiki/Setup:-bill-of-materials)
+1. [Building the cage for depth recording](https://github.com/dattalab/moseq2-app/wiki/Setup:-moseq2-cage)
+1. [Preparation and maintenance of the bucket](https://github.com/dattalab/moseq2-app/wiki/Setup:-moseq2-bucket)
+1. [PC requirements for acquisition software](https://github.com/dattalab/moseq2-app/wiki/Setup:-system-requirements)
+1. [Installing the acquisition software](https://github.com/dattalab/moseq2-app/wiki/Setup:-acquisition-software)
+1. [Installing the MoSeq2 pipeline](https://github.com/dattalab/moseq2-app/wiki/Setup:-moseq2-pipeline)
