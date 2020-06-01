@@ -1,0 +1,72 @@
+So now that you've extracted some data, trained up the PC coefficients and computed the PC scores, let's model the data with AR-HMM.  If you're one directory up from a couple of extractions along with the PCA results, your directory structure might look like this,
+
+```bash
+.
+├── _pca
+│   ├── changepoints.h5
+│   ├── changepoints_dist.pdf
+│   ├── changepoints_dist.png
+│   ├── pca.h5
+│   ├── pca.yaml
+│   ├── pca_components.pdf
+│   ├── pca_components.png
+│   ├── pca_scores.h5
+│   ├── pca_scree.pdf
+│   └── pca_scree.png
+├── session_20180503101758
+│   ├── depth.dat
+│   ├── depth_ts.txt
+│   ├── metadata.json
+│   ├── proc
+│   │   ├── bground.tiff
+│   │   ├── first_frame.tiff
+│   │   ├── results_00.h5
+│   │   ├── results_00.mp4
+│   │   ├── results_00.yaml
+│   │   └── roi_00.tiff
+│   ├── rgb.mp4
+│   └── rgb_ts.txt
+└── session_20180503112433
+    ├── depth.dat
+    ├── depth_ts.txt
+    ├── metadata.json
+    ├── proc
+    │   ├── bground.tiff
+    │   ├── first_frame.tiff
+    │   ├── results_00.h5
+    │   ├── results_00.mp4
+    │   ├── results_00.yaml
+    │   └── roi_00.tiff
+    ├── rgb.mp4
+    └── rgb_ts.txt
+```
+## Jupyter Instructions
+Adjust any of the parameters to control the model fitting, and run the cell. 
+
+[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/learn_model_screenshot.png]]
+
+## CLI Instructions
+
+Run the following to fit an AR-HMM to the PC scores,
+
+```bash
+moseq2-model learn-model _pca/pca_scores.h5 my_model.p
+```
+
+The arguments arguments specify where to find the PC scores and where to store the results, which in this case is a pickle file `my_model.p`.  When the model is done fitting, your results will be stored there.
+
+**The most important free parameter is kappa, which we typically set to the total number of frames in the dataset**. That is, if you are modeling 2.5e6 frames,
+
+```bash
+moseq2-model learn-model --kappa 2.5e6 _pca/pca_scores.h5 my_model.p
+```
+
+__Note that the model results have -5 prepended to the actual labels to account for the number of lags in the model.  Thus, if you set `nlags` to `3`, and your data has 5 frames, you should see the following,__
+
+```python
+import joblib
+results = joblib.load('my_model.p')
+print(results['labels'])
+
+[-5, -5, -5, 0, 0, 48, 57, 57, 57, 7, 7, 7, 7] 
+```
