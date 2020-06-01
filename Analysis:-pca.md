@@ -30,6 +30,71 @@ Let's say you have extracted two sessions and you want to first compute the PC c
     └── rgb_ts.txt
 ```
 
+## Jupyter Instructions
+
+Train the PCA:
+
+[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/train_pca_cell.png]]
+
+Once complete, a new directory titled `_pca` will be created containing all your PCA data.
+```
+.
+├── _pca/ **
+├   ├── pca.h5 ** # pca model compressed file
+├   ├── pca.yaml  ** # pca model YAML metadata file
+├   ├── pca_components.png **
+├   └── pca_scree.png **
+├── aggregate_results/
+├── config.yaml
+├── moseq2-index.yaml
+├── session_1/
+└── session_2/
+
+```
+
+Compute the PCA Scores:
+
+[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/apply_pca_cell.png]]
+
+Once complete, you will have a pca_scores file saved in your pca directory. (Example shown below)
+```
+.
+├── _pca/
+├   ├── pca.h5
+├   ├── pca.yaml
+├   ├── pca_scores.h5  ** # scores file
+├   ├── pca_components.png
+├   └── pca_scree.png
+├── aggregate_results/
+├── config.yaml
+├── moseq2-index.yaml
+├── session_1/
+└── session_2/
+
+```
+
+Compute the Model-Free Changepoints:
+
+[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/compute_cp_cell.png]]
+
+The changepoints plot will be generated and saved in the pca directory (example below).
+
+```
+.
+├── _pca/ 
+├   ├── pca.h5
+├   ├── pca_scores.h5
+├   ...
+├   └── changepoints_dist.png **
+├── aggregate_results/ 
+├── config.yaml
+├── moseq2-index.yaml
+├── session_1/
+└── session_2/
+```
+
+## CLI Instructions
+
 `moseq2-pca` will recursively search for `results.h5` files, so you can organize your directories however you like, as long as you are at least one directory up from the extractions.  To compute the PC coefficients run,
 
 `moseq2-pca train-pca`
