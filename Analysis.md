@@ -7,6 +7,8 @@
 
 <br><br>
 
-Example Jupyter notebooks can be found [here](https://github.com/dattalab/moseq2-app/tree/master/notebooks).
+The Jupyter Notebook to run the full pipeline can be found [here](https://github.com/dattalab/moseq2-app/tree/release).
+
+**Link to a complete test dataset will be posted shortly...**
 
 **Note that if you are looking for example datasets, an example of a good recording can be found [here](https://storage.googleapis.com/moseq2-examples/good-session.tar.gz), and a bad example recording can be found [here](https://storage.googleapis.com/moseq2-examples/bad-session.tar.gz).**
