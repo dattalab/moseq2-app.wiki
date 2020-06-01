@@ -12,6 +12,38 @@ Let's say you have a folder of raw data (unzip it if you made a tarball during a
 └── rgb_ts.txt
 ```
 
+## Jupyter Instructions
+
+First, test if your ROI parameters are correct (try the default parameters first):
+
+[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/roi_screenshot.png]]
+
+Display your result by running the next cell:
+
+[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/roi_preview_screenshot.png]]
+
+If the ROIs look good, you can now test your extraction parameters:
+
+[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/extract_test_screenshot.png]]
+
+Your sample extraction should look something (roughly) like this:
+
+[[https://github.com/dattalab/moseq2-docs/blob/master/media/videos/good_session_k2.gif]]
+
+If either the ROI or Extract steps do not go as expected, consult their respective pathology tables located directly below the preview cells. 
+
+[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/pathology_screenshot.png]]
+
+If the extraction looks satisfactory, you may proceed to next cell the extract all (or some) of your data using your configured parameters.
+
+[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/extract_all_screenshot.png]]
+
+Finally, aggregate the results of all the extracted sessions into a single folder, and generate an index file containing metadata about all the extracted sessions.
+
+[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/aggregate_screenshot.png]]
+
+## CLI Instructions
+
 Extraction and alignment of the mouse from raw depth videos is done using the [MoSeq2-extract library](https://github.com/dattalab/moseq2-extract). Most usage patterns are available via passing `--help` on the command line.  To see the available command,
 
 ```sh
@@ -132,6 +164,8 @@ chmod a+x batch_command.sh
 This ensures the file has the appropriate permissions and then executes the file as a command.  Slurm should report that jobs have been submitted.
 
 
-### Flip classification
+## Train a New Flip Classifier
+
+If your input data is not compatible with any of the currently available flip-classifiers, it is recommended that you train your own flip classifier using the following provided Jupyter Notebook.
 
 A Jupyter notebook detailing how to train a flip classifier can be found [here](https://github.com/dattalab/moseq2-docs/blob/master/notebooks/training_a_flip_classifier.ipynb)
