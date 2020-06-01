@@ -73,26 +73,6 @@ Once complete, you will have a pca_scores file saved in your pca directory. (Exa
 
 ```
 
-Compute the Model-Free Changepoints:
-
-[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/compute_cp_cell.png]]
-
-The changepoints plot will be generated and saved in the pca directory (example below).
-
-```
-.
-├── _pca/ 
-├   ├── pca.h5
-├   ├── pca_scores.h5
-├   ...
-├   └── changepoints_dist.png **
-├── aggregate_results/ 
-├── config.yaml
-├── moseq2-index.yaml
-├── session_1/
-└── session_2/
-```
-
 ## CLI Instructions
 
 `moseq2-pca` will recursively search for `results.h5` files, so you can organize your directories however you like, as long as you are at least one directory up from the extractions.  To compute the PC coefficients run,
