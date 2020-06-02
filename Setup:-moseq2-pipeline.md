@@ -53,7 +53,7 @@ conda install -c conda-forge ffmpeg
 To check if you have gcc-7/g++-7 is installed, run this command: `which gcc-7`.
 You should expect to see an outputted path to your gcc-7 installation, like this: `/usr/local/bin/gcc-7`
 
-If gcc-7/g++-7 cannot be found, then follow these steps to install them for your respective OS:
+If gcc-7/g++-7 cannot be found, then follow these steps to install them for your respective OS, otherwise only run the last step to set them as default:
 
 For MacOS/Linux:
  - You can use [brew](https://brew.sh/) to install gcc by running these commands:
