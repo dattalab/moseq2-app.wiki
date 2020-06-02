@@ -75,3 +75,6 @@ raw_frames = reshape(fread(fid, (width * height) * frames_to_read, '*int16'), [w
 
 **Q: While trying to install moseq2-model I get an error about no option `--process-dependency-links`, what's the deal?**   
 *A: We're aware of this issue, pip version 19 broke dependency links, and we've issued a patch to fix this. In the meantime you can simply downgrade pip by issues, `pip install "pip<19"` and trying to reinstall moseq2-model with `--process-dependency-links`.* 
+
+<br><br>
+Additional troubleshooting information can be found in the [Jupyter Notebook](https://github.com/dattalab/moseq2-app/blob/release/MoSeq2-Notebook.ipynb).
