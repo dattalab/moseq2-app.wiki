@@ -181,7 +181,7 @@ Next we can visualize what we call `scalars` such as velocity and average height
 moseq2-viz plot-scalar-summary moseq2-index.yaml
 ```
 
-To visualize the position density heatmaps per group,
+To visualize the average position density heatmaps per group,
 
 ```bash
 moseq2-viz plot-group-position-heatmaps moseq2-index.yaml
