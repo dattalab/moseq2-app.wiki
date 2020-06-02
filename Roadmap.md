@@ -6,6 +6,7 @@
 - [ ] Additional visualization functionalities to match all previously published MoSeq papers.
 - [ ] Automatic detection and support for different camera inputs during extraction step.
 - [ ] Optimized Dask use for big data processing steps.
+- [ ] Additional model validation capabilities in the Jupyter Notebook. 
 
 ## v0.2.0
 
