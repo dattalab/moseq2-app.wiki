@@ -6,34 +6,34 @@ Assume a dataset with 48 sessions as the input to the follow notebook cells.
 
 The notebook offers cells that can read and display the index file contents in a user-friendly format:
 
-[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/check_groups.png]]
+[[https://github.com/dattalab/moseq2-app/blob/release/media/check_groups.png]]
 
 You can then specify groups by identifying the substring within the SessionName or SubjectName:
 
-[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/add_group_by_session.png]]
+[[https://github.com/dattalab/moseq2-app/blob/release/media/add_group_by_session.png]]
 
 Assuming that you already aggregated all of your extraction results, you can graph the scalar summary from the contents of your index file:
 
-[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/compute_scalars_example.png]]
+[[https://github.com/dattalab/moseq2-app/blob/release/media/compute_scalars_example.png]]
 
-[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/example_scalars_summary.png]]
+[[https://github.com/dattalab/moseq2-app/blob/release/media/example_scalars_summary.png]]
 
 To plot group-based position heatmaps, run plotting cell located directly under the scalar summary to produce:
 
-[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/example_group_heatmaps.png]]
+[[https://github.com/dattalab/moseq2-app/blob/release/media/example_group_heatmaps.png]]
 
 To plot syllable usages, run the following cell with these default parameters:
 
-[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/usage_plot_example.png]]
+[[https://github.com/dattalab/moseq2-app/blob/release/media/usage_plot_example.png]]
 
 To plot syllable speeds,
 
-[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/syll_speed_plot_example.png]]
+[[https://github.com/dattalab/moseq2-app/blob/release/media/syll_speed_plot_example.png]]
 
 Finally, transition graphs,
 
-[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/transition_plot_example.png]]
-[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/example_transition.png]] 
+[[https://github.com/dattalab/moseq2-app/blob/release/media/transition_plot_example.png]]
+[[https://github.com/dattalab/moseq2-app/blob/release/media/example_transition.png]] 
 
 ## CLI Instructions
 
