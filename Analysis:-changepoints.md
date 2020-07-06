@@ -39,7 +39,7 @@ Model-free changepoints, which are used to compare with your model fits, are com
 ```
 ## Jupyter Instructions
 
-[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/compute_cp_cell.png]]
+[[https://github.com/dattalab/moseq2-app/blob/release/media/compute_cp_cell.png]]
 
 The changepoints plot will be generated and saved in the pca directory (example below).
 
