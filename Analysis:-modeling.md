@@ -43,7 +43,7 @@ So now that you've extracted some data, trained up the PC coefficients and compu
 ## Jupyter Instructions
 Adjust any of the parameters to control the model fitting, and run the cell. 
 
-[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/learn_model_screenshot.png]]
+[[https://github.com/dattalab/moseq2-app/blob/release/media/learn_model_screenshot.png]]
 
 ## CLI Instructions
 
