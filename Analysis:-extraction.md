@@ -16,15 +16,15 @@ Let's say you have a folder of raw data (unzip it if you made a tarball during a
 
 First, test if your ROI parameters are correct (try the default parameters first):
 
-[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/roi_screenshot.png]]
+[[https://github.com/dattalab/moseq2-app/blob/release/media/roi_screenshot.png]]
 
 Display your result by running the next cell:
 
-[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/roi_preview_screenshot.png]]
+[[https://github.com/dattalab/moseq2-app/blob/release/media/roi_preview_screenshot.png]]
 
 If the ROIs look good, you can now test your extraction parameters:
 
-[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/extract_test_screenshot.png]]
+[[https://github.com/dattalab/moseq2-app/blob/release/media/extract_test_screenshot.png]]
 
 Your sample extraction should look something (roughly) like this:
 
@@ -32,15 +32,15 @@ Your sample extraction should look something (roughly) like this:
 
 If either the ROI or Extract steps do not go as expected, consult their respective pathology tables located directly below the preview cells. 
 
-[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/pathology_screenshot.png]]
+[[https://github.com/dattalab/moseq2-app/blob/release/media/pathology_screenshot.png]]
 
 If the extraction looks satisfactory, you may proceed to next cell the extract all (or some) of your data using your configured parameters.
 
-[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/extract_all_screenshot.png]]
+[[https://github.com/dattalab/moseq2-app/blob/release/media/extract_all_screenshot.png]]
 
 Finally, aggregate the results of all the extracted sessions into a single folder, and generate an index file containing metadata about all the extracted sessions.
 
-[[https://github.com/dattalab/moseq2-app/blob/feat-refactor/media/aggregate_screenshot.png]]
+[[https://github.com/dattalab/moseq2-app/blob/release/media/aggregate_screenshot.png]]
 
 ## CLI Instructions
 
