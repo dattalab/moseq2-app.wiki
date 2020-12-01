@@ -10,13 +10,14 @@ This wiki contains documentation, for how to set up hardware, how to acquire dat
 <br>
 
 
-Released 2020-06-01.
+Released 11/30/2020.
 
 Latest versions:
- - `moseq2-extract==0.5.0`
- - `moseq2-pca==0.3.0`
- - `moseq2-model==0.4.0`
- - `moseq2-viz==0.3.0`
+ - `moseq2-extract==0.7.0`
+ - `moseq2-pca==0.4.0`
+ - `moseq2-model==0.5.0`
+ - `moseq2-viz==0.5.0`
+ - `moseq2-app==0.2.0`
 
 <br><br><br><br><br><br><br><br>
 
