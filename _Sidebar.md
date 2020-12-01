@@ -16,7 +16,6 @@
   * [Modeling the data](https://github.com/dattalab/moseq2-app/wiki/Analysis:-modeling)
   * [Running model parameter scans](https://github.com/dattalab/moseq2-app/wiki/Batch-mode:-running-scaling-up-extractions-and-modeling)
   * [Visualizing the results](https://github.com/dattalab/moseq2-app/wiki/Analysis:-visualization)
-  * [Statistical testing](https://github.com/dattalab/moseq2-app/wiki/Syllable-statistical-testing)
 * **[Troubleshooting](https://github.com/dattalab/moseq2-app/wiki/Troubleshooting)**
   * [Hardware](http://github.com/dattalab/moseq2-app/wiki/Troubleshooting:-hardware)
   * [Acquisition software](http://github.com/dattalab/moseq2-app/wiki/Troubleshooting:-acquisition)
