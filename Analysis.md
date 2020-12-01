@@ -3,7 +3,6 @@
 1. [Computing model-free changepoints](http://github.com/dattalab/moseq2-app/wiki/Analysis:-changepoints)
 1. [Modeling the data with an AR-HMM](http://github.com/dattalab/moseq2-app/wiki/Analysis:-modeling)
 1. [Visualizing the results](http://github.com/dattalab/moseq2-app/wiki/Analysis:-visualization)
-1. [Statistical testing](https://github.com/dattalab/moseq2-app/wiki/Syllable-statistical-testing)
 
 <br>
 
