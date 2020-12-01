@@ -1,5 +1,7 @@
 Start `kinect2-nidaq`. 
 
+__Important Note: Ensure that your depth cameras are parallel to the bucket floor, and that the buckets are flat in the cage shells.__ Environmentally attributed angles can increase the potential for extraction errors/anomalies down the line.
+
 First, make sure you can stream frames correctly,  tick the `PREVIEW MODE` box and click `START SESSION`.  You should see RGB and depth frames over on the **PREVIEW** tab.
 
 [[https://github.com/dattalab/moseq2-docs/blob/master/media/images/kinect2-nidaq/kinect2_nidaq2.PNG]]
