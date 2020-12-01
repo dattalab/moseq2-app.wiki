@@ -1,6 +1,6 @@
-Finally we have some PC coefficients and scores and a model fit. 
-
 ## Jupyter Notebook Instructions
+
+View the [Interactive Model Results Notebook](https://github.com/dattalab/moseq2-app/blob/release/Model-Results-Extension.ipynb) for a full suite of interactive model results visualization and exploration tools.
 
 ## CLI Instructions
 
@@ -56,11 +56,13 @@ moseq2-extract generate-index
 If you used a custom filename, you can pass this as an option to `generate-index` (use `--help` to figure out which options to use here).  Now we can make some crowd movies,
 
 ```bash
-moseq2-viz make-crowd-movies moseq2-index.yaml my_model.p # generates 40 crowd movies
+# generates 40 crowd movies
+moseq2-viz make-crowd-movies moseq2-index.yaml my_model.p 
 ```
 
 ```bash
-moseq2-viz make-crowd-movies moseq2-index.yaml my_model.p --specific-syllable 1 # generates 1 crowd movie of syllable "1"
+# generates 1 crowd movie of syllable "1"
+moseq2-viz make-crowd-movies moseq2-index.yaml my_model.p --specific-syllable 1 
 ```
 
 ```bash
