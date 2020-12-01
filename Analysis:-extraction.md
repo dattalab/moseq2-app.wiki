@@ -42,6 +42,9 @@ Finally, aggregate the results of all the extracted sessions into a single folde
 
 [[https://github.com/dattalab/moseq2-app/blob/release/media/aggregate_screenshot.png]]
 
+## Check All Session Protocol
+
+
 ## CLI Instructions
 
 Extraction and alignment of the mouse from raw depth videos is done using the [MoSeq2-extract library](https://github.com/dattalab/moseq2-extract). Most usage patterns are available via passing `--help` on the command line.  To see the available command,
