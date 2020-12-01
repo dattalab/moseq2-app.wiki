@@ -12,37 +12,32 @@ Let's say you have a folder of raw data (unzip it if you made a tarball during a
 └── rgb_ts.txt
 ```
 
-## Jupyter Instructions
+## Jupyter Overview
 
-First, test if your ROI parameters are correct (try the default parameters first):
+### ROI Detection GUI
 
-[[https://github.com/dattalab/moseq2-app/blob/release/media/roi_screenshot.png]]
+The Interactive ROI Detection Tool can be used to find the appropriate parameters to correctly extract your entire dataset. The tool will automatically detect the appropriate depths to capture, detect the ROI, and test the flip classifier on a cropped frame, giving a workable baseline to fine-tune certain filtering or height parameters.  
 
-Display your result by running the next cell:
+This tool can be useful to diagnose certain extraction anomalies, properly remove any noise or wall reflections, indicate min and max rodent heights to capture, filtering out tails or cables, etc. 
 
-[[https://github.com/dattalab/moseq2-app/blob/release/media/roi_preview_screenshot.png]]
+## Check All Session Protocol
 
-If the ROIs look good, you can now test your extraction parameters:
+Upon running `Check All Sessions`, the following checks will occur:
+ - The ROI for each session will be computed (if it wasn't already) using the set of configuration parameters. I.e. the current values of all the displayed widgets.
+ - The number of pixels within each captured ROI will be counted and compared with the latest passing baseline ROI. (If no ROI is considered passing prior to running the command, all the sessions will be compared to the first one).
+Note: If not all the sessions pass, you can navigate to the failing session(s) and fine tune their specific parameters to match the other cases. __Ensure to save the parameters after setting a different/unique parameter set to an individual session.__ This way the `session_config.yaml` will used to extract each session with its respective set parameters.
 
-[[https://github.com/dattalab/moseq2-app/blob/release/media/extract_test_screenshot.png]]
-
-Your sample extraction should look something (roughly) like this:
-
-[[https://github.com/dattalab/moseq2-docs/blob/master/media/videos/good_session_k2.gif]]
-
-If either the ROI or Extract steps do not go as expected, consult their respective pathology tables located directly below the preview cells. 
-
-[[https://github.com/dattalab/moseq2-app/blob/release/media/pathology_screenshot.png]]
+### Extract All Sessions
 
 If the extraction looks satisfactory, you may proceed to next cell the extract all (or some) of your data using your configured parameters.
 
 [[https://github.com/dattalab/moseq2-app/blob/release/media/extract_all_screenshot.png]]
 
+### Aggregate Results and Generate Index File
+
 Finally, aggregate the results of all the extracted sessions into a single folder, and generate an index file containing metadata about all the extracted sessions.
 
 [[https://github.com/dattalab/moseq2-app/blob/release/media/aggregate_screenshot.png]]
-
-## Check All Session Protocol
 
 
 ## CLI Instructions
@@ -164,6 +159,13 @@ chmod a+x batch_command.sh
 ./batch_command.sh
 ```
 
+Or to serially extract all of your data via the CLI:
+```
+moseq2-extract batch-extract [OPTIONS] INPUT_FOLDER
+# To view the full list of available options, run:
+moseq2-extract batch-extract --help
+```
+
 This ensures the file has the appropriate permissions and then executes the file as a command.  Slurm should report that jobs have been submitted.
 
 
@@ -171,4 +173,4 @@ This ensures the file has the appropriate permissions and then executes the file
 
 If your input data is not compatible with any of the currently available flip-classifiers, it is recommended that you train your own flip classifier using the following provided Jupyter Notebook.
 
-A Jupyter notebook detailing how to train a flip classifier can be found [here](https://github.com/dattalab/moseq2-docs/blob/master/notebooks/training_a_flip_classifier.ipynb)
+The latest interactive Jupyter Notebook streamlining the flip classifier can be found [here]()
