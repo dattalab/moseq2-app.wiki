@@ -158,7 +158,6 @@ moseq2-extract extract --help
 
 To check the installed version, run:
 ```sh
-moseq2-app --version # 0.2.0
 moseq2-extract --version # 0.7.0
 moseq2-pca --version # 0.4.0
 moseq2-model --version # 0.5.0
