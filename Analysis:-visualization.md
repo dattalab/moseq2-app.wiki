@@ -2,39 +2,6 @@ Finally we have some PC coefficients and scores and a model fit.
 
 ## Jupyter Notebook Instructions
 
-Assume a dataset with 48 sessions as the input to the follow notebook cells.
-
-The notebook offers cells that can read and display the index file contents in a user-friendly format:
-
-[[https://github.com/dattalab/moseq2-app/blob/release/media/check_groups.png]]
-
-You can then specify groups by identifying the substring within the SessionName or SubjectName:
-
-[[https://github.com/dattalab/moseq2-app/blob/release/media/add_group_by_session.png]]
-
-Assuming that you already aggregated all of your extraction results, you can graph the scalar summary from the contents of your index file:
-
-[[https://github.com/dattalab/moseq2-app/blob/release/media/compute_scalars_example.png]]
-
-[[https://github.com/dattalab/moseq2-app/blob/release/media/example_scalars_summary.png]]
-
-To plot group-based position heatmaps, run plotting cell located directly under the scalar summary to produce:
-
-[[https://github.com/dattalab/moseq2-app/blob/release/media/example_group_heatmaps.png]]
-
-To plot syllable usages, run the following cell with these default parameters:
-
-[[https://github.com/dattalab/moseq2-app/blob/release/media/usage_plot_example.png]]
-
-To plot syllable speeds,
-
-[[https://github.com/dattalab/moseq2-app/blob/release/media/syll_speed_plot_example.png]]
-
-Finally, transition graphs,
-
-[[https://github.com/dattalab/moseq2-app/blob/release/media/transition_plot_example.png]]
-[[https://github.com/dattalab/moseq2-app/blob/release/media/example_transition.png]] 
-
 ## CLI Instructions
 
 Let's say your directory now looks like this,
@@ -89,13 +56,32 @@ moseq2-extract generate-index
 If you used a custom filename, you can pass this as an option to `generate-index` (use `--help` to figure out which options to use here).  Now we can make some crowd movies,
 
 ```bash
-moseq2-viz make-crowd-movies moseq2-index.yaml my_model.p
+moseq2-viz make-crowd-movies moseq2-index.yaml my_model.p # generates 40 crowd movies
+```
+
+```bash
+moseq2-viz make-crowd-movies moseq2-index.yaml my_model.p --specific-syllable 1 # generates 1 crowd movie of syllable "1"
+```
+
+```bash
+# generates N crowd movies of syllable "1" with examples from sessions within a given group. For N = number of groups.
+moseq2-viz make-crowd-movies moseq2-index.yaml my_model.p -separate-by groups --specific-syllable 1
+```
+
+```bash
+# generates N crowd movies of syllable "1" with examples from specified sessions. For N = number of given session names.
+moseq2-viz make-crowd-movies moseq2-index.yaml my_model.p -separate-by sessions -s session1 -s session2 --specific-syllable 1
 ```
 
 This will then generate crowd movies for your fit model.  To look at the usages,
 
 ```bash
-moseq2-viz plot-usages moseq2-index.yaml my_model.p
+moseq2-viz plot-stats moseq2-index.yaml my_model.p --stat usage
+```
+
+```bash
+# plot stat difference between 2 groups
+moseq2-viz plot-stats moseq2-index.yaml my_model.p --stat usage -o difference --ctrl-group group1 --exp-group group2
 ```
 
 If you want to plot multiple groups, first you need to specify the groups in your index file.  If you haven't specified any groups the contents might look like this,
@@ -166,13 +152,13 @@ moseq2-viz add-group -k SubjectName -v "mouse3" -v "mouse4" -v "mouse8" -v "mous
 With the groups specified we can visualize things a few different ways. First, we can plot the syllable usages for each group (average and bootstrap confidence interval shown on a per session basis, i.e. one sample is one session),
 
 ```bash
-moseq2-viz plot-usages moseq2-index.yaml my_model.p --group group1 --group group2
+moseq2-viz plot-stats moseq2-index.yaml my_model.p --group group1 --group group2
 ```
 
-To plot the average centroid speed of the rodent for each syllable,
+To plot the average velocity of the rodent for each syllable,
 
 ```bash
-moseq2-viz plot-syllable-speeds moseq2-index.yaml my_model.p --group group1 --group group2
+moseq2-viz plot-stats moseq2-index.yaml my_model.p --stat velocity_2d_mm --group group1 --group group2
 ```
 
 Next we can visualize what we call `scalars` such as velocity and average height,
@@ -199,5 +185,5 @@ You don't need to specify groups or a model here, by default each group is shown
 moseq2-viz plot-transition-graph moseq2-index.yaml my_model.p --group group1 --group group2
 ```
 
-Beyond that, we have included convenience functions for packing the data into dataframes for custom plotting and analysis.  See the [notebook linked here](https://github.com/dattalab/moseq2-docs/blob/master/notebooks/loading_scalars_and_model_results_for_viz.ipynb).
+Beyond that, we have included convenience functions for packing the data into dataframes for custom plotting and analysis.  See the [notebook linked here](https://github.com/dattalab/moseq2-app/blob/release/Model-Results-Extension.ipynb).
 
