@@ -17,7 +17,7 @@ Latest versions:
  - `moseq2-pca==0.4.0`
  - `moseq2-model==0.5.0`
  - `moseq2-viz==0.5.0`
- - `moseq2-app==0.2.0`
+ - `moseq2-app==0.2.1`
 
 <br><br><br><br><br><br><br><br>
 
