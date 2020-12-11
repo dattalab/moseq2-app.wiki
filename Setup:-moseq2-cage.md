@@ -48,6 +48,8 @@ Next, assemble the tube bracket -- this will hold a tube that the Kinect will be
 
 Finally, assemble the top...ON THE FLOOR!  You will be sliding the inside corner brackets around in multiple directions; floor assembly makes things much easier:
 
+__NOTE: Make sure to adjust the inside-corner brackets to leave a 0.5" gap on both sides of the 18.5" bars.__ The top will not fit on the rig otherwise.
+
 ![](https://github.com/dattalab/moseq2-docs/blob/master/media/images/cage/top_full.JPG)
 
 ### Step 5: Top + Bottom
