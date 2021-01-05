@@ -34,7 +34,7 @@ Let's say you have extracted two sessions and you want to first compute the PC c
 
 Train the PCA:
 
-[[https://github.com/dattalab/moseq2-app/blob/release/media/train_pca_cell.png]]
+<img src="https://drive.google.com/uc?export=view&id=1lZ5CJfkvwOI_CRe6HdbqOHQX2fagT3eS">
 
 Once complete, a new directory titled `_pca` will be created containing all your PCA data.
 ```
@@ -54,7 +54,7 @@ Once complete, a new directory titled `_pca` will be created containing all your
 
 Compute the PCA Scores:
 
-[[https://github.com/dattalab/moseq2-app/blob/release/media/apply_pca_cell.png]]
+<img src="https://drive.google.com/uc?export=view&id=1x13PqlFey8GbgiNjHU1OPHdYR2ITeFfd">
 
 Once complete, you will have a pca_scores file saved in your pca directory. (Example shown below)
 ```
