@@ -31,13 +31,13 @@ Note: If not all the sessions pass, you can navigate to the failing session(s) a
 
 If the extraction looks satisfactory, you may proceed to next cell the extract all (or some) of your data using your configured parameters.
 
-[[https://github.com/dattalab/moseq2-app/blob/release/media/extract_all_screenshot.png]]
+<img src="https://drive.google.com/uc?export=view&id=1u56FBUe9HCFhbNbV1IEkyu2af4H_-atq">
 
 ### Aggregate Results and Generate Index File
 
 Finally, aggregate the results of all the extracted sessions into a single folder, and generate an index file containing metadata about all the extracted sessions.
 
-[[https://github.com/dattalab/moseq2-app/blob/release/media/aggregate_screenshot.png]]
+<img src="https://drive.google.com/uc?export=view&id=1iK82OLabrzfAQihvG1JRaIoh_e9NuRcL">
 
 
 ## CLI Instructions
