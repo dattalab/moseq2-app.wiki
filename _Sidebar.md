@@ -6,7 +6,8 @@
   * [MoSeq2 cage](https://github.com/dattalab/moseq2-app/wiki/Setup:-moseq2-cage)
   * [Bucket preparation](https://github.com/dattalab/moseq2-app/wiki/Setup:-moseq2-bucket)
   * [System requirements](https://github.com/dattalab/moseq2-app/wiki/Setup:-system-requirements)
-  * [Acquisition software](https://github.com/dattalab/moseq2-app/wiki/Setup:-acquisition-software)
+  * [Acquisition software - Kinect v2](https://github.com/dattalab/moseq2-app/wiki/Setup:-acquisition-software)
+  * [Acquisition software - Kinect Azure](https://github.com/dattalab/moseq2-app/wiki/Setup:-acquisition-software-azure)
   * [MoSeq2 pipeline](https://github.com/dattalab/moseq2-app/wiki/Setup:-moseq2-pipeline)
 * **[Acquiring data - Kinect v2](https://github.com/dattalab/moseq2-app/wiki/Acquisition)**
 * **[Acquiring data - Kinect Azure](https://github.com/dattalab/moseq2-app/wiki/Acquisition-Azure)**
