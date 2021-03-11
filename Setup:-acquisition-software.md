@@ -1,7 +1,7 @@
-1. Download [kinect2-nidaq version 17.6](https://github.com/dattalab/kinect2-nidaq/releases).  Unzip the contents onto your desktop.  
+1. Download [kinect2-nidaq version 0.2.3](https://github.com/dattalab/kinect2-nidaq/releases).  Unzip the contents onto your desktop.  
 1. Download and install the [Kinect for Windows Runtime 2.0](https://www.microsoft.com/en-us/download/details.aspx?id=44559)
 1. Download and install the [Kinect for Windows SDK 2.0](https://www.microsoft.com/en-us/download/details.aspx?id=44561)
-1. Even if you will not be using a National Instruments device, install the latest version of [NI-DAQmx](http://sine.ni.com/nips/cds/view/p/lang/en/nid/10181).  Click on **Download the Latest Version of NI-DAQmx**, then download the latest version for Windows.  Note that you will need to make a National Instruments account for the download.  **During the installation be sure to include support for the .NET Framework 4.0, 4.5, and 4.5.1 Languages Support**.  
+1. Even if you will not be using a National Instruments device, install version `17.6` of [NI-DAQmx](http://sine.ni.com/nips/cds/view/p/lang/en/nid/10181).  Click on **Download the Latest Version of NI-DAQmx**, then download the latest version for Windows.  Note that you will need to make a National Instruments account for the download.  **During the installation be sure to include support for the .NET Framework 4.0, 4.5, and 4.5.1 Languages Support**.  
 
 The following images make the last step a little more clear, first select the directory for installing and proceed,
 
