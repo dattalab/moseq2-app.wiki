@@ -1,6 +1,7 @@
 The full bill of materials, including parts for the MoSeq2 cage (just beams for mounting the camera) and the acquisition PC can be found in the links below.
  - [Kinect v2 Bill of Materials](https://docs.google.com/spreadsheets/d/1CiGjz4TB9C6SuoaPUQmMgxWjKxpxEHtX9CNcWyiTFcU/edit?usp=sharing). 
  - [Kinect Azure Bill of Materials](https://docs.google.com/spreadsheets/d/1gB7_btAGy9Y99ZK09eXcW3sf4U5PhtJJ2WwHNLD_CMo/edit?usp=sharing). 
+
 A couple of things to note:
 
 1. Expect the turnaround time for the 80/20 parts to be roughly 1 week unless you place a rush order. 
