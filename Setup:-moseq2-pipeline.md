@@ -93,24 +93,3 @@ moseq2-pca --version
 moseq2-model --version
 moseq2-viz --version
 ```
-
-## Troubleshooting
-
-If you are using the WSL you may need to upgrade numpy (you can safely ignore the warnings here),
-
-```sh
-pip install --upgrade numpy
-```
-
-On some HPC environments running CentOS you may notice an error related to LibSM, if you see this run,
-
-```sh
-sudo yum install libSM
-```
-
-For HPC environments running Ubuntu with the same LibSM error:
-
-```sh
-sudo apt-get update
-sudo apt-get install libsm-dev
-```
