@@ -40,7 +40,7 @@ the MoSeq packages, you can set up `git` to temporarily remember them for 15 min
 git config --global credential.helper cache
 ```
 
-#### Pre-installation instructions
+## Pre-installation instructions
 
 - download the `moseq2-app` GitHub repository, and navigate to it:
 ```bash
@@ -49,11 +49,20 @@ cd moseq2-app
 ```
 You'll be asked for your github username and password since this is a private repository.
 
-- We recommend that you create a new [conda environment](https://docs.conda.io/projects/conda/en/latest/user-guide/concepts/environments.html) named `moseq2-app`:
+- We recommend that you create a new [conda environment](https://docs.conda.io/projects/conda/en/latest/user-guide/concepts/environments.html) named `moseq2-app` using the provided environment creation yaml file:
+
+For Linux and WSL:
 ```bash
 # assuming you're in the moseq2-app directory:
 conda env create -n moseq2-app --file scripts/moseq2-env.yaml
 ```
+
+For MacOS:
+```bash
+# assuming you're in the moseq2-app directory:
+conda env create -n moseq2-app --file scripts/moseq2-env-osx.yaml
+```
+
 If you're already a conda master, feel free to install MoSeq in any environment you want.
 Just make sure the dependencies described in `scripts/moseq2-env.yaml` are installed in
 that environment.
@@ -73,25 +82,16 @@ Run:
 ./scripts/install_moseq2_app.sh
 ```
 
-## Check Installed Packages
+If you get any errors running that script, open the script in a text file and run each line
+of the script independently. This will help you (and us) figure out where the
+error is occurring.
 
-To test that the software works run,
-
-```sh
-moseq2-extract --help
-```
-You should see the commands available to you. To see the variety of options available for each command, e.g. `extract`,
-
-```sh
-moseq2-extract extract --help
-```
-
-To check the installed version, run:
-```sh
-moseq2-extract --version # 0.7.0
-moseq2-pca --version # 0.4.0
-moseq2-model --version # 0.5.0
-moseq2-viz --version # 0.5.0
+You can check that you have the correct dependency versions using the commands below:
+```bash
+moseq2-extract --version
+moseq2-pca --version
+moseq2-model --version
+moseq2-viz --version
 ```
 
 ## Troubleshooting
