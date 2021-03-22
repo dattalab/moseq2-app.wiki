@@ -27,69 +27,6 @@ have it become recognized as a command. Congratulations, you've installed a new 
 distribution as well as some essential tools, like `pip`, which you will use to
 install other python packages.
 
-## GCC Installation and Version Setting
-We're going to walk through the process of installing `gcc-7` but you can install any of the
-supported versions listed above. Just replace `7` with the version you want to install.
-__Accepted and tested gcc versions: 6, 7, 9, 10__
-
-To check if you have `gcc-7`/`g++-7` is installed, run this command:
-```bash
-which gcc-7 # if you're on macOS
-which gcc   # if you're on linux
-```
-You should expect to see a path to your gcc-7 installation, like this:
-```bash
-/usr/local/bin/gcc-7  # or /usr/bin/gcc
-```
-
-If gcc cannot be found, then follow these steps to install them for your respective OS:
-
-#### For macOS:
-
-1. Install [brew](https://brew.sh/), the macOS package manager, via their website.
-2. Install the xcode command line tools. Command: `xcode-select --install`
-**IMPORTANT: YOU CANNOT SKIP THIS STEP**. If you skip this step, you will see installation
-errors for `cytoolz`, `autoregressive`, and `psutil`
-3. Install gcc: `brew install gcc@7`
-
-Confirm you have `gcc-7` installed by running:
-```bash
-which gcc-7
-```
-
-The following step is important installing the `moseq2-model` dependency.
-Once you have confirmed gcc-7 is installed, run the next 2 commands to set
-them as default gcc versions. You need to run these two commands for
-the installation process only. Not every time you open a new terminal.
-
-```bash
-export CC="$(which gcc-7)"
-export CXX="$(which g++-7)"
-```
-
-If you could not install MoSeq using `gcc-7`, try `gcc-10`: `brew install gcc@10`.
-We've had success installing MoSeq with this `gcc` version too.
-#### For WSL/Linux:
-
-How to install on Ubuntu or Debian:
-```bash
-sudo apt update
-sudo apt install build-essential
-```
-If you're using a different linux distribution, refer to their package manager to
-install gcc.
-
-The gcc version that's installed through `build-essential` should be able to compile
-`moseq2-model`'s dependencies, and there are no extra steps you need to take to make
-MoSeq recognize gcc (like you do for [macOS](#for-macos)).
-
-Alternatively, you can also install `gcc-7.3` with `conda`:
-```bash
-# automatically sets CC/CXX after installing, too
-conda install -c anaconda gcc_linux-64
-conda install -c anaconda gxx_linux-64
-```
-
 ### Git
 
 To check if you have it installed, run `which git`. If it prints a path to git,
@@ -124,13 +61,6 @@ that environment.
 - activate the new conda environment
 ```bash
 conda activate moseq2-app
-```
-
-- If on a mac, link to the gcc compilers via 2 environment variables, like [we said
-above](#for-macos) (remember to replace `7` with the gcc version you have)
-```bash
-export CC="$(which gcc-7)"
-export CXX="$(which g++-7)"
 ```
 
 #### Installing MoSeq
