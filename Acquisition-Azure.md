@@ -39,5 +39,5 @@ We recommend users create a new folder to contain each separate recording such t
 To record a 45 minute depth video best compatible with MoSeq, use the following command template:
 ```
 mkdir session_xxx/
-k4arecorder -c OFF -d NFOV_UNBINNED -r 30 -l 2700 session_xxx/depth.mkv
+k4arecorder --imu OFF -c OFF -d NFOV_UNBINNED -r 30 -l 2700 session_xxx/depth.mkv
 ```
