@@ -1,8 +1,14 @@
+**Q: My session was flagged as corrupted, what do I do next?**  
+<img src="https://drive.google.com/uc?export=view&id=12g7AIq5jD0QdWE8_7jVTewlS9Q1fIrsb">  
+*A: Check the position heatmap for that session to check if the ROI was captured correctly. An example of the kind of irregularity that could cause a session to be flagged is shown below:*  
+<img src="https://drive.google.com/uc?export=view&id=1EtM_DzOj4DOc6JzfqRHaM3koaIswMkre">
+<br><br>
+
 **Q: My crowd movies are empty and the movies are 0 bytes in size but I don't see any errors, why?**  
 *A: You likely are using the wrong version of ffmpeg, or don't have the proper movie encoders. Make sure you download ffmpeg 
 like so: `conda install -c conda-forge ffmpeg`.*
-
 <br><br>
+
 **Q: Why do I get an OpenMP error when trying to install MoSeq2-model on a Mac?**  
 *A: This is an issue with the Mac supplied version of gcc.  Install the latest gcc using [homebrew](https://brew.sh/) then set your gcc and gxx to use the homebrew version.* . Note that this command is relevant for gcc-7, this may change at any point to, e.g. gcc-8. Run `ls /usr/local/bin/gcc*` to determine the gcc version you have.
 
@@ -33,15 +39,6 @@ If you installed it via `pip install git+https://github.com/dattalab/moseq2-mode
 
 **Q: Why I do get an error about logsumexp not being imported correctly when running moseq2-model?**  
 *A: SciPy changed the import path for the function `logsumexp` in v1.0.  You can install the latest version before 1.0 via `pip install scipy<1.0` (pass the force option if necessary).*
-
-<br><br>
-**Q: Why do I see a bunch of Numpy warnings about binary incompatibility?**  
-*A: This a known issue with the latest version of Numpy.  As far as we know this warning is benign.  The simplest way to supress this message is to downgrade Numpy to 1.14.5. See [this issue](https://github.com/numpy/numpy/issues/11628).*
-
-```bash
-pip install numpy==1.14.5
-```
-
 
 <br><br>
 
