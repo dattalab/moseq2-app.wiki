@@ -1,7 +1,8 @@
 **Q: My session was flagged as corrupted, what do I do next?**  
 <img src="https://drive.google.com/uc?export=view&id=12g7AIq5jD0QdWE8_7jVTewlS9Q1fIrsb">  
 *A: Check the position heatmap for that session to check if the ROI was captured correctly. An example of the kind of irregularity that could cause a session to be flagged is shown below:*  
-<img src="https://drive.google.com/uc?export=view&id=1EtM_DzOj4DOc6JzfqRHaM3koaIswMkre">
+<img src="https://drive.google.com/uc?export=view&id=1EtM_DzOj4DOc6JzfqRHaM3koaIswMkre">  
+Once you have identified the outlier session, you can choose to diagnose the ROI using the interactive ROI tool, and update the extraction parameters to properly re-extract the session. If that fails again, then you may need to discard the corrupted session.
 <br><br>
 
 **Q: My crowd movies are empty and the movies are 0 bytes in size but I don't see any errors, why?**  
