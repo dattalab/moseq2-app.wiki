@@ -13,7 +13,7 @@ Once you have identified the outlier session, you can choose to diagnose the ROI
  - Edit the `bg_roi_weights` to accept larger depth value regions. The `bg_roi_weights` parameters is a 3-tuple describing `(area, extent, dist)`.
     - Increase the `area` value to be less restrictive.
     - Set the `dist` value to equal the number of corners (1 for circular arenas), and
-    - Scan the extent values `[0.1, 1, 2, 4, 10]`.  
+    - Scan the extent values `[0.1, 1, 2, 4, 10]`, sticking with the value that yields the best ROI.  
 - To edit the parameters in the Jupyter Notebook, use the following example template (as seen in the Interactive ROI Tool Cell):
 `config_data['camera_type'] = 'manual'`
 `config_data['noise_tolerance'] = 100`
