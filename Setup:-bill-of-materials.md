@@ -10,3 +10,13 @@ A couple of things to note:
 1. Be sure to use a discrete GPU with DirectX 11 support, __do not rely on onboard graphics__, you will likely experience lots of dropped frames. 
     - For the Kinect v2, we use the NVIDIA GeForce 1030. 
     - For the Kinect Azure, we recommend the NVIDIA GeForce GTX 1070 Ti (or better).
+
+***
+
+### Discrete GPUs Compatible with MoSeq Acquisition
+- NVIDIA GTX 1000-series
+- All NVIDIA RTX cards
+- All NVIDIA Titan cards
+- AMD Radeon 5000-series
+- AMD Radeon 6000-series
+- AMD Radeon 7000-series
