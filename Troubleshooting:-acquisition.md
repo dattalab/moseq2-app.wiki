@@ -1,3 +1,9 @@
+**Q: Kinect v2 camera is not being recognized by the kinect2_nidaq application, or Windows. Any troubleshooting tips?**<br>
+**Troubleshooting Tips:** <br>
+_- Test whether the Kinect Camera itself is working properly by using the Kinect for Windows SDK, and by accessing their Diagnostics tool. The Diagnostics tool will list out all the possible required checks to determine the cause of the issue._<br>
+_- Check if the Kinect Device is recognized in the Device Manager. If it is not found, then check all the cables and ensure the Kinect-Adapter is properly plugged into the power source._<br>
+_- If the device is detected in the Device Manager, check whether the Device has permissions to be used by Windows Applications. You may have to specifically give privileges to the device in order when used for the first time._<br>
+
 **Q: I am trying to run the kinect2-nidaq.exe but when I run it nothing happens? What went wrong?**  
 _A: Confirm you installed the following software versions:_<br>
 _- kinect2-nidaq version 0.2.3_<br>
