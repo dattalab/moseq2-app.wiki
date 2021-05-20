@@ -9,6 +9,7 @@ which g++-7
 ```
 
 If either of the paths are not showing up, follow the following instructions:
+
 For Mac users:
 ```
 # install homebrew if it is not already installed
