@@ -1,32 +1,44 @@
-**Q: My session was flagged as corrupted, what do I do next?**  
-<img src="https://drive.google.com/uc?export=view&id=12g7AIq5jD0QdWE8_7jVTewlS9Q1fIrsb">  
-*A: Check the position heatmap for that session to check if the ROI was captured correctly. An example of the kind of irregularity that could cause a session to be flagged is shown below:*  
-<img src="https://drive.google.com/uc?export=view&id=1EtM_DzOj4DOc6JzfqRHaM3koaIswMkre">  
-Once you have identified the outlier session, you can choose to diagnose the ROI using the interactive ROI tool, and update the extraction parameters to properly re-extract the session. If that fails again, then you may need to discard the corrupted session.
+## Installation
+
+**Q: I am experiencing a GCC related error while running the `./scripts/install_moseq2_app.sh` command. What do I do?**
+*A: First, make sure you have a compatible version of GCC installed. You can do this by running the following command(s):*
+```
+# below commands output a path similars to: /usr/local/bin/gcc-7
+which gcc-7 
+which g++-7
+```
+
+If either of the paths are not showing up, follow the following instructions:
+For Mac users:
+```
+# install homebrew if it is not already installed
+brew install gcc@7
+```
+
+For Linux users:
+```
+sudo apt-get install -y software-properties-common
+sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+sudo apt update
+sudo apt install g++-7 -y
+```
+
+Next, create environmental variables to indicate to MoSeq explicitly which gcc versions to use:
+```
+export CC="$(which gcc-7)"
+export CXX="$(which g++-7)"
+```
+
+Finally, run the installation script again: `./scripts/install_moseq2_app.sh`
 
 ***
 
-**Q: My ROI is not being detected at all, what parameters do I change to fix this?**   
-*A: Edit the following configuration parameters to control how the ROI is being computed:*
- - Set the `camera_type` to `'manual'`.
- - Increase the `noise_tolerance` in order for more depth values to be counted in the depth range (included in the ROI).
- - Edit the `bg_roi_weights` to accept larger depth value regions. The `bg_roi_weights` parameters is a 3-tuple describing `(area, extent, dist)`.
-    - Increase the `area` value to be less restrictive.
-    - Set the `dist` value to equal the number of corners (1 for circular arenas), and
-    - Scan the extent values `[0.1, 1, 2, 4, 10]`, sticking with the value that yields the best ROI.  
-- To edit the parameters in the Jupyter Notebook, use the following example template (as seen in the Interactive ROI Tool Cell):
-`config_data['camera_type'] = 'manual'`
-`config_data['noise_tolerance'] = 100`
-`config_data['bg_roi_weights'] = (1, .1, 1)`
-- To edit the parameters using the CLI, using the parameter flags `--camera-type manual`, etc.
+**Q: While trying to install moseq2-model I get an error about no option `--process-dependency-links`, what's the deal?**   
+*A: We're aware of this issue, pip version 19 broke dependency links, and we've issued a patch to fix this. In the meantime you can simply downgrade pip by issues, `pip install "pip<19"` and trying to reinstall moseq2-model with `--process-dependency-links`.* 
 
-***
+<br><br>
+Additional troubleshooting information can be found in the [Jupyter Notebook](https://github.com/dattalab/moseq2-app/blob/release/MoSeq2-Notebook.ipynb).
 
-**Q: My crowd movies are empty and the movies are 0 bytes in size but I don't see any errors, why?**  
-*A: You likely are using the wrong version of ffmpeg, or don't have the proper movie encoders. Make sure you download ffmpeg 
-like so: `conda install -c conda-forge ffmpeg`.*
-
-***
 
 **Q: Why do I get an OpenMP error when trying to install MoSeq2-model on a Mac?**  
 *A: This is an issue with the Mac supplied version of gcc.  Install the latest gcc using [homebrew](https://brew.sh/) then set your gcc and gxx to use the homebrew version.* . Note that this command is relevant for gcc-7, this may change at any point to, e.g. gcc-8. Run `ls /usr/local/bin/gcc*` to determine the gcc version you have.
@@ -59,6 +71,40 @@ If you installed it via `pip install git+https://github.com/dattalab/moseq2-mode
 **Q: Why I do get an error about logsumexp not being imported correctly when running moseq2-model?**  
 *A: SciPy changed the import path for the function `logsumexp` in v1.0.  You can install the latest version before 1.0 via `pip install scipy<1.0` (pass the force option if necessary).*
 
+
+***
+***
+
+## Analysis
+
+**Q: My session was flagged as corrupted, what do I do next?**  
+<img src="https://drive.google.com/uc?export=view&id=12g7AIq5jD0QdWE8_7jVTewlS9Q1fIrsb">  
+*A: Check the position heatmap for that session to check if the ROI was captured correctly. An example of the kind of irregularity that could cause a session to be flagged is shown below:*  
+<img src="https://drive.google.com/uc?export=view&id=1EtM_DzOj4DOc6JzfqRHaM3koaIswMkre">  
+Once you have identified the outlier session, you can choose to diagnose the ROI using the interactive ROI tool, and update the extraction parameters to properly re-extract the session. If that fails again, then you may need to discard the corrupted session.
+
+***
+
+**Q: My ROI is not being detected at all, what parameters do I change to fix this?**   
+*A: Edit the following configuration parameters to control how the ROI is being computed:*
+ - Set the `camera_type` to `'manual'`.
+ - Increase the `noise_tolerance` in order for more depth values to be counted in the depth range (included in the ROI).
+ - Edit the `bg_roi_weights` to accept larger depth value regions. The `bg_roi_weights` parameters is a 3-tuple describing `(area, extent, dist)`.
+    - Increase the `area` value to be less restrictive.
+    - Set the `dist` value to equal the number of corners (1 for circular arenas), and
+    - Scan the extent values `[0.1, 1, 2, 4, 10]`, sticking with the value that yields the best ROI.  
+- To edit the parameters in the Jupyter Notebook, use the following example template (as seen in the Interactive ROI Tool Cell):
+`config_data['camera_type'] = 'manual'`
+`config_data['noise_tolerance'] = 100`
+`config_data['bg_roi_weights'] = (1, .1, 1)`
+- To edit the parameters using the CLI, using the parameter flags `--camera-type manual`, etc.
+
+***
+
+**Q: My crowd movies are empty and the movies are 0 bytes in size but I don't see any errors, why?**  
+*A: You likely are using the wrong version of ffmpeg, or don't have the proper movie encoders. Make sure you download ffmpeg 
+like so: `conda install -c conda-forge ffmpeg`.*
+
 ***
 
 **Q: How do I load the raw data in Python or MATLAB?**  
@@ -89,8 +135,3 @@ raw_frames = reshape(fread(fid, (width * height) * frames_to_read, '*int16'), [w
 ***
 
 
-**Q: While trying to install moseq2-model I get an error about no option `--process-dependency-links`, what's the deal?**   
-*A: We're aware of this issue, pip version 19 broke dependency links, and we've issued a patch to fix this. In the meantime you can simply downgrade pip by issues, `pip install "pip<19"` and trying to reinstall moseq2-model with `--process-dependency-links`.* 
-
-<br><br>
-Additional troubleshooting information can be found in the [Jupyter Notebook](https://github.com/dattalab/moseq2-app/blob/release/MoSeq2-Notebook.ipynb).
