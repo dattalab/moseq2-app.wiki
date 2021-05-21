@@ -34,6 +34,9 @@ Finally, run the installation script again: `./scripts/install_moseq2_app.sh`
 
 ***
 
+*I: Installation process is stalling when running `./scripts/install_moseq2_app.sh`.*
+*S: If GitHub is stalling when trying to clone MoSeq repos, run `git pull` prior to the install command.*
+
 **Q: While trying to install moseq2-model I get an error about no option `--process-dependency-links`, what's the deal?**   
 *A: We're aware of this issue, pip version 19 broke dependency links, and we've issued a patch to fix this. In the meantime you can simply downgrade pip by issues, `pip install "pip<19"` and trying to reinstall moseq2-model with `--process-dependency-links`.* 
 
