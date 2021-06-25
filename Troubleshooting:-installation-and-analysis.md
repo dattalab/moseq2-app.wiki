@@ -43,8 +43,6 @@ Finally, run the installation script again: `./scripts/install_moseq2_app.sh`
 *A: We're aware of this issue, pip version 19 broke dependency links, and we've issued a patch to fix this. In the meantime you can simply downgrade pip by issues, `pip install "pip<19"` and trying to reinstall moseq2-model with `--process-dependency-links`.* 
 
 <br><br>
-Additional troubleshooting information can be found in the [Jupyter Notebook](https://github.com/dattalab/moseq2-app/blob/release/MoSeq2-Notebook.ipynb).
-
 
 **Q: Why do I get an OpenMP error when trying to install MoSeq2-model on a Mac?**  
 *A: This is an issue with the Mac supplied version of gcc.  Install the latest gcc using [homebrew](https://brew.sh/) then set your gcc and gxx to use the homebrew version.* . Note that this command is relevant for gcc-7, this may change at any point to, e.g. gcc-8. Run `ls /usr/local/bin/gcc*` to determine the gcc version you have.
