@@ -126,3 +126,14 @@ You should see this,
 [[https://github.com/dattalab/moseq2-docs/blob/master/media/tty/pca_apply.gif]]
 
 This command can also be run on Slurm using the same syntax as above.
+
+
+## change points
+<!---
+## [OPTIONAL] Compute Principle Component Scores
+- **Run the following cell** to compute principle component scores.
+
+Model-free syllable changepoints can be used to determine a target syllable duration for the modeling step. Typically the distribution of change-point durations is smooth, left-skewed, and peak around 0.3 seconds. If that is not the case, check out our [Wiki](https://github.com/dattalab/moseq2-app/wiki) for more information.
+
+__Note: the parameters below are configured for C57 mouse data, and have not been tested for other strains/species.__
+-->
