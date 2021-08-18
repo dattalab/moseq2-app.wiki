@@ -17,8 +17,37 @@ Let's say you have a folder of raw data (unzip it if you made a tarball during a
 ### ROI Detection GUI
 
 The Interactive ROI Detection Tool can be used to find the appropriate parameters to correctly extract your entire dataset. The tool will automatically detect the appropriate depths to capture, detect the ROI, and test the flip classifier on a cropped frame, giving a workable baseline to fine-tune certain filtering or height parameters.  
-
+<!---
 This tool can be useful to diagnose certain extraction anomalies, properly remove any noise or wall reflections, indicate min and max rodent heights to capture, filtering out tails or cables, etc. 
+
+Use this interactive tool to optimize the extraction parameters before extracting all of your data. Most of the parameters are related to detecting the Region of Interest (ROI), which is the region occupied by the mouse. This tool can also be used to catch possibly corrupted or inconsistent sessions, and to diagnose ROI detection/extraction errors.
+
+### Usage
+- Run the following cell launch the ROI Detection Tool.
+- Click on a session from `Session Select` to load the session for interactive ROI detection.
+- Drag the slider or change the number on the right of the slider to change the parameters. Click away from the slider such that the handle change from blue to white to set the parameters.
+- Use the `Current Frame` slider to change the displayed preview session frame in the bottom 2 plots.
+- Use the `Frame Range to Extract` slider to select the range of frames to include in the preview video segment. Click `Extract Example` to extract the selected frames and display the preview video.
+- **If the parameters for the session's ROI are acceptable, the dot next to the session name will turn green, indicating that the session is ready for extraction**. If the parameters for ROI haven't been examined or aren't acceptable, the dot next to the session name will be red.
+- Click `Save ROI` if you want to save the current parameters and mark the session as passing, ignoring the warning.
+- Click `Check All Sessions` to check if the parameters for all the sessions are acceptable. If you have set parameters for specific sessions, those parameters will be check. Otherwise, the default and autodetect parameters will be checked. A set of filters described [here](https://github.com/dattalab/moseq2-app/wiki/Analysis:-extraction#check-all-session-protocol) will be applied to detect possible poor extractions.
+- Click `Save Parameters` to save the parameters for extraction when all sessions pass.
+
+### Troubleshooting for Not Passing Sessions
+#### ROI Not Detected Correctly
+Adjust the Depth Range Selector to include the depth range of the detected bucket floor distance (which can be found by hovering over the Background image with your mouse). You can also manually enter slider values by clicking on the numbers.
+If the mouse seems to be cropped when at the bucket edge, increase the "dilate iterations" settings to enlarge the size of the included floor area.
+#### Too Much Noise Around Mouse Body
+Use the Rodent Height Threshold Slider to remove any noise/speckle from the bucket floor or walls. 
+Ensure the min height parameter is small enough to only filter out floor reflections. Do not exclude too much of the mouse's body.
+Ensure the max height parameter is large enough to include the largest possible mouse height, (i.e., when the mouse is rearing). A reasonable value is around 100 mm for Kinect v2 recordings.
+Hover over the mouse in either of the bottom two plots to explore its height.
+#### Flagged Session
+If a session is flagged, click on the session and adjust the parameters until the session passes. Click `Save Parameters` to save the parameters. The `Save ROI` button can be used to manually accept a session's parameter set.
+
+__Note: if the cell seems to be running out of memory after the first use, set `compute_all_bgs=False` to reduce the memory pressure.__
+
+-->
 
 ## Check All Session Protocol
 
