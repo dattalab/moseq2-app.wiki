@@ -203,3 +203,16 @@ This ensures the file has the appropriate permissions and then executes the file
 If your input data is not compatible with any of the currently available flip-classifiers, it is recommended that you train your own flip classifier using the following provided Jupyter Notebook.
 
 The latest interactive Jupyter Notebook streamlining the flip classifier can be found [here]()
+
+## Group Setter
+<!--- 
+The `group` field in the `moseq2-index.yaml` is used to store group labels, so the sessions can be grouped by experimental design for downstream analysis. Group labels in the `moseq2-index.yaml` can be used analyses comparing different cohorts or experimental conditions. Initially, all sessions are labeled "default" and the Group Setter tool below is used to assigning group labels to sessions. This step requires that all your sessions have a metadata.json file containing a session name.
+
+Usage:
+- Run the following cell to launch the Group Setter tool.
+- Click on a column name to sort the table by values in the column.
+- Click the filter button to filter the values in a column.
+- Click on the session to select the session. To select multiple sessions, click the sessions while holding the CTRL/COMMAND key, or click the first and last entry while holding the SHIFT key.
+- Enter the group name in the text field and click `Set Group` to update the `group` column for the selected sessions.
+- Click the `Update Index File` button to save current group assignments.
+-->
