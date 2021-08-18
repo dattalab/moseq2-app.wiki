@@ -32,6 +32,20 @@ Let's say you have extracted two sessions and you want to first compute the PC c
 
 ## Jupyter Instructions
 
+<!---
+## Fitting PCA
+
+Fit PCA to your extracted data to determine the principal components (PCs) that explain the largest possible variance in your dataset. The PCs should look smooth and well-defined. The PCs should explain >90% of the variance in the dataset using around 10 PCs. If this isn't the case, check out our [Wiki](https://github.com/dattalab/moseq2-app/wiki) for more information. If running PCA locally, progress can be monitored using the [dask server](https://localhost:8787/)
+
+### Computing Model-Free Changepoints (Optional) 
+
+This step can be used to determine a target syllable duration for the modeling step. Typically the distribution of change-point durations is smooth, left-skewed, and peak around 0.3 seconds. If that is not the case, check out our [Wiki](https://github.com/dattalab/moseq2-app/wiki) for more information.
+
+__Note: the parameters below are configured for C57 mouse data, and have not been tested for other strains/species.__
+
+-->
+
+
 Train the PCA:
 
 <img src="https://drive.google.com/uc?export=view&id=1lZ5CJfkvwOI_CRe6HdbqOHQX2fagT3eS">
