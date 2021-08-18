@@ -68,6 +68,24 @@ Finally, aggregate the results of all the extracted sessions into a single folde
 
 <img src="https://drive.google.com/uc?export=view&id=1iK82OLabrzfAQihvG1JRaIoh_e9NuRcL">
 
+## Extraction Validation Tests
+<!---
+
+__Error tests__: 
+- Count Dropped Frames: an error is raised if a session is missing >5% of the frames based on timestamps (requires a timestamp file).
+- Missing Mouse Check: raises an error if a mouse is missing from the video for any reason for >5% of the session's total frames.
+- Scalar Anomaly: raises an error if >5% of a session's computed scalar values are NaN.
+
+__Warning tests__:
+- Size Anomaly: Warning is raised when a mouse's detected body size on a given frame is greater than 2 standard deviations from the mean size throughout the session.
+- Scalar Anomaly: Warning is when scalar values such as velocity, height, etc. on a given frame are classified as outliers using the [EllipticEnvelope
+](https://scikit-learn.org/stable/modules/generated/sklearn.covariance.EllipticEnvelope.html) algorithm. 
+- Position Anomaly: There are two cases that raise warnings:
+    1. Mouse is stationary for >5% of the session.
+    2. Mouse's position distribution is at least 2 standard deviations away from the mean of all the sessions, measured using Kullback–Leibler divergence. (This would occur, for example, if a mouse explored a much larger or smaller region of the arena compared to the other recordings in the dataset.)
+
+-->
+
 
 ## CLI Instructions
 
