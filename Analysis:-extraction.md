@@ -234,3 +234,10 @@ Usage:
 - Enter the group name in the text field and click `Set Group` to update the `group` column for the selected sessions.
 - Click the `Update Index File` button to save current group assignments.
 -->
+
+## Scalar Summary for Further Extraction Diagnostics
+<!---
+The following visualization tools could be used to discover sessions where the measured mouse sizes, speeds are possible outliers. If outlier sessions do exist, refer to the following diagnostic steps:
+- Preview the extraction video using the [Preview Extractions tool](#Review-Extraction-Output-(optional)) and check for any irregularities that could indicate the session either need to be re-extracted or discarded (due to different forms of corruption).
+- Run the [Position Heatmaps Cell](#Plot-Position-Heatmaps-For-Each-Session-(Optional)) to determine whether a session's ROI was correctly computed.
+-->
