@@ -1,0 +1,1 @@
+Install MoSeq on MacOS using Docker
