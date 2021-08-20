@@ -11,7 +11,7 @@
   * [MoSeq2 Installation](https://github.com/dattalab/moseq2-app/wiki/Moseq-Installation)
 * **[Acquiring data - Kinect v2](https://github.com/dattalab/moseq2-app/wiki/Acquisition)**
 * **[Acquiring data - Kinect Azure](https://github.com/dattalab/moseq2-app/wiki/Acquisition-Azure)**
-* **[Analyzing data](https://github.com/dattalab/moseq2-app/wiki/Analysis)**
+* **[Analyzing data](https://github.com/dattalab/moseq2-app/wiki/Analysis-Pipeline)**
   * [Extracting and aligning data](https://github.com/dattalab/moseq2-app/wiki/Analysis:-extraction)
   * [Running PCA on extracted data](https://github.com/dattalab/moseq2-app/wiki/Analysis:-pca)
   * [Computing model-free changepoints](https://github.com/dattalab/moseq2-app/wiki/Analysis:-changepoints)
