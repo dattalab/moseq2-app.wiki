@@ -24,7 +24,7 @@
   * [Installation Troubleshooting](https://github.com/dattalab/moseq2-app/wiki/Installation-Troubleshooting)
   * [Analysis Troubleshooting](loremipsum)
   * [Analysis Tips](loremipsum)
-* **Tutorials**
+* **[Tutorials](https://github.com/dattalab/moseq2-app/wiki/Tutorials)**
   * [Google Colab](https://colab.research.google.com/drive/1XPHHifxcxChBFeDGgSmjllFdpQaZ4z9d?usp=sharing)
   * [Download Test Data](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data)
   - [Video Tutorials](https://github.com/dattalab/moseq2-app/wiki/Video-Tutorials)
