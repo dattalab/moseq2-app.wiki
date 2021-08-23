@@ -145,6 +145,7 @@ Results from the PCA step will be stored in the newly generated directory  `_pca
     ├   ├── pca.h5
     ├   ├── pca_scores.h5
     ├   ...
+    ├   ├── changepoints.h5
     ├   └── changepoints_dist.png
     ├── aggregate_results/ 
     ├── config.yaml
