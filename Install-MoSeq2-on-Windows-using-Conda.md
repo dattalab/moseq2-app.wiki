@@ -1,0 +1,1 @@
+Install MoSeq2 on Windows using Conda
