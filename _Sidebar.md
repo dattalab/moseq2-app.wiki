@@ -19,7 +19,7 @@
   * [Main MoSeq Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions)
   * [Interactive Model Results Exploration Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions)
   * [Command Line Interface](https://github.com/dattalab/moseq2-app/wiki/MoSeq-Command-Line-Interface)
-* **[Troubleshooting and Tips](https://github.com/dattalab/kinect2-nidaq/wiki/Troubleshooting)** <!---summary page of trouble shoot and pca, model tips-->
+* **[Troubleshooting and Tips](https://github.com/dattalab/kinect2-nidaq/wiki/Troubleshooting)**
   * [Acquisition Troubleshooting](https://github.com/dattalab/kinect2-nidaq/wiki/Troubleshooting)
   * [Installation Troubleshooting](https://github.com/dattalab/moseq2-app/wiki/Installation-Troubleshooting)
   * [Analysis Troubleshooting](loremipsum)
