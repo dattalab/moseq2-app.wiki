@@ -18,7 +18,7 @@
   * [Directory Structures and Intermediate Files](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline)
   * [Main MoSeq Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions)
   * [Interactive Model Results Exploration Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions)
-  * Command Line Interface <!---A summary papge with links to CLI docs in other repos-->
+  * [Command Line Interface](https://github.com/dattalab/moseq2-app/wiki/MoSeq-Command-Line-Interface)
 * **[Troubleshooting and Tips](https://github.com/dattalab/kinect2-nidaq/wiki/Troubleshooting)** <!---summary page of trouble shoot and pca, model tips-->
   * [Acquisition Troubleshooting](https://github.com/dattalab/kinect2-nidaq/wiki/Troubleshooting)
   * [Installation Troubleshooting](https://github.com/dattalab/moseq2-app/wiki/Installation-Troubleshooting)
