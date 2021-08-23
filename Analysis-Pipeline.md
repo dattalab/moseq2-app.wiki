@@ -1,15 +1,19 @@
+
+## MoSeq Jupyter Notebooks
+- [Main MoSeq Notebook](https://github.com/dattalab/moseq2-app/blob/dev/notebooks/Main-MoSeq2-Notebook.ipynb)
+- [Interactive Model Results Exploration Notebook](https://github.com/dattalab/moseq2-app/blob/dev/notebooks/Interactive-Model-Results-Exploration.ipynb)
+- [Flip Classifier Training Notebook](https://github.com/dattalab/moseq2-app/blob/dev/notebooks/Flip%20Classifier%20Training%20Notebook.ipynb)
+
+## Analysis Pipeline Instructions
+- Directory Structures and yaml Files in MoSeq Pipeline
+- Main MoSeq Notebook Instructions
+- Interactive Model Results Exploration Notebook Instructions
 1. [Locating and extracting mice in raw depth videos](http://github.com/dattalab/moseq2-app/wiki/Analysis:-extraction)
 1. [Using PCA to get features for modeling](http://github.com/dattalab/moseq2-app/wiki/Analysis:-pca)
 1. [Computing model-free changepoints](http://github.com/dattalab/moseq2-app/wiki/Analysis:-changepoints)
 1. [Modeling the data with an AR-HMM](http://github.com/dattalab/moseq2-app/wiki/Analysis:-modeling)
 1. [Visualizing the results](http://github.com/dattalab/moseq2-app/wiki/Analysis:-visualization)
 
-<br>
 
-- The Jupyter Notebook to run the full pipeline can be found [here](https://github.com/dattalab/moseq2-app/tree/release).
-
-## Test Datasets
-
-**If you are looking to try MoSeq on a pre-existing dataset, we have provided a 48 session dataset with 2 experimental groups (Saline and Amphetamine), found [here](https://www.dropbox.com/sh/gudad722d44771s/AAA4evR1MrOweO8FH0BXfry1a?dl=0).**
-
-**Additionally we have provided 2 short testing sessions to show exemplify what a good versus bad extraction looks like. An example of a good recording can be found [here](https://storage.googleapis.com/moseq2-examples/good-session.tar.gz), and a bad example recording can be found [here](https://storage.googleapis.com/moseq2-examples/bad-session.tar.gz).**
+## Try Our Test Data
+If you want to explore MoSeq functionalities, check out our [test data](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data). 
