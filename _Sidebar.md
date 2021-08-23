@@ -1,23 +1,37 @@
-* **[Home](https://github.com/dattalab/moseq2-app/wiki/)**
+* **[Home](https://github.com/dattalab/moseq2-app/wiki)**
 * **[Changelog](https://github.com/dattalab/moseq2-app/wiki/Changelog)**
-* **[Roadmap](https://github.com/dattalab/moseq2-app/wiki/Roadmap)**
-* **[Setup](https://github.com/dattalab/moseq2-app/wiki/Setup)**
-  * [Bill of materials](https://github.com/dattalab/moseq2-app/wiki/Setup:-bill-of-materials)
-  * [MoSeq2 cage](https://github.com/dattalab/moseq2-app/wiki/Setup:-moseq2-cage)
-  * [Bucket preparation](https://github.com/dattalab/moseq2-app/wiki/Setup:-moseq2-bucket)
-  * [System requirements](https://github.com/dattalab/moseq2-app/wiki/Setup:-system-requirements)
-  * [Acquisition software - Kinect v2](https://github.com/dattalab/moseq2-app/wiki/Setup:-acquisition-software)
-  * [Acquisition software - Kinect Azure](https://github.com/dattalab/moseq2-app/wiki/Setup:-azure-acquisition-software)
-  * [MoSeq2 Installation](https://github.com/dattalab/moseq2-app/wiki/Moseq-Installation)
-* **[Acquiring data - Kinect v2](https://github.com/dattalab/moseq2-app/wiki/Acquisition)**
-* **[Acquiring data - Kinect Azure](https://github.com/dattalab/moseq2-app/wiki/Acquisition-Azure)**
-* **[Analyzing data](https://github.com/dattalab/moseq2-app/wiki/Analysis-Pipeline)**
-  * [Extracting and aligning data](https://github.com/dattalab/moseq2-app/wiki/Analysis:-extraction)
-  * [Running PCA on extracted data](https://github.com/dattalab/moseq2-app/wiki/Analysis:-pca)
-  * [Computing model-free changepoints](https://github.com/dattalab/moseq2-app/wiki/Analysis:-changepoints)
-  * [Modeling the data](https://github.com/dattalab/moseq2-app/wiki/Analysis:-modeling)
-  * [Running model parameter scans](https://github.com/dattalab/moseq2-app/wiki/Batch-mode:-running-scaling-up-extractions-and-modeling)
-  * [Visualizing the results](https://github.com/dattalab/moseq2-app/wiki/Analysis:-visualization)
-* **[Troubleshooting](https://github.com/dattalab/moseq2-app/wiki/Troubleshooting)**
-  * [Acquisition software](http://github.com/dattalab/moseq2-app/wiki/Troubleshooting:-acquisition)
-  * [Analysis pipeline](https://github.com/dattalab/moseq2-app/wiki/Installation-Troubleshooting)
+* **[Acquisition](https://github.com/dattalab/moseq2-app/wiki)** <!---Acquisition summary page points back to home to avoid having additional summary page-->
+  * [Kinect2](https://github.com/dattalab/kinect2-nidaq/wiki/Setup)
+  * [Azure](https://github.com/dattalab/moseq-azure/wiki/Setup)
+  * [Bill of Materials](https://github.com/dattalab/kinect2-nidaq/wiki/Setup:-bill-of-materials)
+  * [MoSeq Cage Installation](https://github.com/dattalab/kinect2-nidaq/wiki/Setup:-moseq2-cage)
+  * [MoSeq Bucket Preparation](https://github.com/dattalab/kinect2-nidaq/wiki/Setup:-moseq2-cage)
+  * [Acquisition System Requirements](https://github.com/dattalab/kinect2-nidaq/wiki/Acquisition-System-Requirements)
+* **[MoSeq2 Installation](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Installation)**
+  * [Install MoSeq2 on Windows using Docker](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Windows-using-Docker)
+  * Install MoSeq2 on Windows using Conda <!---Maybe? Sherry is leaning towards no-->
+  * [Install MoSeq2 on MacOS using Docker](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Docker)
+  * [Install MoSeq2 on MacOS using Conda](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Conda)
+  * [Install MoSeq2 on Linux using Conda](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Linux-using-Conda)
+  
+* **[Analysis Pipeline](https://github.com/dattalab/moseq2-app/wiki/Analysis-Pipeline)** <!---Summary of the notebooks and analysis pipeline-->
+  * [Directory Structures and Intermediate Files](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline)
+  * [Main MoSeq Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions)
+  * [Interactive Model Results Exploration Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions)
+  * Command Line Interface <!---A summary papge with links to CLI docs in other repos-->
+* **[Troubleshooting and Tips](https://github.com/dattalab/kinect2-nidaq/wiki/Troubleshooting)** <!---summary page of trouble shoot and pca, model tips-->
+  * [Acquisition Troubleshooting](https://github.com/dattalab/kinect2-nidaq/wiki/Troubleshooting)
+  * [Installation Troubleshooting](https://github.com/dattalab/moseq2-app/wiki/Installation-Troubleshooting)
+  * [Analysis Troubleshooting](loremipsum)
+  * [Analysis Tips](loremipsum)
+* **Tutorials**
+  * [Google Colab](https://colab.research.google.com/drive/1XPHHifxcxChBFeDGgSmjllFdpQaZ4z9d?usp=sharing)
+  * [Download Test Data](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data)
+  - [Video Tutorials](https://github.com/dattalab/moseq2-app/wiki/Video-Tutorials)
+* **Other Resources**
+  * [Developer Guidelines](https://github.com/dattalab/moseq2-app/wiki/MoSeq-Developer-Guidelines)
+  * [Submit a Bug Report](https://github.com/dattalab/moseq2-app/issues/new/choose)
+  * [Submit a Feature Request](https://github.com/dattalab/moseq2-app/issues/new/choose)
+  * [existing Issues](https://github.com/dattalab/moseq2-app/issues)
+  * [User Survey](https://forms.gle/FbtEN8E382y8jF3p6)
+  * [![MoSeq Slack Channel](https://img.shields.io/badge/slack-MoSeq-blue.svg?logo=slack)](https://moseqworkspace.slack.com)
