@@ -27,7 +27,7 @@
 * **[Tutorials](https://github.com/dattalab/moseq2-app/wiki/Tutorials)**
   * [Google Colab](https://colab.research.google.com/drive/1XPHHifxcxChBFeDGgSmjllFdpQaZ4z9d?usp=sharing)
   * [Download Test Data](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data)
-  - [Video Tutorials](https://github.com/dattalab/moseq2-app/wiki/Video-Tutorials)
+  - [Video Tutorials](https://github.com/dattalab/moseq2-app/wiki/Tutorials#video-tutorials)
 * **Other Resources**
   * [Developer Guidelines](https://github.com/dattalab/moseq2-app/wiki/MoSeq-Developer-Guidelines)
   * [Submit a Bug Report](https://github.com/dattalab/moseq2-app/issues/new/choose)
