@@ -20,4 +20,4 @@
   * [Visualizing the results](https://github.com/dattalab/moseq2-app/wiki/Analysis:-visualization)
 * **[Troubleshooting](https://github.com/dattalab/moseq2-app/wiki/Troubleshooting)**
   * [Acquisition software](http://github.com/dattalab/moseq2-app/wiki/Troubleshooting:-acquisition)
-  * [Analysis pipeline](http://github.com/dattalab/moseq2-app/wiki/Troubleshooting:-installation-and-analysis)
+  * [Analysis pipeline](https://github.com/dattalab/moseq2-app/wiki/Installation-Troubleshooting)
