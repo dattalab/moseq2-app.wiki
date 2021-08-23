@@ -9,7 +9,7 @@
   * [Acquisition System Requirements](https://github.com/dattalab/kinect2-nidaq/wiki/Acquisition-System-Requirements)
 * **[MoSeq2 Installation](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Installation)**
   * [Install MoSeq2 on Windows using Docker](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Windows-using-Docker)
-  * Install MoSeq2 on Windows using Conda <!---Maybe? Sherry is leaning towards no-->
+  * [Install MoSeq2 on Windows using Conda](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq2-on-Windows-using-Conda)
   * [Install MoSeq2 on MacOS using Docker](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Docker)
   * [Install MoSeq2 on MacOS using Conda](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Conda)
   * [Install MoSeq2 on Linux using Conda](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Linux-using-Conda)
