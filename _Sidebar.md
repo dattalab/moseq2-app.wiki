@@ -1,6 +1,6 @@
 * **[Home](https://github.com/dattalab/moseq2-app/wiki)**
 * **[Changelog](https://github.com/dattalab/moseq2-app/wiki/Changelog)**
-* **[Acquisition](https://github.com/dattalab/moseq2-app/wiki)** <!---Acquisition summary page points back to home to avoid having additional summary page-->
+* **[Acquisition](https://github.com/dattalab/moseq2-app/wiki#set-up-acquisition-hardware-and-software)**
   * [Kinect2](https://github.com/dattalab/kinect2-nidaq/wiki/Setup)
   * [Azure](https://github.com/dattalab/moseq-azure/wiki/Setup)
   * [Bill of Materials](https://github.com/dattalab/kinect2-nidaq/wiki/Setup:-bill-of-materials)
