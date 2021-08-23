@@ -1,3 +1,46 @@
+## Latest / 08-20-2021
+- Update to moseq2-extract == xxx
+- Update to moseq2-pca == xxx
+- Update to moseq2-model == xxx
+- Update to moseq2-viz == xxx
+  ### Cross-Repo Common Edits
+
+## 0.2.0 / 06-01-2020
+- Update to moseq2-extract == 0.5.0
+- Update to moseq2-pca == 0.3.0
+- Update to moseq2-model == 0.4.0
+- Update to moseq2-viz == 0.3.0
+
+  ### Cross-Repo Common Edits
+- Added complete codebase documentation.
+- Added unit testing+integration testing suites. 
+- Added Makefile to download test data from S3 bucket, (used for TravisCI testing)
+- Updated travisCI testing protocol; created job matrices testing MoSeq2 on python versions >=3.6 
+- Refactored codebase to use wrapper functions, merging functionality between CLI and GUI
+- Locked all setup.py dependency versions
+- Added installed-version checking cli command
+
+## 0.1.3 / 06-02-2019
+
+## 0.1.2 / 01-14-2019
+
+## 0.1.1 / 10-04-2018
+
+## 0.1.0 / 2018-08-20
+
+- First release!
+
+
+
+
+
+
+
+
+
+
+
+***
 ## Latest / 2020-06-01
 ### Cross-Repo Common Edits
 * Added complete codebase documentation.
