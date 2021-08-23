@@ -31,7 +31,7 @@ __Note: if your data was acquired using an Azure Kinect, you will not have `dept
 ```
 ### After generating `progress.yaml`, `config.yaml`, and downloading the `Flip Classifier File`
 
-Running the Main MoSeq Notebook on your data the first time, the Notebook will generate necessary yaml files in the analysis pipeline. You can find more information in the [yaml Files in MoSeq Pipeline section](loremipsum).
+Running the Main MoSeq Notebook on your data the first time, the Notebook will generate necessary yaml files in the analysis pipeline. You can find more information in the [yaml Files in MoSeq Pipeline section](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#yaml-files-in-moseq-pipeline).
 ```
 .
 └── <base_dir>/
