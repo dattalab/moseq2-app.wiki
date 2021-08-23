@@ -1,3 +1,4 @@
+## Test Datasets
 We have three datasets for users to explore MoSeq's functionalities. In the datasets, the mice are injected with amphetamine in some sessions and saline in others. We want to use these datasets to show users how MoSeq is useful in distinguishing different behavioral patterns in different experiment groups.
 
 ### Small Dataset
@@ -22,3 +23,8 @@ You can download the extracted full dataset using [this download script](https:/
 ```bash
 ./download_extracted_full_dataset.sh
 ```
+
+## Good Extraction and Bad Extraction Example Sessions
+We have provided 2 short testing sessions to exemplify what a good versus bad extraction looks like. 
+- [An example of a good recording](https://storage.googleapis.com/moseq2-examples/good-session.tar.gz)
+- [a bad example recording](https://storage.googleapis.com/moseq2-examples/bad-session.tar.gz)
