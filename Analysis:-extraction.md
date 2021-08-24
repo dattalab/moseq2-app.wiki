@@ -195,50 +195,6 @@ The above command will recursively search the current working directory for full
  files contained within their respective `proc/` directories into a new folder `aggregate_results` under a new name. 
  Finally, it will generate the `moseq2-index.yaml` file in the current working directory, which contains all the c. 
 
-```
-crop_size:
-- 80
-- 80
-bg_roi_dilate:
-- 10
-- 10
-bg_roi_shape: ellipse
-bg_roi_index: 0
-bg_roi_weights:
-- 1
-- 0.1
-- 1
-min_height: 10
-max_height: 100
-fps: 30
-flip_classifier: /home/jm447/moseq2/flip_classifier_k2_largemicewithfiber.pkl
-flip_classifier_smoothing: 51
-use_tracking_model: true
-tracking_model_ll_threshold: -100
-tracking_model_mask_threshold: -16
-tracking_model_ll_clip: -100
-tracking_model_segment: true
-cable_filter_iters: 0
-cable_filter_shape: rectangle
-cable_filter_size:
-- 5
-- 5
-tail_filter_iters: 1
-tail_filter_size:
-- 9
-- 9
-tail_filter_shape: ellipse
-spatial_filter_size:
-- 3
-temporal_filter_size:
-- 0
-chunk_size: 1000
-chunk_overlap: 0
-output_dir:
-write_movie: true
-use_plane_bground: false
-config_file:
-```
 The copied files in the `aggregate_results/` will be named according to the variables in the recording's
  `metadata.json` file with the following naming scheme: `{start_time}_{session_name}_{subject_name}`.
 
