@@ -89,7 +89,10 @@ __Warning tests__:
 
 ## CLI Instructions
 
-Extraction and alignment of the mouse from raw depth videos is done using the [MoSeq2-extract library](https://github.com/dattalab/moseq2-extract). Most usage patterns are available via passing `--help` on the command line.  To see the available command,
+Extraction and alignment of the mouse from raw depth videos is done using the
+ [MoSeq2-extract library](https://github.com/dattalab/moseq2-extract).
+ The CLI usage patterns are available via passing `--help` on the command line.  
+ To see all the available commands,
 
 ```sh
 moseq2-extract --help
