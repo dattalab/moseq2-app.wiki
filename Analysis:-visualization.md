@@ -44,15 +44,15 @@ If there are multiple models in the inputted folder,
 moseq2-viz get-best-model model_dir/ _pca/changepoints.h5 model_pca_changepoints
 ```
 
-If you used a custom filename, you can pass this as an option to `generate-index` (use `--help` to figure out which options to use here).  Now we can make some crowd movies,
+### Step 2: Generate Syllable Crowd Movies
 
 ```bash
-# generates 40 crowd movies
-moseq2-viz make-crowd-movies moseq2-index.yaml my_model.p 
+# generates crowd movies for the top 40 syllables with a maximum of 20 different examples of the syllable
+moseq2-viz make-crowd-movies moseq2-index.yaml my_model.p --max-syllable 40 --max-examples 20
 ```
 
 ```bash
-# generates 1 crowd movie of syllable "1"
+# generates 1 crowd movie of syllable "1" 
 moseq2-viz make-crowd-movies moseq2-index.yaml my_model.p --specific-syllable 1 
 ```
 
@@ -66,7 +66,6 @@ moseq2-viz make-crowd-movies moseq2-index.yaml my_model.p -separate-by groups --
 moseq2-viz make-crowd-movies moseq2-index.yaml my_model.p -separate-by sessions -s session1 -s session2 --specific-syllable 1
 ```
 
-This will then generate crowd movies for your fit model.  To look at the usages,
 
 ```bash
 moseq2-viz plot-stats moseq2-index.yaml my_model.p --stat usage
