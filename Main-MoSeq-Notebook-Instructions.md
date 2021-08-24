@@ -58,7 +58,7 @@ Use this interactive tool to optimize the extraction parameters before extractin
 - Use the `Frame Range to Extract` slider to select the range of frames to include in the preview video segment. Click `Extract Example` to extract the selected frames and display the preview video.
 - **If the parameters for the session's ROI are acceptable, the dot next to the session name will turn green, indicating that the session is ready for extraction**. If the parameters for ROI haven't been examined or are not acceptable, the dot next to the session name will be red.
 - Click `Save ROI` if you want to save the current parameters and mark the session as passing, ignoring the warning.
-- Click `Check All Sessions` to check if the parameters for all the sessions are acceptable. If you have set parameters for specific sessions, those parameters will be checked. Otherwise, the default and autodetect parameters will be checked. A set of filters described [here](loremipsum) will be applied to detect possible poor extractions.
+- Click `Check All Sessions` to check if the parameters for all the sessions are acceptable. If you have set parameters for specific sessions, those parameters will be checked. Otherwise, the default and autodetect parameters will be checked. A set of filters described [here](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#check-all-session-protocol) will be applied to detect possible poor extractions.
 - Click `Save Parameters` to save the parameters for extraction when all sessions pass.
 
 
@@ -96,8 +96,8 @@ __Warning tests__:
     1. Mouse is stationary for >5% of the session.
     2. Mouse's position distribution is at least 2 standard deviations away from the mean of all the sessions, measured using Kullback–Leibler divergence. (This would occur, for example, if a mouse explored a much larger or smaller region of the arena compared to the other recordings in the dataset.)
 
-## Group Setter
-The `group` field in the `moseq2-index.yaml` is used to store group labels, so the sessions can be grouped by experimental design for downstream analysis. Group labels in the `moseq2-index.yaml` can be used analyses comparing different cohorts or experimental conditions. Initially, all sessions are labeled "default" and the Group Setter tool below is used to assigning group labels to sessions. This step requires that all your sessions have a metadata.json file containing a session name.
+## Specify Groups
+The tool is intended for users to specify groups for the sessions interactively. The `group` field in the `moseq2-index.yaml` is used to store group labels, so the sessions can be grouped by experimental design for downstream analysis. Group labels in the `moseq2-index.yaml` can be used analyses comparing different cohorts or experimental conditions. Initially, all sessions are labeled "default" and the Group Setter tool below is used to assigning group labels to sessions. This step requires that all your sessions have a metadata.json file containing a session name.
 <!---Group setter img-->
 Usage:
 - Run the following cell to launch the Group Setter tool.
@@ -109,23 +109,26 @@ Usage:
 
 ## Scalar Summary for Further Extraction Diagnostics
 <!---I am not sure how I feel about this. Yes, users can use this tool to diagnose outliers, but do we want to give them some instructions on how to use this tool and how is this information relevant? Do we want to give users some threshold for STD, or diff between mean?-->
-The following visualization tools could be used to discover sessions where the measured mouse sizes, speeds are possible outliers. If outlier sessions do exist, refer to the following diagnostic steps:
-- Preview the extraction video using the [Preview Extractions tool](#Review-Extraction-Output-(optional)) and check for any irregularities that could indicate the session either need to be re-extracted or discarded (due to different forms of corruption).
-- Run the [Position Heatmaps Cell](#Plot-Position-Heatmaps-For-Each-Session-(Optional)) to determine whether a session's ROI was correctly computed.
+**Running Further Extraction Diagnostics tool is optional.** Running this tool, scalar values such as mouse sizes and speeds are plotted and you can interactively identify sessions that may be outliers. If you are modeling more than one groups, it is essential for MoSeq that the scalar values related mouse size are not too different, meaning that the length, width and height of the mouse across sessions should be similar. Otherwise, the data should be preprocessed before the modeling step.<!---we should provide some kind of threshold here to say when to exclude sessions, or normalize the size. Not sure how far we should go there -->
+
+If outlier sessions do exist, you can review the extraction video using the Preview Extractions tool and check for any irregularities that could indicate the session either need to be re-extracted or discarded (due to different forms of corruption).
 
 # PCA
-
-
 ## Fitting PCA
+Fit PCA to your extracted data to determine the principal components (PCs) that explain the largest possible variance in your dataset. The PCs should look smooth and well-defined. The PCs should explain >90% of the variance in the dataset using around 10 PCs. If this isn't the case, check out our [Wiki](https://github.com/dattalab/moseq2-app/wiki) for more information. 
 
-Fit PCA to your extracted data to determine the principal components (PCs) that explain the largest possible variance in your dataset. The PCs should look smooth and well-defined. The PCs should explain >90% of the variance in the dataset using around 10 PCs. If this isn't the case, check out our [Wiki](https://github.com/dattalab/moseq2-app/wiki) for more information. If running PCA locally, progress can be monitored using the [dask server](https://localhost:8787/)
-
-## Computing Model-Free Changepoints (Optional) 
-
+## Computing Model-Free Changepoints (Optional)
 This step can be used to determine a target syllable duration for the modeling step. Typically the distribution of change-point durations is smooth, left-skewed, and peak around 0.3 seconds. If that is not the case, check out our [Wiki](https://github.com/dattalab/moseq2-app/wiki) for more information.
 
 __Note: the parameters below are configured for C57 mouse data, and have not been tested for other strains/species.__
 
-
-
 # ARHMM Modelling
+## Fitting ARHMM Model
+Fitting the ARHMM typically requires adjusting the `kappa` hyperparameter to achieve a target syllable duration (higher values of `kappa` lead to longer syllable durations). The target duration can be determined using change-points analysis or set heuristically to 0.3-0.4 seconds based on prior literature. In the code below, set `kappa` to `'scan'` to run a family of models with different `kappa` values and use the "Get Best Model Fit" cell to pick an optimal value. We recommend fitting for 100-200 iterations to pick `kappa`. For final model fitting, set `kappa` to the chosen value and fit for ~1000 iterations. 
+
+__Note: if loading a model checkpoint, ensure the modeling parameters (especially the selected groups) are identical to that of the checkpoint. Otherwise the model will fail.__
+
+## Finding Best Model Fit
+Use this feature to determine whether the trained model has captured median syllable durations that match the principal components changepoints.
+
+This feature can also return the best model from a list of models found in the `progress_paths['model_session_path']`.
