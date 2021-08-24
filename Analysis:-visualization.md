@@ -74,30 +74,22 @@ Next we can visualize what we call `scalars` such as velocity and average measur
 moseq2-viz plot-scalar-summary moseq2-index.yaml
 ```
 
+### Step 4: Plot Group Position Heatmaps
+
+To visualize the average position density heatmaps per group, run:
 
 ```bash
-moseq2-viz add-group -k SubjectName -v "mouse2" -g group2 moseq2-index.yaml
+moseq2-viz plot-group-position-heatmaps moseq2-index.yaml
 ```
 
-If you have a list of values you want to add to a group, use the following syntax,
+### Step 5: Plot Session Position Heatmaps
+
+To visualize the position density heatmaps per sessions, run:
 
 ```bash
-moseq2-viz add-group -k SubjectName -v "mouse3" -v "mouse4" -v "mouse8" -v "mouse100" -g "groupd" moseq2-index.yaml
+moseq2-viz plot-verbose-position-heatmaps moseq2-index.yaml
 ```
 
-With the groups specified we can visualize things a few different ways. First, we can plot the syllable usages for each group (average and bootstrap confidence interval shown on a per session basis, i.e. one sample is one session),
-
-```bash
-moseq2-viz plot-stats moseq2-index.yaml my_model.p --group group1 --group group2
-```
-
-To plot the average velocity of the rodent for each syllable,
-
-```bash
-moseq2-viz plot-stats moseq2-index.yaml my_model.p --stat velocity_2d_mm --group group1 --group group2
-```
-
-Next we can visualize what we call `scalars` such as velocity and average height,
 
 ```bash
 moseq2-viz plot-scalar-summary moseq2-index.yaml
