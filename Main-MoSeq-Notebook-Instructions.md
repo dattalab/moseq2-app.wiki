@@ -1,1 +1,131 @@
-Main MoSeq Notebook Instructions
+# Overview
+Main MoSeq Notebook has 3 parts, extraction, PCA, and ARHMM Modeling. These more detailed instructions are complementary to the instructions in the notebook. 
+# Project Setup
+## Files and Directory Structure
+### Currently Supported Depth File Extensions
+The currently accepted depth data extensions are:
+- `.dat` (raw depth files from our kinect2 data acquisition software)
+- `.tar.gz` (compressed depth files from our kinect2 data acquisition software)
+- `.avi` (compressed depth files from the `moseq2-extract` command line interface)
+- `.mkv` (generated from Microsoft's recording software for the Azure Kinect)
+
+**We recommend recording more than 10 hours of depth video (~1 million frames at 30 frames per second) to ensure quality MoSeq models**
+
+Each MoSeq project is contained within a base directory. To better organize the extraction, modeling and analysis results, you can copy the MoSeq notebooks to the base directory. At this stage, the base directory should contain **separate subfolders** for each depth recording session, as shown below:
+
+```
+.                   ** current working directory
+└── <base_dir>/     ** base directory with all depth recordings
+    ├── session_1/  ** - the folder containing all of a single session's data
+    ├   ├── depth.dat        # depth data - the recording itself
+    ├   ├── depth_ts.txt     # timestamps - csv/txt file of the frame timestamps
+    ├   └── metadata.json    # metadata - json file that contains the rodent's info (group, subjectName, etc.)
+    ...
+    ├── session_n/ **
+    ├   ├── depth.dat
+    ├   ├── depth_ts.txt
+    └── └── metadata.json
+
+```
+
+__Note: if your data was acquired using an Azure Kinect, you will not have `depth_ts.txt` or `metadata.json` in your session subfolders. MoSeq will automatically generate the necessary files.__ The directory structure would be the following:
+```
+.
+└── Data_Directory/
+    ├── session_1/ ** - the folder containing all of a single session's data
+    ├   └── session_1.mkv    # depth data - the recording itself
+    ...
+    ├── session_n/ **
+    └── └── session_n.mkv
+    
+```
+
+During project setup, the notebook generates or restores variables from `progress.yaml` and `config.yaml`, and download the pre-trained flip classifier model file for extraction if the file doesn't exit yet. You can read more about directory structures and the yaml files [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline).
+
+# Raw Data Extraction
+## Interactive ROI Detection Tool
+**Running Interactive ROI Detection Tool is optional.** Running this tool, the depth of the bucket in each session gets automatically detected and the values are stored in `session-config.yaml`. This tool is useful to diagnose certain extraction anomalies, properly remove any noise or wall reflections, indicate min and max rodent heights to capture, filtering out tails or cables, etc. These manually set parameters for each session are also stored in `session-config.yaml`.
+
+Use this interactive tool to optimize the extraction parameters before extracting all of your data. Most of the parameters are related to detecting the Region of Interest (ROI), which is the region occupied by the mouse. This tool can also be used to catch possibly corrupted or inconsistent sessions, and to diagnose ROI detection/extraction errors.
+
+<!---interactive roi photo-->
+
+### Instructions
+- Run the ROI Detection Tool cell to launch the tool.
+- Click on a session from `Session Select` to load the session for interactive ROI detection.
+- Drag the slider or change the number on the right of the slider to change the parameters. Click away from the slider such that the handle change from blue to white to set the parameters.
+- Use the `Current Frame` slider to change the displayed preview session frame in the bottom 2 plots.
+- Use the `Frame Range to Extract` slider to select the range of frames to include in the preview video segment. Click `Extract Example` to extract the selected frames and display the preview video.
+- **If the parameters for the session's ROI are acceptable, the dot next to the session name will turn green, indicating that the session is ready for extraction**. If the parameters for ROI haven't been examined or are not acceptable, the dot next to the session name will be red.
+- Click `Save ROI` if you want to save the current parameters and mark the session as passing, ignoring the warning.
+- Click `Check All Sessions` to check if the parameters for all the sessions are acceptable. If you have set parameters for specific sessions, those parameters will be checked. Otherwise, the default and autodetect parameters will be checked. A set of filters described [here](loremipsum) will be applied to detect possible poor extractions.
+- Click `Save Parameters` to save the parameters for extraction when all sessions pass.
+
+
+### Check All Session Protocol
+Upon running `Check All Sessions`, the following checks will occur:
+ - The ROI for each session will be computed (if it wasn't already) using the set of configuration parameters. I.e. the current values of all the displayed widgets.
+ - The number of pixels within each captured ROI will be counted and compared with the latest passing baseline ROI. (If no ROI is considered passing prior to running the command, all the sessions will be compared to the first one).
+Note: If not all the sessions pass, you can navigate to the failing session(s) and fine tune their specific parameters to match the other cases. __Ensure to save the parameters after setting a different/unique parameter set to an individual session.__ This way the `session_config.yaml` will used to extract each session with its respective set parameters.
+
+### Troubleshooting for Not Passing Sessions
+#### ROI Not Detected Correctly
+Adjust the Depth Range Selector to include the depth range of the detected bucket floor distance (which can be found by hovering over the Background image with your mouse). You can also manually enter slider values by clicking on the numbers.
+If the mouse seems to be cropped when at the bucket edge, increase the "dilate iterations" settings to enlarge the size of the included floor area.
+#### Too Much Noise Around Mouse Body
+Use the Rodent Height Threshold Slider to remove any noise/speckle from the bucket floor or walls. 
+Ensure the min height parameter is small enough to only filter out floor reflections. Do not exclude too much of the mouse's body.
+Ensure the max height parameter is large enough to include the largest possible mouse height, (i.e., when the mouse is rearing). A reasonable value is around 100 mm for Kinect v2 recordings.
+Hover over the mouse in either of the bottom two plots to explore its height.
+#### Flagged Session
+If a session is flagged, click on the session and adjust the parameters until the session passes. Click `Save Parameters` to save the parameters. The `Save ROI` button can be used to manually accept a session's parameter set.
+
+__Note: if the cell seems to be running out of memory after the first use, set `compute_all_bgs=False` to reduce the memory pressure.__
+
+### Run Extraction Validation Tests
+__Error tests__: 
+- Count Dropped Frames: an error is raised if a session is missing >5% of the frames based on timestamps (requires a timestamp file).
+- Missing Mouse Check: raises an error if a mouse is missing from the video for any reason for >5% of the session's total frames.
+- Scalar Anomaly: raises an error if >5% of a session's computed scalar values are NaN.
+
+__Warning tests__:
+- Size Anomaly: Warning is raised when a mouse's detected body size on a given frame is greater than 2 standard deviations from the mean size throughout the session.
+- Scalar Anomaly: Warning is when scalar values such as velocity, height, etc. on a given frame are classified as outliers using the [EllipticEnvelope
+](https://scikit-learn.org/stable/modules/generated/sklearn.covariance.EllipticEnvelope.html) algorithm. 
+- Position Anomaly: There are two cases that raise warnings:
+    1. Mouse is stationary for >5% of the session.
+    2. Mouse's position distribution is at least 2 standard deviations away from the mean of all the sessions, measured using Kullback–Leibler divergence. (This would occur, for example, if a mouse explored a much larger or smaller region of the arena compared to the other recordings in the dataset.)
+
+## Group Setter
+The `group` field in the `moseq2-index.yaml` is used to store group labels, so the sessions can be grouped by experimental design for downstream analysis. Group labels in the `moseq2-index.yaml` can be used analyses comparing different cohorts or experimental conditions. Initially, all sessions are labeled "default" and the Group Setter tool below is used to assigning group labels to sessions. This step requires that all your sessions have a metadata.json file containing a session name.
+<!---Group setter img-->
+Usage:
+- Run the following cell to launch the Group Setter tool.
+- Click on a column name to sort the table by values in the column.
+- Click the filter button to filter the values in a column.
+- Click on the session to select the session. To select multiple sessions, click the sessions while holding the CTRL/COMMAND key, or click the first and last entry while holding the SHIFT key.
+- Enter the group name in the text field and click `Set Group` to update the `group` column for the selected sessions.
+- Click the `Update Index File` button to save current group assignments.
+
+## Scalar Summary for Further Extraction Diagnostics
+<!---I am not sure how I feel about this. Yes, users can use this tool to diagnose outliers, but do we want to give them some instructions on how to use this tool and how is this information relevant? Do we want to give users some threshold for STD, or diff between mean?-->
+The following visualization tools could be used to discover sessions where the measured mouse sizes, speeds are possible outliers. If outlier sessions do exist, refer to the following diagnostic steps:
+- Preview the extraction video using the [Preview Extractions tool](#Review-Extraction-Output-(optional)) and check for any irregularities that could indicate the session either need to be re-extracted or discarded (due to different forms of corruption).
+- Run the [Position Heatmaps Cell](#Plot-Position-Heatmaps-For-Each-Session-(Optional)) to determine whether a session's ROI was correctly computed.
+
+# PCA
+
+
+## Fitting PCA
+
+Fit PCA to your extracted data to determine the principal components (PCs) that explain the largest possible variance in your dataset. The PCs should look smooth and well-defined. The PCs should explain >90% of the variance in the dataset using around 10 PCs. If this isn't the case, check out our [Wiki](https://github.com/dattalab/moseq2-app/wiki) for more information. If running PCA locally, progress can be monitored using the [dask server](https://localhost:8787/)
+
+## Computing Model-Free Changepoints (Optional) 
+
+This step can be used to determine a target syllable duration for the modeling step. Typically the distribution of change-point durations is smooth, left-skewed, and peak around 0.3 seconds. If that is not the case, check out our [Wiki](https://github.com/dattalab/moseq2-app/wiki) for more information.
+
+__Note: the parameters below are configured for C57 mouse data, and have not been tested for other strains/species.__
+
+
+
+# ARHMM Modelling

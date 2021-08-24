@@ -1,1 +1,0 @@
-moseq2-pca CLI Example
