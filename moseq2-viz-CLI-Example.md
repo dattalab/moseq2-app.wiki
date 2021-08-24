@@ -1,0 +1,1 @@
+moseq2-viz CLI Example
