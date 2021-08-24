@@ -147,13 +147,22 @@ Upon completion, a `pca_scores.h5` file will be created in the same directory as
 
 This command can also be run on Slurm using the same syntax as above.
 
+### Step 3: Compute Model-Free Changepoints
 
-## change points
-<!---
-## [OPTIONAL] Compute Principle Component Scores
-- **Run the following cell** to compute principle component scores.
+Computing the Model-Free Changepoints of your dataset requires both the `pca.h5` and `pca_scores.h5` 
+ to be successfully precomputed.
+ 
+Run the following command to compute the Model-Free Changepoints captured by your Principal Components:
+```sh
+moseq2-pca compute-changepoints
+```
 
-Model-free syllable changepoints can be used to determine a target syllable duration for the modeling step. Typically the distribution of change-point durations is smooth, left-skewed, and peak around 0.3 seconds. If that is not the case, check out our [Wiki](https://github.com/dattalab/moseq2-app/wiki) for more information.
-
-__Note: the parameters below are configured for C57 mouse data, and have not been tested for other strains/species.__
--->
+Upon completion, you should have a few additional files in the `_pca/` folder that all begin with "changepoints_":
+ - `changepoints.h5`: HDF5 file that contains the computed changepoints for each session used to
+  produce the block duration distribution plot.
+ - `changepoints_dist.pdf/png`: Images that contain the distribution of behavior block durations captured by the PCs.
+ 
+The changepoint distribution is typically a left-skewed distribution that has a median block duration of ~0.3 seconds.
+ Below is an example of an outputted changepoint distribution.
+ 
+<img src="https://github.com/dattalab/moseq2-pca/blob/dev/media/CP_Ex.png" width=350 height=350>
