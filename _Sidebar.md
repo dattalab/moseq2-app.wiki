@@ -33,7 +33,7 @@
     * [ARHMM Modeling](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#arhmm-modeling)
   * [Command Line Interface for Visualization](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization)
     * Generate Crowd Movies
-    * Position Heatmaps
+    * Further Extraction Diagnostics
     * Plot Syllable Stats
     * Plot Syllable Transition Graph
 * **[Troubleshooting and Tips](https://github.com/dattalab/kinect2-nidaq/wiki/Troubleshooting)**
