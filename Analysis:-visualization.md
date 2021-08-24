@@ -90,24 +90,25 @@ To visualize the position density heatmaps per sessions, run:
 moseq2-viz plot-verbose-position-heatmaps moseq2-index.yaml
 ```
 
+### Step 6: Plot Syllable Statistics
 
+- Plot Syllable Usages
 ```bash
-moseq2-viz plot-scalar-summary moseq2-index.yaml
+moseq2-viz plot-stats moseq2-index.yaml my_model.p --stat usage
 ```
 
-To visualize the average position density heatmaps per group,
-
+- Plot Syllable Usages sorted by the usage difference between two groups.
 ```bash
-moseq2-viz plot-group-position-heatmaps moseq2-index.yaml
+# plot stat difference between 2 groups
+moseq2-viz plot-stats moseq2-index.yaml my_model.p --stat usage -o difference --ctrl-group group1 --exp-group group2
 ```
 
-To visualize the position density heatmaps per sessions,
+To plot the average velocity of the mice for each syllable,
 
 ```bash
-moseq2-viz plot-verbose-position-heatmaps moseq2-index.yaml
+moseq2-viz plot-stats moseq2-index.yaml my_model.p --stat velocity_2d_mm --group group1 --group group2
 ```
 
-You don't need to specify groups or a model here, by default each group is shown separately. Finally, we can visualize the transition graphs and their differences,
 
 ```bash
 moseq2-viz plot-transition-graph moseq2-index.yaml my_model.p --group group1 --group group2
