@@ -104,6 +104,20 @@ Then to see the options available for each command, e.g.,
 moseq2-extract extract --help
 ```
 
+### Step 1: Generate a Configuration File: `config.yaml`
+The configuration file contains all the configurable parameters that will be used throughout the entire MoSeq pipeline.
+The `config.yaml` file can be passed to most MoSeq2 CLI commands to override any default parameters with the values
+contained within the `config.yaml`.
+
+To generate the initial default `config.yaml` file, run the following command:
+```sh
+moseq2-extract generate-config # generates a config.yaml file in the current directory
+```
+Or, to generate the `config.yaml` in a specified location pass the `-o` flag.
+```sh
+moseq2-extract generate-config -o ./subfolder/config.yaml # generates a config.yaml file in provided subfolder (if it exists)
+```
+
 ### Extracting data (interactive)
 
 To extract data, simply point `moseq2 extract` to any `depth.dat` file,
