@@ -4,6 +4,16 @@ View the [Interactive Model Results Notebook](https://github.com/dattalab/moseq2
 
 ## CLI Instructions
 
+__Note: if you are modeling more than one experimental group, 
+ ensure that you have already set the groups in the `moseq2-index.yaml` 
+ file prior to creating any visualizations.__
+ 
+To view additional configuration parameters for any of the commands listed below,
+ use the `--help` flag after the `moseq2-viz` command name. E.g:
+```bash
+moseq2-viz plot-stats --help # "plot-stats" can be replaced with any command listed below
+``` 
+
 Let's say your directory now looks like this,
 ```bash
 .
