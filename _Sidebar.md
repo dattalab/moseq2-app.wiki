@@ -14,11 +14,11 @@
   * [Install MoSeq2 on MacOS using Conda](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Conda)
   * [Install MoSeq2 on Linux using Conda](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Linux-using-Conda)
   
-* **[Analysis Pipeline](https://github.com/dattalab/moseq2-app/wiki/Analysis-Pipeline)** <!---Summary of the notebooks and analysis pipeline-->
+* **[Analysis Pipeline](https://github.com/dattalab/moseq2-app/wiki/Analysis-Pipeline)**
   * [Directory Structures and Intermediate Files](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline)
   * [Main MoSeq Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions)
     * [Project Setup](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#project-setup)
-    * [Raw Data Extraction]((https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#raw-data-extraction))
+    * [Raw Data Extraction](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#raw-data-extraction)
     * [PCA](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#pca)
     * [ARHMM Modeling](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#arhmm-modelling)
   * [Interactive Model Results Exploration Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions)
