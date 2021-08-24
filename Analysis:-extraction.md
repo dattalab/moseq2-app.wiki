@@ -118,6 +118,31 @@ Or, to generate the `config.yaml` in a specified location pass the `-o` flag.
 moseq2-extract generate-config -o ./subfolder/config.yaml # generates a config.yaml file in provided subfolder (if it exists)
 ```
 
+### Step 2: Download the Flip Classifier
+MoSeq2 uses a Random Forest flip classifier to guarantee that the mouse's nose is always pointed to the right
+ after cropping and rotationally aligning the depth videos. The flip classifiers we provide are trained 
+ for experiments run with C57BL/6 mice using Kinect v2 depth cameras.
+ 
+To download a pre-trained flip classifier, run the following command:
+```sh
+# The command below will prompt for input to indicate which one of 3 flip classifiers to download
+moseq2-extract download-flip-file 
+```
+
+The following command shows how to download a pre-trained flip classifier
+ and add automatically add its path to your existing `config.yaml` file.
+```sh
+# The command below will prompt for input to indicate which one of 3 flip classifiers to download
+moseq2-extract download-flip-file --config-file config.yaml
+```
+
+Upon the command's completion, the flip classifier pickle (`.pkl`) file will be saved to your current working directory. 
+
+#### Train Your Own Flip Classifier  
+If your dataset does not work with our pre-trained flip classifiers, we provide a flip-classifier training
+ [notebook](https://github.com/dattalab/moseq2-app/blob/dev/notebooks/Flip%20Classifier%20Training%20Notebook.ipynb). After using this notebook, add the absolute path of your custom classifier
+  to the `flip_classifier` field `config.yaml` file.
+
 ### Extracting data (interactive)
 
 To extract data, simply point `moseq2 extract` to any `depth.dat` file,
