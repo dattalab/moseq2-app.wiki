@@ -1,3 +1,5 @@
+# Overview
+
 Command Line Interface for Visualization
 ## CLI Instructions
 
@@ -27,7 +29,7 @@ Let's say your directory now looks like this,
 `moseq2-viz` contains all the functionality in order to produce visualizations from the
  extraction and modeling results.
 
-### Step 1: Get Best Fit Model
+# Get Best Fit Model
 
 This command will save a plot `model_pca_changepoints.png/pdf` showing the comparative changepoint distribution curves
  between the trained model and the PCA scores. 
@@ -41,7 +43,7 @@ If there are multiple models in the inputted folder,
 moseq2-viz get-best-model model_dir/ _pca/changepoints.h5 model_pca_changepoints
 ```
 
-### Step 2: Generate Syllable Crowd Movies
+# Generate Syllable Crowd Movies
 
 ```bash
 # generates crowd movies for the top 40 syllables with a maximum of 20 different examples of the syllable
@@ -62,8 +64,8 @@ moseq2-viz make-crowd-movies moseq2-index.yaml my_model.p -separate-by groups --
 # generates N crowd movies of syllable "1" with examples from specified sessions. For N = number of given session names.
 moseq2-viz make-crowd-movies moseq2-index.yaml my_model.p -separate-by sessions -s session1 -s session2 --specific-syllable 1
 ```
-
-### Step 3: Plot Scalar Summary
+# Further Extraction Diagnostics
+## Plot Scalar Summary
 
 Next we can visualize what we call `scalars` such as velocity and average measured height, length, etc.:  
 
@@ -71,7 +73,7 @@ Next we can visualize what we call `scalars` such as velocity and average measur
 moseq2-viz plot-scalar-summary moseq2-index.yaml
 ```
 
-### Step 4: Plot Group Position Heatmaps
+## Plot Group Position Heatmaps
 
 To visualize the average position density heatmaps per group, run:
 
@@ -79,7 +81,7 @@ To visualize the average position density heatmaps per group, run:
 moseq2-viz plot-group-position-heatmaps moseq2-index.yaml
 ```
 
-### Step 5: Plot Session Position Heatmaps
+## Plot Session Position Heatmaps
 
 To visualize the position density heatmaps per sessions, run:
 
@@ -87,7 +89,7 @@ To visualize the position density heatmaps per sessions, run:
 moseq2-viz plot-verbose-position-heatmaps moseq2-index.yaml
 ```
 
-### Step 6: Plot Syllable Statistics
+## Plot Syllable Statistics
 
 - Plot Syllable Usages
 ```bash
@@ -106,7 +108,7 @@ To plot the average velocity of the mice for each syllable,
 moseq2-viz plot-stats moseq2-index.yaml my_model.p --stat velocity_2d_mm --group group1 --group group2
 ```
 
-### Step 7: Plot Syllable Transition Graphs
+## Plot Syllable Transition Graphs
 Finally, we can visualize the transition graphs and their differences. 
  You don't need to specify groups or a model here, by default each group's transition graph is plotted separately. 
 
