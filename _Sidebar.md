@@ -23,7 +23,7 @@
     * [ARHMM Modeling](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#arhmm-modelling)
   * [Interactive Model Results Exploration Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions)
     * [Project Setup](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#project-setup)
-    * [Syllable Statistics](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#syllable-statistics)
+    * [Compute Syllable Statistics](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#syllable-statistics)
     * [Interactive Syllable Labelling](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#interactive-syllable-labelling)
     * [Interactive Syllable Statistics Graphing](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#interactive-syllable-statistics-graphing)
     * [Syllable Transition Analysis](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#syllable-transition-analysis)
