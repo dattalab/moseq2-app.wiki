@@ -359,6 +359,20 @@ print(results['labels'])
 [-5, -5, -5, 0, 0, 48, 57, 57] 
 ```
 
+### Step 1: Get Best Fit Model
+
+This command will save a plot `model_pca_changepoints.png/pdf` showing the comparative changepoint distribution curves
+ between the trained model and the PCA scores. 
+ 
+If there are multiple models in the inputted folder, 
+ then the outputted figure will show multiple __dashed__ distribution curves representing distributions of unselected models,
+ and 2 __solid__ distribution curves: 1 for the "Best"/chosen model with respect to the PCA-Changepoint durations,
+ and 1 for the PCA-based Changepoint Distribution.
+  
+```bash
+moseq2-viz get-best-model model_dir/ _pca/changepoints.h5 model_pca_changepoints
+```
+
 # Additional Resources
 **moseq2-extract** [[Repository](https://github.com/dattalab/moseq2-extract)][[Documentation](https://github.com/dattalab/moseq2-extract/blob/release/Documentation.pdf)]
 
