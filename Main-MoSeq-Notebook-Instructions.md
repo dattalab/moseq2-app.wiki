@@ -1,5 +1,5 @@
 # Overview
-Main MoSeq Notebook has 3 parts, extraction, PCA, and ARHMM Modeling. These more detailed instructions are complementary to the instructions in the notebook. 
+Main MoSeq Notebook has 3 parts, extraction, PCA, and ARHMM Modeling. These more detailed instructions are complementary to the instructions in the notebook. This notebook should be run linearly.
 # Project Setup
 ## Files and Directory Structure
 ### Currently Supported Depth File Extensions
