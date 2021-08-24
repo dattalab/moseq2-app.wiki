@@ -178,15 +178,22 @@ If everything worked, you should see an extraction that looks (within reason) li
 
 [[https://github.com/dattalab/moseq2-docs/blob/master/media/videos/good_recording.gif]]
 
-### Extracting data (batch)
+### Step 4: Aggregate Results and Generate Index File: `moseq2-index.yaml`
+Once all of your raw data recordings have been extracted and are good quality, we must consolidate all of
+ the output files in a single folder: `aggregate_results/`, in order to simplify keeping track of the training data.
+ 
+Additionally, an Index File: `moseq2-index.yaml`, is generated upon creating the `aggregate_results/` folder.
+ The `moseq2-index.yaml` is used to hold the metadata and unique identifiers (`uuid`) for
+ all the extracted sessions included in `aggregate_results/` folder.
 
-For batch extractions, you will need [moseq2-batch](https://github.com/dattalab/moseq2-batch) installed.  First, you need to generate a configuration file to use as the basis for the batch job.  This can be generated with the defaults by issuing the following, 
-
+To aggregate your extraction results and generate the corresponding Index File, run the following command:
+```sh
+moseq2-extract aggregate-results
 ```
-moseq2-extract generate-config
-```
 
-This produced a file, `config.yaml`, that will specify the options for your batch.  You will need to copy the path to your flip classifier to the key `flip_classifier`.  As an example,
+The above command will recursively search the current working directory for fully extracted recordings, copy the
+ files contained within their respective `proc/` directories into a new folder `aggregate_results` under a new name. 
+ Finally, it will generate the `moseq2-index.yaml` file in the current working directory, which contains all the c. 
 
 ```
 crop_size:
@@ -232,6 +239,15 @@ write_movie: true
 use_plane_bground: false
 config_file:
 ```
+The copied files in the `aggregate_results/` will be named according to the variables in the recording's
+ `metadata.json` file with the following naming scheme: `{start_time}_{session_name}_{subject_name}`.
+
+
+### Extracting data (batch)
+
+For batch extractions, you will need [moseq2-batch](https://github.com/dattalab/moseq2-batch) installed.  
+First, you need to generate a configuration file and download a flip classifier 
+to use as the basis for the batch job as specified in [Steps 1&2](#Step-1-Generate-a-Configuration-File).
 
 Next, run the following command to format the commands for a Slurm cluster, and pipe them to a file for executing later, `batch_command.sh`.
 
