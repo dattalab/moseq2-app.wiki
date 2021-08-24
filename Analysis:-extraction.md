@@ -198,6 +198,28 @@ The above command will recursively search the current working directory for full
 The copied files in the `aggregate_results/` will be named according to the variables in the recording's
  `metadata.json` file with the following naming scheme: `{start_time}_{session_name}_{subject_name}`.
 
+### Step 5: Specify Index File Groups
+Here, the metadata for each session, stored in `metadata.json`, comes in handy,
+ since this is loaded into the `metadata` field for each file, which is now assigned a unique key
+ (so if you move your data around we can keep track of it).  Say you have recorded two sessions from two mice,
+  each from a separate treatment group, which we'll call `group1` and `group2`.
+  
+You can use `moseq2-viz add-group` to specify groups in the index.
+
+Below, the command below uses a flag `-k SubjectName` specifying the session metadata variable to search for in the index file, 
+ then the `-v "mouse1"` flag is indicating which individual recordings' group we are updating.
+ `moseq2-viz` will search all of the sessions, and any sessions where the `SubjectName` is "mouse1" will be assigned to group1.
+ If you made a mistake and you want to change the metadata for a particular session, you can modify the yaml file manually.
+ 
+```bash
+moseq2-viz add-group -k SubjectName -v "mouse1" -g group1 moseq2-index.yaml
+```
+
+If you have a list of values you want to add to a group, use the following syntax,
+
+```bash
+moseq2-viz add-group -k SubjectName -v "mouse3" -v "mouse4" -v "mouse8" -v "mouse100" -g "groupd" moseq2-index.yaml
+```
 
 ### Extracting data (batch)
 
