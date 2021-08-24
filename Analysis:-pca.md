@@ -89,11 +89,23 @@ Once complete, you will have a pca_scores file saved in your pca directory. (Exa
 
 ## CLI Instructions
 
-`moseq2-pca` will recursively search for `results.h5` files, so you can organize your directories however you like, as long as you are at least one directory up from the extractions.  To compute the PC coefficients run,
+The following operations are afforded by `moseq2-pca`:
+ - Dimensionality Reduction: Fitting a PCA to to the extracted data to determine the pose trajectories,
+  AKA Principal Components (PCs) that explain the largest possible percentage of the variance in your data. 
+ - Computing Principal Component Scores: Applying the computed PCs onto the extracted data to output
+  dimensionality reduced data points that will be used to train the ARHMM in the following pipeline step.
+ - Computing Model-Free Changepoints: Computing the distribution of block durations of the behaviors
+  as captured by the PC Scores. Primarily used to compare with your ARHMM model fits.
 
-`moseq2-pca train-pca`
-
-Here's how things should look,
+### Step 1: Train PCA
+Once all of your recordings have been correctly extracted and aggregated into the `aggregate_results/` folder.
+ Run the following command to fit the PCA.
+ ```sh
+# the following command reads data from aggregate_results/ and outputs pca.h5 in _pca/
+moseq2-pca train-pca -i aggregate_results/ -o _pca/ 
+```
+ 
+Here's how things should look, 
 
 [[https://github.com/dattalab/moseq2-docs/blob/master/media/tty/pca_training.gif]]
 
@@ -105,35 +117,52 @@ And the corresponding scree plot,
 
 <img src="https://github.com/dattalab/moseq2-docs/blob/master/media/images/pca/pca_scree.png" width="75%">
 
-Note that running locally can be fairly slow, we typically run our PCA and modeling on [Google Compute Engine using Slurm](https://cloudplatform.googleblog.com/2018/03/easy-HPC-clusters-on-GCP-with-Slurm.html).  If you have a GCE Slurm cluster running (or Slurm locally), you need to start the analysis from an interactive node, e.g.
+Note that running locally can be fairly slow, we typically run our PCA and modeling on
+ [Google Compute Engine using Slurm](https://cloudplatform.googleblog.com/2018/03/easy-HPC-clusters-on-GCP-with-Slurm.html).
+  If you have a GCE Slurm cluster running (or Slurm locally), you need to start the analysis from an interactive node, e.g.
+  __Ensure to add the flag `--cluster-type slurm` in order to specify the cluster of choice.__
 
 ```bash
 ssh $slurm_login_node # login to a slurm cluster
 srun --pty --mem=30G -n 5 bash # open an interactive node
-moseq2-pca train-pca --cluster-type slurm --queue short --wall-time 01:00:00 --nworkers 30 --timeout 10
+moseq2-pca train-pca -i aggregate_results/ -o _pca/ --cluster-type slurm
 ```
 
-This will start 30 worker processes using the short queue (so 30 jobs).  It will wait 10 minutes to start the jobs, and then run with whatever workers have kicked off. **NOTE:** you may run into problems using slurm to compute PCA on your University's slurm cluster.  First, try increasing the amount of memory per worker (using the `--memory` option).  Second, try logging into the Dask dashboard (this will automatically start if you have bokeh installed prior to running the command), which is the infrastructure we use for parallelizing this calculation.  If neither of these work, you may need to work with your University's IT department to make sure things are working as expected.     
+Upon completion a new folder, `_pca/`, will have been created containing the following files:
+ -  `pca.h5`: HDF5 file that contains the principal components.
+ - `pca.yaml`: YAML file that contains the configuration variables and metadata used to fit the PCA.
+ - `pca_components.pdf/png`: Image containing a grid of 2D images representing each computed Principal Component.
+ - `pca_scree.pdf/png`: Scree Plot that indicates the total number of computed PCs that explain 90% of the data. 
 
-Now to *apply* the PC coefficients and retrieve the scores run the following in the same directory you run `train-pca`,
+### Step 2: Compute PCA Scores
+
+Now to *apply* the PC coefficients and retrieve the scores,
+ run the following command in the same directory you ran `train-pca`,
 
 ```bash
 moseq2-pca apply-pca
 ```
 
-You should see this, 
-
-[[https://github.com/dattalab/moseq2-docs/blob/master/media/tty/pca_apply.gif]]
+Upon completion, a `pca_scores.h5` file will be created in the same directory as the files generated from `train-pca`.
 
 This command can also be run on Slurm using the same syntax as above.
 
+### Step 3: Compute Model-Free Changepoints
 
-## change points
-<!---
-## [OPTIONAL] Compute Principle Component Scores
-- **Run the following cell** to compute principle component scores.
+Computing the Model-Free Changepoints of your dataset requires both the `pca.h5` and `pca_scores.h5` 
+ to be successfully precomputed.
+ 
+Run the following command to compute the Model-Free Changepoints captured by your Principal Components:
+```sh
+moseq2-pca compute-changepoints
+```
 
-Model-free syllable changepoints can be used to determine a target syllable duration for the modeling step. Typically the distribution of change-point durations is smooth, left-skewed, and peak around 0.3 seconds. If that is not the case, check out our [Wiki](https://github.com/dattalab/moseq2-app/wiki) for more information.
-
-__Note: the parameters below are configured for C57 mouse data, and have not been tested for other strains/species.__
--->
+Upon completion, you should have a few additional files in the `_pca/` folder that all begin with "changepoints_":
+ - `changepoints.h5`: HDF5 file that contains the computed changepoints for each session used to
+  produce the block duration distribution plot.
+ - `changepoints_dist.pdf/png`: Images that contain the distribution of behavior block durations captured by the PCs.
+ 
+The changepoint distribution is typically a left-skewed distribution that has a median block duration of ~0.3 seconds.
+ Below is an example of an outputted changepoint distribution.
+ 
+<img src="https://github.com/dattalab/moseq2-pca/blob/dev/media/CP_Ex.png" width=350 height=350>

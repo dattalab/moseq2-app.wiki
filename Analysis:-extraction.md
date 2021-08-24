@@ -203,7 +203,7 @@ The copied files in the `aggregate_results/` will be named according to the vari
 
 For batch extractions, you will need [moseq2-batch](https://github.com/dattalab/moseq2-batch) installed.  
 First, you need to generate a configuration file and download a flip classifier 
-to use as the basis for the batch job as specified in [Steps 1&2](#Step-1-Generate-a-Configuration-File).
+to use as the basis for the batch job as specified in [Steps 1&2](#Step-1:-Generate-a-Configuration-File:-config.yaml).
 
 Next, run the following command to format the commands for a Slurm cluster, and pipe them to a file for executing later, `batch_command.sh`.
 
