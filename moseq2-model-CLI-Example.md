@@ -1,0 +1,1 @@
+moseq2-model CLI Example
