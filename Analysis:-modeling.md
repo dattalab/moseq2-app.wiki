@@ -80,12 +80,22 @@ moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p --robust
 moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p --robust --separate-trans
 ```
 
-__Note that the model results have -5 prepended to the actual labels to account for the number of lags in the model.  Thus, if you set `nlags` to `3`, and your data has 5 frames, you should see the following,__
+The arguments arguments specify where to find the PC scores and where to store the results,
+ which in this case is a pickle file `model_dir/my_model.p`. When the model is done fitting, your results will be stored there.
+
+**The most important free parameter is `kappa`, which corresponds to the
+ model's prior probability distribution for outputted syllable durations. By default, kappa is 
+ set to the total number of frames in the dataset**. 
+ 
+Increasing the value of kappa will increase the outputted syllable durations by the model, and vice versa.
+
+__Note that the model results have -5 prepended to the actual labels to account for the number of lags in the model.
+ Thus, if you set `nlags` to `3` (the default value), and your data has 5 frames, you should see the following,__
 
 ```python
 import joblib
 results = joblib.load('my_model.p')
 print(results['labels'])
 
-[-5, -5, -5, 0, 0, 48, 57, 57, 57, 7, 7, 7, 7] 
+[-5, -5, -5, 0, 0, 48, 57, 57] 
 ```
