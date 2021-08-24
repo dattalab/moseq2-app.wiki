@@ -1,5 +1,9 @@
 MoSeq related packages also offer a series of command line interface(CLI) tools.
 <!---we need some overview write up for the CLI, check the doc strings, update them and regenerate the documenations-->
+# Raw Data Extraction
+# PCA
+# ARHMM Modeling
+
 
 ### moseq2-extract
 You can access the CLI usage instructions by runing `moseq2-extract --help` in the Terminal.
