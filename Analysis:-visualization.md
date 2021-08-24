@@ -66,14 +66,14 @@ moseq2-viz make-crowd-movies moseq2-index.yaml my_model.p -separate-by groups --
 moseq2-viz make-crowd-movies moseq2-index.yaml my_model.p -separate-by sessions -s session1 -s session2 --specific-syllable 1
 ```
 
+### Step 3: Plot Scalar Summary
 
 Next we can visualize what we call `scalars` such as velocity and average measured height, length, etc.:  
 
 ```bash
-moseq2-viz add-group -k SubjectName -v "mouse1" -g group1 moseq2-index.yaml
+moseq2-viz plot-scalar-summary moseq2-index.yaml
 ```
 
-MoSeq2-viz will search all of the sessions, and any sessions where the SubjectName is "mouse1" will be assigned to group1.  If you made a mistake and you want to change the metadata for a particular session, you can modify the yaml file directory.
 
 ```bash
 moseq2-viz add-group -k SubjectName -v "mouse2" -g group2 moseq2-index.yaml
