@@ -1,6 +1,6 @@
-# **[Home](https://github.com/dattalab/moseq2-app/wiki)**
-# **[Changelog](https://github.com/dattalab/moseq2-app/wiki/Changelog)**
-# **[Acquisition](https://github.com/dattalab/moseq2-app/wiki#set-up-acquisition-hardware-and-software)**
+* **[Home](https://github.com/dattalab/moseq2-app/wiki)**
+* **[Changelog](https://github.com/dattalab/moseq2-app/wiki/Changelog)**
+* **[Acquisition](https://github.com/dattalab/moseq2-app/wiki#set-up-acquisition-hardware-and-software)**
   * [Kinect2](https://github.com/dattalab/kinect2-nidaq/wiki/Setup)
   * [Azure](https://github.com/dattalab/moseq-azure/wiki/Setup)
   * [Bill of Materials](https://github.com/dattalab/kinect2-nidaq/wiki/Setup:-bill-of-materials)
@@ -16,17 +16,11 @@
   
 * **[Analysis Pipeline](https://github.com/dattalab/moseq2-app/wiki/Analysis-Pipeline)** <!---Summary of the notebooks and analysis pipeline-->
   * [Directory Structures and Intermediate Files](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline)
-<details>
-  * <summary><a href="https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions" title="Main MoSeq Notebook Instructions">Main MoSeq Notebook Instructions</a></summary>
-
-<ul>
-    <li>[Project Setup](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#project-setup)</li>
-    <li>[Raw Data Extraction]((https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#raw-data-extraction))</li>
-    <li>PCA](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#pca)</li>
-    <li>[ARHMM Modeling](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#arhmm-modelling)</li>
-</ul>
-</details>
-
+  * [Main MoSeq Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions)
+    * [Project Setup](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#project-setup)
+    * [Raw Data Extraction]((https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#raw-data-extraction))
+    * [PCA](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#pca)
+    * [ARHMM Modeling](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#arhmm-modelling)
   * [Interactive Model Results Exploration Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions)
     * [Project Setup](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#project-setup)
     * [Syllable Statistics](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#syllable-statistics)
