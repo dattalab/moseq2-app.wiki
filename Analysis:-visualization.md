@@ -109,10 +109,10 @@ To plot the average velocity of the mice for each syllable,
 moseq2-viz plot-stats moseq2-index.yaml my_model.p --stat velocity_2d_mm --group group1 --group group2
 ```
 
+### Step 7: Plot Syllable Transition Graphs
+Finally, we can visualize the transition graphs and their differences. 
+ You don't need to specify groups or a model here, by default each group's transition graph is plotted separately. 
 
 ```bash
-moseq2-viz plot-transition-graph moseq2-index.yaml my_model.p --group group1 --group group2
+moseq2-viz plot-transition-graph moseq2-index.yaml my_model.p
 ```
-
-Beyond that, we have included convenience functions for packing the data into dataframes for custom plotting and analysis.  See the [notebook linked here](https://github.com/dattalab/moseq2-app/blob/release/Model-Results-Extension.ipynb).
-
