@@ -49,7 +49,12 @@ Adjust any of the parameters to control the model fitting, and run the cell.
 
 ## CLI Instructions
 
-Run the following to fit an AR-HMM to the PC scores,
+`moseq2-model` affords functionality for fitting different variations of ARHMMs to your input data.
+ Listed below are the set of afforded models and their corresponding CLI flags (used to specify the model type):
+ 1. Non-Robust Single Transition Graph ARHMM: no flags.
+ 2. Non-Robust Separate Group Transition Graph ARHMM: `--separate-trans`
+ 3. Robust (t-distributed) Single Transition Graph ARHMM: `--robust`
+ 4. Robust (t-distributed) Separate Group Transition Graph ARHMM: `--robust --separate-trans`   
 
 ```bash
 moseq2-model learn-model _pca/pca_scores.h5 my_model.p
