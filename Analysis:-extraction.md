@@ -143,30 +143,23 @@ If your dataset does not work with our pre-trained flip classifiers, we provide 
  [notebook](https://github.com/dattalab/moseq2-app/blob/dev/notebooks/Flip%20Classifier%20Training%20Notebook.ipynb). After using this notebook, add the absolute path of your custom classifier
   to the `flip_classifier` field `config.yaml` file.
 
-### Extracting data (interactive)
+### Step 3: Extract Data
 
-To extract data, simply point `moseq2 extract` to any `depth.dat` file,
-
+To extract data, simply point `moseq2-extract` to any `depth.dat` file and 
+ supply the config-file path using the `--config-file` flag in order to extract the recording 
+ with the (potentially) updated parameters and path to the flip classifier included in your existing `config.yaml`. 
 ```sh
-moseq2-extract extract ~/my_awesome_data/depth.data
+moseq2-extract extract ~/my_awesome_data/depth.data --config-file config.yaml 
 ```
 
-This automatically select an ROI and extract data to the `proc` folder where `depth.dat` is located.  When the extraction is completely, the results are stored in `proc/results.h5`, and a movie of the extraction is stored in `proc/results.mp4`.  You will likely want to use a flip classifier, which corrects for any 180 degree ambiguities in the angle detection.  To download one of the pre-trained classifiers, use this command,
+This automatically select an ROI and extract data to the `proc` folder where `depth.dat` is located.  
+When the extraction is completely, the results are stored in `proc/results.h5`, 
+and a movie of the extraction is stored in `proc/results.mp4`.  
 
-```sh
-moseq2-extract download-flip-file
-```
-
-This will present a menu of classifiers you can download to `~/moseq2`.  After downloading, use a flip-classifier with the `flip-classifier` option,
-
-```sh
-moseq2-extract extract depth.dat --flip-classifier ~/moseq2/new_flip_classifier.pkl
-```
-
-When the extraction completes, your folder should look like this,
+When the extraction completes, your recording folder should look like this,
 
 ```bash
-.
+session_1/
 ├── depth.dat
 ├── depth_ts.txt
 ├── metadata.json
