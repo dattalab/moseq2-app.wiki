@@ -10,15 +10,17 @@ This wiki contains documentation, for how to set up hardware, how to acquire dat
 Updated 08/20/2021.
 
 # Useful Links
-### Set Up Acquisition Hardware and Software
+### Acquisition Hardware and Software
 - [Kinect2](https://github.com/dattalab/kinect2-nidaq/wiki/Setup)
 - [Azure](https://github.com/dattalab/moseq-azure/wiki/Setup)
 - [Bill of Materials](https://github.com/dattalab/kinect2-nidaq/wiki/Setup:-bill-of-materials), [MoSeq Cage Installation](https://github.com/dattalab/kinect2-nidaq/wiki/Setup:-moseq2-cage), [MoSeq Bucket Preparation](https://github.com/dattalab/kinect2-nidaq/wiki/Setup:-moseq2-cage), [Acquisition System Requirements](https://github.com/dattalab/kinect2-nidaq/wiki/Acquisition-System-Requirements)
 
-### Set Up MoSeq Analysis Pipeline
+### MoSeq Analysis Pipeline
 - [Installation](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Installation)
 - [Main MoSeq Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions)
 - [Interactive Model Results Exploration Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions)
+- [Command Line Interface for Extraction and Modeling](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling)
+- [Command Line Interface for Visualization](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization)
 - [Troubleshooting and Tips](https://github.com/dattalab/moseq2-app/wiki/Troubleshooting-and-Tips) <!---summary page of trouble shoot and pca, model tips-->
 
 ### Tutorials
