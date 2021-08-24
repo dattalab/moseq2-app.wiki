@@ -134,15 +134,16 @@ Upon completion a new folder, `_pca/`, will have been created containing the fol
  - `pca_components.pdf/png`: Image containing a grid of 2D images representing each computed Principal Component.
  - `pca_scree.pdf/png`: Scree Plot that indicates the total number of computed PCs that explain 90% of the data. 
 
-Now to *apply* the PC coefficients and retrieve the scores run the following in the same directory you run `train-pca`,
+### Step 2: Compute PCA Scores
+
+Now to *apply* the PC coefficients and retrieve the scores,
+ run the following command in the same directory you ran `train-pca`,
 
 ```bash
 moseq2-pca apply-pca
 ```
 
-You should see this, 
-
-[[https://github.com/dattalab/moseq2-docs/blob/master/media/tty/pca_apply.gif]]
+Upon completion, a `pca_scores.h5` file will be created in the same directory as the files generated from `train-pca`.
 
 This command can also be run on Slurm using the same syntax as above.
 
