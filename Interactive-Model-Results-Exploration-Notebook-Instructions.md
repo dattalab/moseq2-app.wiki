@@ -28,6 +28,7 @@ At this stage, the base directory should contain the necessary files above, as s
 
 # Compute Syllable Statistics
 Compute Syllable Statistics section produce 2 dataframes: `scalar_df` and `mean_df`.
+
 `scalar_df` is a vertically stacked dataframe of scalar values measured during the extraction step, aligned with the model_labels and timestamps. The shape would be (sum_of_session_frames, 31). To view all the measured scalars, print(scalar_df.columns)
 This dataframe can be used to plot the scalar feature values for any session over time.
 
@@ -37,6 +38,7 @@ This dataframe will be used to plot mean syllable statistics and perform hypothe
 # Interactive Syllable Labelling
 Interactive Syllable Labelling is for assigning behavioral labels and short descriptions to syllables by observing the crowd movies and the Syllable Info table.
 
+![Interactive Syllable Labeller](https://github.com/dattalab/moseq2-app/blob/release/media/photoisl.png)
 ### Instructions
 - Run the following cell to launch the interactive Syllable Labelling Tool.
 - Select a syllable from the `Syllable` dropdown menu to view the associated crowd movie and syllable info.
@@ -47,6 +49,7 @@ Interactive Syllable Labelling is for assigning behavioral labels and short desc
 
 # Interactive Syllable Statistics Graphing
 Interactive Syllable Statistics Graphing is for plotting different syllable statistics and their differences in the modeled groups. The dendrogram displayed below the statistics plot represents the hierarchically sorted pairwise distances between the given model's autoregressive matrices representing the syllables.
+![Interactive Stats Graphing](https://github.com/dattalab/moseq2-app/blob/release/media/istat.png)
 
 ### Instructions
 - Run the following cell to launch the Interactive Syllable Statistics Tool.
@@ -61,6 +64,7 @@ Interactive Syllable Statistics Graphing is for plotting different syllable stat
 # Syllable Transition Analysis
 Interactive Syllable Transition Graph Tool is for exploring the behavioral transition space of your modeled groups. Find sequences of behavior,e.g. bigrams/trigrams, at different usage/transition probability ranges, and gain a better understanding of the differences across your modeling groups.
 
+![Interactive Transition](https://github.com/dattalab/moseq2-app/blob/release/media/itrans.png)
 ### Instructions
 - Run the following cell to launch the Interactive Syllable Transition Graphing Tool.
 - Use `Graph Layout` DropDown Menu to specify the graph layout and `Node Coloring` to specify the scalar value the node colors are based on.
