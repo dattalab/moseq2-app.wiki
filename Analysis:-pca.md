@@ -97,6 +97,16 @@ The following operations are afforded by `moseq2-pca`:
  - Computing Model-Free Changepoints: Computing the distribution of block durations of the behaviors
   as captured by the PC Scores. Primarily used to compare with your ARHMM model fits.
 
+### Step 1: Train PCA
+Once all of your recordings have been correctly extracted and aggregated into the `aggregate_results/` folder.
+ Run the following command to fit the PCA.
+ ```sh
+# the following command reads data from aggregate_results/ and outputs pca.h5 in _pca/
+moseq2-pca train-pca -i aggregate_results/ -o _pca/ 
+```
+ 
+Here's how things should look, 
+
 [[https://github.com/dattalab/moseq2-docs/blob/master/media/tty/pca_training.gif]]
 
 You should also see `pca_components.png` and `pca_scree.png` in `_pca` along with `pca.h5`, which stores the results of the computation.  Here's a typical example of the first 50 components,  
@@ -107,15 +117,22 @@ And the corresponding scree plot,
 
 <img src="https://github.com/dattalab/moseq2-docs/blob/master/media/images/pca/pca_scree.png" width="75%">
 
-Note that running locally can be fairly slow, we typically run our PCA and modeling on [Google Compute Engine using Slurm](https://cloudplatform.googleblog.com/2018/03/easy-HPC-clusters-on-GCP-with-Slurm.html).  If you have a GCE Slurm cluster running (or Slurm locally), you need to start the analysis from an interactive node, e.g.
+Note that running locally can be fairly slow, we typically run our PCA and modeling on
+ [Google Compute Engine using Slurm](https://cloudplatform.googleblog.com/2018/03/easy-HPC-clusters-on-GCP-with-Slurm.html).
+  If you have a GCE Slurm cluster running (or Slurm locally), you need to start the analysis from an interactive node, e.g.
+  __Ensure to add the flag `--cluster-type slurm` in order to specify the cluster of choice.__
 
 ```bash
 ssh $slurm_login_node # login to a slurm cluster
 srun --pty --mem=30G -n 5 bash # open an interactive node
-moseq2-pca train-pca --cluster-type slurm --queue short --wall-time 01:00:00 --nworkers 30 --timeout 10
+moseq2-pca train-pca -i aggregate_results/ -o _pca/ --cluster-type slurm
 ```
 
-This will start 30 worker processes using the short queue (so 30 jobs).  It will wait 10 minutes to start the jobs, and then run with whatever workers have kicked off. **NOTE:** you may run into problems using slurm to compute PCA on your University's slurm cluster.  First, try increasing the amount of memory per worker (using the `--memory` option).  Second, try logging into the Dask dashboard (this will automatically start if you have bokeh installed prior to running the command), which is the infrastructure we use for parallelizing this calculation.  If neither of these work, you may need to work with your University's IT department to make sure things are working as expected.     
+Upon completion a new folder, `_pca/`, will have been created containing the following files:
+ -  `pca.h5`: HDF5 file that contains the principal components.
+ - `pca.yaml`: YAML file that contains the configuration variables and metadata used to fit the PCA.
+ - `pca_components.pdf/png`: Image containing a grid of 2D images representing each computed Principal Component.
+ - `pca_scree.pdf/png`: Scree Plot that indicates the total number of computed PCs that explain 90% of the data. 
 
 Now to *apply* the PC coefficients and retrieve the scores run the following in the same directory you run `train-pca`,
 
