@@ -17,44 +17,14 @@ moseq2-viz plot-stats --help # "plot-stats" can be replaced with any command lis
 Let's say your directory now looks like this,
 ```bash
 .
-├── _pca
-│   ├── changepoints.h5
-│   ├── changepoints_dist.pdf
-│   ├── changepoints_dist.png
-│   ├── pca.h5
-│   ├── pca.yaml
-│   ├── pca_components.pdf
-│   ├── pca_components.png
-│   ├── pca_scores.h5
-│   ├── pca_scree.pdf
-│   └── pca_scree.png
-├── my_model.p
+├── moseq2-index.yaml
+├── aggregate_results/
+├── _pca/
+├── model_dir/
+│   └── model.p
 ├── session_20180503101758
-│   ├── depth.dat
-│   ├── depth_ts.txt
-│   ├── metadata.json
-│   ├── proc
-│   │   ├── bground.tiff
-│   │   ├── first_frame.tiff
-│   │   ├── results_00.h5
-│   │   ├── results_00.mp4
-│   │   ├── results_00.yaml
-│   │   └── roi_00.tiff
-│   ├── rgb.mp4
-│   └── rgb_ts.txt
+...
 └── session_20180503112433
-    ├── depth.dat
-    ├── depth_ts.txt
-    ├── metadata.json
-    ├── proc
-    │   ├── bground.tiff
-    │   ├── first_frame.tiff
-    │   ├── results_00.h5
-    │   ├── results_00.mp4
-    │   ├── results_00.yaml
-    │   └── roi_00.tiff
-    ├── rgb.mp4
-    └── rgb_ts.txt
 ```
 
 Let's make an index file which will tell MoSeq2 where to find the extractions and the PCA results,
