@@ -32,10 +32,10 @@
     * [PCA](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#pca)
     * [ARHMM Modeling](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#arhmm-modeling)
   * [Command Line Interface for Visualization](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization)
-    * Generate Crowd Movies
-    * Further Extraction Diagnostics
-    * Plot Syllable Statistics
-    * Plot Syllable Transition Graph
+    * [Generate Crowd Movies]https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#generate-syllable-crowd-movies
+    * [Further Extraction Diagnostics](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#further-extraction-diagnostics)
+    * [Plot Syllable Statistics]
+    * [Plot Syllable Transition Graph]()
 * **[Troubleshooting and Tips](https://github.com/dattalab/kinect2-nidaq/wiki/Troubleshooting)**
   * [Acquisition Troubleshooting](https://github.com/dattalab/kinect2-nidaq/wiki/Troubleshooting)
   * [Installation Troubleshooting](https://github.com/dattalab/moseq2-app/wiki/Installation-Troubleshooting)
