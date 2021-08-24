@@ -32,9 +32,10 @@
     * [PCA](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#pca)
     * [ARHMM Modeling](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#arhmm-modeling)
   * [Command Line Interface for Visualization](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization)
-    * Lorem Ipsum
-    * Lorem Ipsum
-    * Lorem Ipsum
+    * Generate Crowd Movies
+    * Position Heatmaps
+    * Plot Syllable Stats
+    * Plot Syllable Transition Graph
 * **[Troubleshooting and Tips](https://github.com/dattalab/kinect2-nidaq/wiki/Troubleshooting)**
   * [Acquisition Troubleshooting](https://github.com/dattalab/kinect2-nidaq/wiki/Troubleshooting)
   * [Installation Troubleshooting](https://github.com/dattalab/moseq2-app/wiki/Installation-Troubleshooting)
