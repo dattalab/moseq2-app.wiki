@@ -89,11 +89,13 @@ Once complete, you will have a pca_scores file saved in your pca directory. (Exa
 
 ## CLI Instructions
 
-`moseq2-pca` will recursively search for `results.h5` files, so you can organize your directories however you like, as long as you are at least one directory up from the extractions.  To compute the PC coefficients run,
-
-`moseq2-pca train-pca`
-
-Here's how things should look,
+The following operations are afforded by `moseq2-pca`:
+ - Dimensionality Reduction: Fitting a PCA to to the extracted data to determine the pose trajectories,
+  AKA Principal Components (PCs) that explain the largest possible percentage of the variance in your data. 
+ - Computing Principal Component Scores: Applying the computed PCs onto the extracted data to output
+  dimensionality reduced data points that will be used to train the ARHMM in the following pipeline step.
+ - Computing Model-Free Changepoints: Computing the distribution of block durations of the behaviors
+  as captured by the PC Scores. Primarily used to compare with your ARHMM model fits.
 
 [[https://github.com/dattalab/moseq2-docs/blob/master/media/tty/pca_training.gif]]
 
