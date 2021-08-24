@@ -34,7 +34,7 @@
   * [Command Line Interface for Visualization](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization)
     * Generate Crowd Movies
     * Further Extraction Diagnostics
-    * Plot Syllable Stats
+    * Plot Syllable Statistics
     * Plot Syllable Transition Graph
 * **[Troubleshooting and Tips](https://github.com/dattalab/kinect2-nidaq/wiki/Troubleshooting)**
   * [Acquisition Troubleshooting](https://github.com/dattalab/kinect2-nidaq/wiki/Troubleshooting)
