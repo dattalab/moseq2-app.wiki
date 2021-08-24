@@ -67,63 +67,7 @@ moseq2-viz make-crowd-movies moseq2-index.yaml my_model.p -separate-by sessions 
 ```
 
 
-```bash
-moseq2-viz plot-stats moseq2-index.yaml my_model.p --stat usage
-```
-
-```bash
-# plot stat difference between 2 groups
-moseq2-viz plot-stats moseq2-index.yaml my_model.p --stat usage -o difference --ctrl-group group1 --exp-group group2
-```
-
-If you want to plot multiple groups, first you need to specify the groups in your index file.  If you haven't specified any groups the contents might look like this,
-
-```yaml
-files:
-- path:
-  - session_20180503101758/proc/results_00.h5
-  - session_20180503101758/proc/results_00.yaml
-  uuid: c89bbf91-b589-450f-b4b6-118310b1dc25
-  group: default
-  metadata:
-    SubjectName: mouse1
-    SessionName: test
-    NidaqChannels: 0
-    NidaqSamplingRate: 0.0
-    DepthResolution:
-    - 512
-    - 424
-    IsLittleEndian: true
-    DepthDataType: UInt16[]
-    ColorResolution:
-    - 512
-    - 424
-    ColorDataType: Byte[]
-    StartTime: '2018-05-03T10:20:15.5562372-04:00'
-- path:
-  - session_20180503112433/proc/results_00.h5
-  - session_20180503112433/proc/results_00.yaml
-  uuid: 2251ec08-91e9-4260-97f5-ee1e0aa15d6a
-  group: default
-  metadata:
-    SubjectName: mouse2
-    SessionName: test
-    NidaqChannels: 0
-    NidaqSamplingRate: 0.0
-    DepthResolution:
-    - 512
-    - 424
-    IsLittleEndian: true
-    DepthDataType: UInt16[]
-    ColorResolution:
-    - 512
-    - 424
-    ColorDataType: Byte[]
-    StartTime: '2018-05-03T11:25:41.4688248-05:00'
-pca_path: _pca/pca_scores.h5
-```
-
-Here, the metadata for each session, stored in `metadata.json`, comes in handy, since this is loaded into the `metadata` field for each file, which is now assigned a unique key (so if you move your data around we can keep track of it).  Say you have recorded two sessions from two mice, each from a separate treatment group, which we'll call `group1` and `group2`.  You can use `moseq2-viz add-group` to specify groups in the index.  
+Next we can visualize what we call `scalars` such as velocity and average measured height, length, etc.:  
 
 ```bash
 moseq2-viz add-group -k SubjectName -v "mouse1" -g group1 moseq2-index.yaml
