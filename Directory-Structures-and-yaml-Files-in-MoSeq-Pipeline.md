@@ -1,7 +1,7 @@
 
 ## Directory Structures
 ### Project setup
-Each MoSeq project is contained within a base directory. To better organize the extraction, modeling and analysis results, you can copy the MoSeq notebooks to the base directory. At this stage, the base directory should contain **separate subfolders** for each depth recording session, as shown below:
+Each MoSeq project is contained within a base directory. To better organize the extraction, modeling and analysis results, you can copy the MoSeq notebooks to the base directory and navigate to the base directory using `cd`. At this stage, the base directory should contain **separate subfolders** for each depth recording session, as shown below:
 
 ```
 .                   ** current working directory
@@ -20,7 +20,7 @@ Each MoSeq project is contained within a base directory. To better organize the 
 
 __Note: if your data was acquired using an Azure Kinect, you will not have `depth_ts.txt` or `metadata.json` in your session subfolders. MoSeq will automatically generate the necessary files.__ The directory structure would be the following:
 ```
-.
+.                   ** current working directory
 └── <base_dir>/
     ├── session_1/ ** - the folder containing all of a single session's data
     ├   └── session_1.mkv    # depth data - the recording itself
@@ -33,7 +33,7 @@ __Note: if your data was acquired using an Azure Kinect, you will not have `dept
 
 Running the Main MoSeq Notebook on your data the first time, the Notebook will generate necessary yaml files in the analysis pipeline. You can find more information in the [yaml Files in MoSeq Pipeline section](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#yaml-files-in-moseq-pipeline).
 ```
-.
+.                   ** current working directory
 └── <base_dir>/
     ├── config.yaml
     ├── progress.yaml
@@ -52,7 +52,7 @@ Running the Main MoSeq Notebook on your data the first time, the Notebook will g
 **Running Interactive ROI Detection Tool in Main MoSeq Notebook is an optional step**. After running Interactive ROI Detection Tool, the notebook generates a `session_config.yaml` that is later used in the extraction step.
 
 ```
-.
+.                   ** current working directory
 └── <base_dir>/
     ├── config.yaml
     ├── session_config.yaml
@@ -71,7 +71,7 @@ Running the Main MoSeq Notebook on your data the first time, the Notebook will g
 
 ### After extracting the data
 ```
-.
+.                   ** current working directory
 └── <base_dir>/.
     ├── config.yaml
     ├── session_config.yaml
@@ -102,7 +102,7 @@ The following cell will search for the `proc/` subfolders containing the extract
 
 The `aggregate_results/` folder contains all the data you need to run the rest of the pipeline. The PCA and modeling step will use data in this folder.
 ```
-.
+.                   ** current working directory
 └── <base_dir>/.
     ├── aggregate_results/ **
     ├   ├── session_1_results_00.h5   ** session 1 compressed extraction + metadata 
@@ -121,7 +121,7 @@ The `aggregate_results/` folder contains all the data you need to run the rest o
 ### After running PCA steps
 Results from the PCA step will be stored in the newly generated directory  `_pca`.
 ```
-.
+.                   ** current working directory
 └── <base_dir>/.
     ├── _pca/
     ├   ├── pca.h5      ** pca model compressed file
@@ -139,7 +139,7 @@ Results from the PCA step will be stored in the newly generated directory  `_pca
 ### After computing model-free changepoints
 **Computing model-free changepoints is an optional step**. After computing model-free changepoints, `changepoints_dist.png` will be added to `_pca`.
 ```
-.
+.                   ** current working directory
 └── <base_dir>/.
     ├── _pca/ 
     ├   ├── pca.h5
@@ -158,7 +158,7 @@ Results from the PCA step will be stored in the newly generated directory  `_pca
 ### After training the ARHMM model
 Trained model(s) will be stored in the newly generated directory `modeling_session`.
 ```
-.
+.                   ** current working directory
 └── <base_dir>/.
     ├── _pca/ 
     ├── aggregate_results/ 

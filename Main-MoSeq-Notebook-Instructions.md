@@ -1,5 +1,6 @@
 # Overview
 Main MoSeq Notebook has 3 parts, extraction, PCA, and ARHMM Modeling. These more detailed instructions are complementary to the instructions in the notebook. This notebook should be run linearly.
+
 # Project Setup
 ## Files and Directory Structure
 ### Currently Supported Depth File Extensions
@@ -11,7 +12,8 @@ The currently accepted depth data extensions are:
 
 **We recommend recording more than 10 hours of depth video (~1 million frames at 30 frames per second) to ensure quality MoSeq models**
 
-Each MoSeq project is contained within a base directory. To better organize the extraction, modeling and analysis results, you can copy the MoSeq notebooks to the base directory. At this stage, the base directory should contain **separate subfolders** for each depth recording session, as shown below:
+### Directory Structure
+Each MoSeq project is contained within a base directory. To better organize the extraction, modeling and analysis results, you can copy the MoSeq notebooks to the base directory and navigate to the base directory using `cd`. At this stage, the base directory should contain **separate subfolders** for each depth recording session, as shown below:
 
 ```
 .                   ** current working directory
@@ -31,7 +33,7 @@ Each MoSeq project is contained within a base directory. To better organize the 
 __Note: if your data was acquired using an Azure Kinect, you will not have `depth_ts.txt` or `metadata.json` in your session subfolders. MoSeq will automatically generate the necessary files.__ The directory structure would be the following:
 ```
 .
-└── Data_Directory/
+└── <base_dir>/
     ├── session_1/ ** - the folder containing all of a single session's data
     ├   └── session_1.mkv    # depth data - the recording itself
     ...

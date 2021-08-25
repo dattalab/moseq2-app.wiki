@@ -10,6 +10,8 @@ To run this notebook, you need the following files in your data directory:
 - `_pca/` (PCA-related data generated from the PCA section)
 - `aggregate_results/` (aggregated session data)
 
+To better organize the extraction, modeling and analysis results, you can copy the MoSeq notebooks to the base directory and navigate to the base directory using `cd`.
+
 At this stage, the base directory should contain the necessary files above, as shown below:
 ```
 .
