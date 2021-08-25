@@ -28,7 +28,13 @@
 
 <li><b><a href="https://github.com/dattalab/moseq2-app/wiki/Analysis-Pipeline">Analysis Pipeline</a></b></li>
 <ul>
-<li><a href="https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline">Directory Structures and Intermediate Files</a></li>
+<details>
+<summary><a href="https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline">Directory Structures and Intermediate Files</a></summary>
+<ul>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#directory-structures">Directory Structures</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#yaml-files-in-moseq-pipeline">yaml Files in MoSeq Pipeline</a></li>
+</ul>
+</details>
 <details>
 <summary><a href="https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions">Main MoSeq Notebook Instructions</a></summary>
 <ul>
