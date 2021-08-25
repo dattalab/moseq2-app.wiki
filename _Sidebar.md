@@ -55,23 +55,23 @@
 <details>
 <summary><a href="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling">Command Line Interface for Extraction and Modeling</a></summary>
 <ul>
-<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#project-setup">Project Setup</a></li>
-<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#raw-data-extraction">Raw Data Extraction</a></li>
-<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#pca">PCA</a></li>
-<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#arhmm-modeling">ARHMM Modeling</a></li>
-<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#additional-resources">Additional Resources</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#project-setup">Project Setup</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#raw-data-extraction">Raw Data Extraction</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#pca">PCA</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#arhmm-modeling">ARHMM Modeling</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#additional-resources">Additional Resources</a></li>
 </ul>
 </details>
 
 <details>
 <summary><a href="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization">Command Line Interface for Visualization</a></summary>
 <ul>
-<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#project-setup">Project Setup</a></li>
-<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#get-best-fit-model">Get Best Fit Model</a></li>
-<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#further-extraction-diagnostics">Further Extraction Diagnostics</a></li>
-<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#plot-syllable-statistics">Plot Syllable Statistics</a></li>
-<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#plot-syllable-transition-graphs">Plot Syllable Transition Graphs</a></li>
-<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#additional-resources">Additional Resources</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#project-setup">Project Setup</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#get-best-fit-model">Get Best Fit Model</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#further-extraction-diagnostics">Further Extraction Diagnostics</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#plot-syllable-statistics">Plot Syllable Statistics</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#plot-syllable-transition-graphs">Plot Syllable Transition Graphs</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#additional-resources">Additional Resources</a></li>
 </ul>
 </details>
 </ul>
@@ -81,19 +81,19 @@
 <details>
 <summary><b><a href="https://github.com/dattalab/kinect2-nidaq/wiki/Troubleshooting">Troubleshooting and Tips</a></b></summary>
 <ul>
-<li><a ref="https://github.com/dattalab/kinect2-nidaq/wiki/Troubleshooting">Acquisition Troubleshooting</a></li>
-<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Installation-Troubleshooting">Installation Troubleshooting</a></li>
-<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Analysis-Troubleshooting">Analysis Troubleshooting</a></li>
-<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Analysis-Tips">Analysis Tips</a></li>
+<li><a href="https://github.com/dattalab/kinect2-nidaq/wiki/Troubleshooting">Acquisition Troubleshooting</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Installation-Troubleshooting">Installation Troubleshooting</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Analysis-Troubleshooting">Analysis Troubleshooting</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Analysis-Tips">Analysis Tips</a></li>
 </ul>
 </details>
 
 <details>
 <summary><b><a href="https://github.com/dattalab/moseq2-app/wiki/Tutorials">Tutorials</a></b></summary>
 <ul>
-<li><a ref="https://colab.research.google.com/drive/1XPHHifxcxChBFeDGgSmjllFdpQaZ4z9d?usp=sharing">Google Colab</a></li>
-<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data">Download Test Data</a></li>
-<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Tutorials#video-tutorials">Video Tutorials</a></li>
+<li><a href="https://colab.research.google.com/drive/1XPHHifxcxChBFeDGgSmjllFdpQaZ4z9d?usp=sharing">Google Colab</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data">Download Test Data</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Tutorials#video-tutorials">Video Tutorials</a></li>
 </ul>
 </details>
 
