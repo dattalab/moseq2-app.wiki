@@ -1,7 +1,7 @@
 # Overview
 
 Command Line Interface for Visualization
-## CLI Instructions
+# Project Setup
 
 __Note: if you are modeling more than one experimental group, 
  ensure that you have already set the groups in the `moseq2-index.yaml` 
