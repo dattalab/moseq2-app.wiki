@@ -1,5 +1,5 @@
 
-## Analysis
+# Analysis FAQ
 
 **Q: My session was flagged as corrupted, what do I do next?**  
 <img src="https://drive.google.com/uc?export=view&id=12g7AIq5jD0QdWE8_7jVTewlS9Q1fIrsb">  
@@ -55,7 +55,75 @@ raw_frames = reshape(fread(fid, (width * height) * frames_to_read, '*int16'), [w
 **Q: The ROI detection isn't working, how do I fix this?**  
 *A: First, make sure that the floor of the arena is between the bounds set by `--bg-roi-depth-range` in `moseq2-extract find-roi` or `moseq2-extract extract`.  If that doesn't work you will likely need to tweak `--bg-roi-weights`, which set weights for the area, extent, and distance from center for the ROI, e.g. if you only want the largest ROI by area, set to `--bg-roi-weights 1 0 0`, which excludes extent and distance altogether.  The ROI detector finds all planes within the specified depth range and ranks them according to their area (higher weight favors larger area), extent (using the OpenCV contour definition, higher weight favors larger extent), and distance from center (higher weight favors closeness to the center).  Note that only the relative magnitudes are used, the absolute mangitudes of the weights do not matter. If you find it hard to exclude walls, also turn on the gradient filter with `--bg-roi-gradient-filter True`.*
 
+***
+# Troubleshooting output from MoSeq Pipeline
+<!---Troubleshooting links should be added to the notebooks-->
+## Troubleshooting for Not Passing Sessions in Interactive ROI Detection Tool
+### ROI Not Detected Correctly
+Adjust the Depth Range Selector to include the depth range of the detected bucket floor distance (which can be found by hovering over the Background image with your mouse). You can also manually enter slider values by clicking on the numbers.
+If the mouse seems to be cropped when at the bucket edge, increase the "dilate iterations" settings to enlarge the size of the included floor area.
+### Too Much Noise Around Mouse Body
+Use the Rodent Height Threshold Slider to remove any noise/speckle from the bucket floor or walls. 
+Ensure the min height parameter is small enough to only filter out floor reflections. Do not exclude too much of the mouse's body.
+Ensure the max height parameter is large enough to include the largest possible mouse height, (i.e., when the mouse is rearing). A reasonable value is around 100 mm for Kinect v2 recordings.
+Hover over the mouse in either of the bottom two plots to explore its height.
+### Flagged Session
+If a session is flagged, click on the session and adjust the parameters until the session passes. Click `Save Parameters` to save the parameters. The `Save ROI` button can be used to manually accept a session's parameter set.
+
+__Note: if the cell seems to be running out of memory after the first use, set `compute_all_bgs=False` to reduce the memory pressure.__
 
 ***
 
+<!---Are we good with this naming?-->
+## Possible PCA Problems
+### Good PCA Output Examples
+**Principal Components**
 
+<img src="https://drive.google.com/uc?export=view&id=1dX5Gpd3PKL4vfVviLeP0CqBrz9PW37Au" width=450 height=450>
+
+**Scree Plot**
+
+<img src="https://drive.google.com/uc?export=view&id=12uqsBYuWCjpUQ6QrAjo35MnwYDzHqnge" width=450 height=450>
+
+
+### Bad Scree Plot Example
+
+<img src="https://drive.google.com/uc?export=view&id=1DazNIPlGLAIPPQNeGF3eLR2l1QBnek4N" width=450 height=450>
+
+**Problem description: Cannot achieve a explained variance of over 90% from less than 15 Principal Components (PCs).**
+
+**Possible Solutions:**
+- Check if the crop size is too large, if so, decrease it and re-extract your data.
+- Try (incrementally) adjusting the spatial and temporal filtering kernel sizes in the PCA step. Generally, increasing temporal smoothing will aid in increasing explained variance, but can potentially throw out data.
+- If there are cable occlusions, try setting missing_data=True. Using an iterative PCA to reconstruct the PCs can aid in increasing the explained variance ratio.
+- Increase the size of your dataset. If your dataset is too small, it may contribute to overfit PCs.
+
+### Bad Principal Component Example
+
+<img src="https://drive.google.com/uc?export=view&id=1xKHn0kEcs26R78aRRZwtPV3EOZ7h-qa9" width=450 height=450>
+
+**Problem description: PCs look noisy, or are not representative of realistic mouse body regions.**
+
+**Possible Solutions:**
+- Ensure that an appropriate amount of spatial and temporal filtering is applied.
+- If you set missing_data=True, adjust spatial and temporal filtering, and try adjusting the amount of PCs used for reconstruction (the recon_pcs parameter).
+- Acquire and extract more data, then try again.
+
+***
+
+## Possible Model-Free Changepoints Problems
+<!---We might want to ellaborate on this-->
+#### Good changepoint
+<img src="https://drive.google.com/uc?export=view&id=1zlIaunlhwu0dX-Fw8jk3Xqp9K4FxJLTn" width=450 height=450>
+
+#### Bad changepoint
+<img src="https://drive.google.com/uc?export=view&id=1RhdSyvvy9TgoCv0srfuQWPStqe-N1_3C" width=450 height=450>
+
+**Problem description: Model-free syllable changepoint distances distribution is incorrectly skewed/too sparse and/or changepoint mode duration is less than 0.2s.**
+
+**Possible Solutions:**
+Try retraining the PCA with adjusted spatial and temporal filtering kernel sizes.
+Ensure your extracted data is correct with minimal flips. If the extraction version of the mouse is too noisy, then the PC trajectories cannot be accurately applied to the data.
+Get more data and try again.
+
+***
