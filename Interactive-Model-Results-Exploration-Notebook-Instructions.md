@@ -14,8 +14,8 @@ To better organize the extraction, modeling and analysis results, you can copy t
 
 At this stage, the base directory should contain the necessary files above, as shown below:
 ```
-.
-└── Data_Directory/
+.                   ** current working directory
+└── <base_dir>/
     ├── progress.yaml
     ├── config.yaml
     ├── moseq2-index.yaml
