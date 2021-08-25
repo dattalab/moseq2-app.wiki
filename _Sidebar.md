@@ -29,6 +29,7 @@
 <li><b><a href="https://github.com/dattalab/moseq2-app/wiki/Analysis-Pipeline">Analysis Pipeline</a></b></li>
 <ul>
 <li><a href="https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline">Directory Structures and Intermediate Files</a></li>
+</ul>
 <details>
 <summary><a href="https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions">Main MoSeq Notebook Instructions</a></summary>
 <ul>
@@ -69,7 +70,7 @@
 <li><a href="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#additional-resources">Additional Resources</a></li>
 </ul>
 </details>
-</ul>
+
 
 <li><b><a href="https://github.com/dattalab/kinect2-nidaq/wiki/Troubleshooting">Troubleshooting and Tips</a></b></li>
 <ul>
