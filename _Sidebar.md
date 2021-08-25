@@ -1,54 +1,111 @@
-* **[Home](https://github.com/dattalab/moseq2-app/wiki)**
-* **[Changelog](https://github.com/dattalab/moseq2-app/wiki/Changelog)**
-* **[Acquisition](https://github.com/dattalab/moseq2-app/wiki#set-up-acquisition-hardware-and-software)**
-  * [Kinect2](https://github.com/dattalab/kinect2-nidaq/wiki/Setup)
-  * [Azure](https://github.com/dattalab/moseq-azure/wiki/Setup)
-  * [Bill of Materials](https://github.com/dattalab/kinect2-nidaq/wiki/Setup:-bill-of-materials)
-  * [MoSeq Cage Installation](https://github.com/dattalab/kinect2-nidaq/wiki/Setup:-moseq2-cage)
-  * [MoSeq Bucket Preparation](https://github.com/dattalab/kinect2-nidaq/wiki/Setup:-moseq2-cage)
-  * [Acquisition System Requirements](https://github.com/dattalab/kinect2-nidaq/wiki/Acquisition-System-Requirements)
-* **[MoSeq2 Installation](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Installation)**
-  * [Install MoSeq2 on Windows using Docker](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Windows-using-Docker)
-  * [Install MoSeq2 on Windows using Conda](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq2-on-Windows-using-Conda)
-  * [Install MoSeq2 on MacOS using Docker](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Docker)
-  * [Install MoSeq2 on MacOS using Conda](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Conda)
-  * [Install MoSeq2 on Linux using Conda](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Linux-using-Conda)
-  
-* **[Analysis Pipeline](https://github.com/dattalab/moseq2-app/wiki/Analysis-Pipeline)**
-  * [Directory Structures and Intermediate Files](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline)
-  * [Main MoSeq Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions)
-    * [Project Setup](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#project-setup)
-    * [Raw Data Extraction](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#raw-data-extraction)
-    * [PCA](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#pca)
-    * [ARHMM Modeling](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#arhmm-modelling)
-  * [Interactive Model Results Exploration Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions)
-    * [Project Setup](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#project-setup)
-    * [Compute Syllable Statistics](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#syllable-statistics)
-    * [Interactive Syllable Labelling](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#interactive-syllable-labelling)
-    * [Interactive Syllable Statistics Graphing](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#interactive-syllable-statistics-graphing)
-    * [Syllable Transition Analysis](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#syllable-transition-analysis)
-  * [Command Line Interface for Extraction and Modeling](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling)
-    * [Raw Data Extraction](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#raw-data-extraction)
-    * [PCA](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#pca)
-    * [ARHMM Modeling](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#arhmm-modeling)
-  * [Command Line Interface for Visualization](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization)
-    * [Generate Crowd Movies](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#generate-syllable-crowd-movies)
-    * [Further Extraction Diagnostics](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#further-extraction-diagnostics)
-    * [Plot Syllable Statistics](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#plot-syllable-statistics)
-    * [Plot Syllable Transition Graph](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#plot-syllable-transition-graphs)
-* **[Troubleshooting and Tips](https://github.com/dattalab/kinect2-nidaq/wiki/Troubleshooting)**
-  * [Acquisition Troubleshooting](https://github.com/dattalab/kinect2-nidaq/wiki/Troubleshooting)
-  * [Installation Troubleshooting](https://github.com/dattalab/moseq2-app/wiki/Installation-Troubleshooting)
-  * [Analysis Troubleshooting](loremipsum)
-  * [Analysis Tips](loremipsum)
-* **[Tutorials](https://github.com/dattalab/moseq2-app/wiki/Tutorials)**
-  * [Google Colab](https://colab.research.google.com/drive/1XPHHifxcxChBFeDGgSmjllFdpQaZ4z9d?usp=sharing)
-  * [Download Test Data](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data)
-  - [Video Tutorials](https://github.com/dattalab/moseq2-app/wiki/Tutorials#video-tutorials)
-* **Other Resources**
-  * [Developer Guidelines](https://github.com/dattalab/moseq2-app/wiki/MoSeq-Developer-Guidelines)
-  * [Submit a Bug Report](https://github.com/dattalab/moseq2-app/issues/new/choose)
-  * [Submit a Feature Request](https://github.com/dattalab/moseq2-app/issues/new/choose)
-  * [existing Issues](https://github.com/dattalab/moseq2-app/issues)
-  * [User Survey](https://forms.gle/FbtEN8E382y8jF3p6)
-  * [![MoSeq Slack Channel](https://img.shields.io/badge/slack-MoSeq-blue.svg?logo=slack)](https://moseqworkspace.slack.com)
+
+
+<ul>
+<li><b><a href="https://github.com/dattalab/moseq2-app/wiki">Home</a></b></li>
+<li><b><a href="https://github.com/dattalab/moseq2-app/wiki/Changelog">Changelog</a></b></li>
+
+<details>
+<summary><b><a href="https://github.com/dattalab/moseq2-app/wiki#set-up-acquisition-hardware-and-software">Acquisition</a></b></summary>
+<ul>
+<li><a href="https://github.com/dattalab/kinect2-nidaq/wiki/Setup">Kinect2</a></li>
+<li><a href="https://github.com/dattalab/moseq-azure/wiki/Setup">Azure</a></li>
+<li><a href="https://github.com/dattalab/kinect2-nidaq/wiki/Setup:-bill-of-materials">Bill of Materials</a></li>
+<li><a href="https://github.com/dattalab/kinect2-nidaq/wiki/Setup:-moseq2-cage">MoSeq Cage Installation</a></li>
+<li><a href="https://github.com/dattalab/kinect2-nidaq/wiki/Setup:-moseq2-bucket">MoSeq Bucket Preparation</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki">Acquisition System Requirements</a></li>
+</ul>
+</details>
+
+<details>
+<summary><b><a href="https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Installation">MoSeq2 Installation</a></b></summary>
+<ul>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Windows-using-Docker">Install MoSeq2 on Windows using Docker</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq2-on-Windows-using-Conda">Install MoSeq2 on Windows using Conda</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Docker">Install MoSeq2 on MacOS using Docker</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Conda">Install MoSeq2 on MacOS using Conda</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Linux-using-Conda">Install MoSeq2 on Linux using Conda</a></li>
+</ul>
+</details>
+
+<details>
+<summary><b><a href="https://github.com/dattalab/moseq2-app/wiki/Analysis-Pipeline">Analysis Pipeline</a></b></summary>
+<ul>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline">Directory Structures and Intermediate Files</a></li>
+<details>
+<summary><a href="https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions">Main MoSeq Notebook Instructions</a></summary>
+<ul>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#project-setup">Project Setup</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#raw-data-extraction">Raw Data Extraction</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#pca">PCA</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#arhmm-modelling">ARHMM Modelling</a></li>
+</ul>
+</details>
+
+<details>
+<summary><a href="https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions">Interactive Model Results Exploration Notebook Instructions</a></summary>
+<ul>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#project-setup">Project Setup</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#compute-syllable-statistics">Compute Syllable Statistics</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#interactive-syllable-labelling">Interactive Syllable Labelling</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#interactive-syllable-statistics-graphing">Interactive Syllable Statistics Graphing</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#syllable-transition-analysis">Syllable Transition Analysis</a></li>
+</ul>
+</details>
+
+<details>
+<summary><a href="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling">Command Line Interface for Extraction and Modeling</a></summary>
+<ul>
+<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#project-setup">Project Setup</a></li>
+<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#raw-data-extraction">Raw Data Extraction</a></li>
+<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#pca">PCA</a></li>
+<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#arhmm-modeling">ARHMM Modeling</a></li>
+<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#additional-resources">Additional Resources</a></li>
+</ul>
+</details>
+
+<details>
+<summary><a href="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization">Command Line Interface for Visualization</a></summary>
+<ul>
+<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#project-setup">Project Setup</a></li>
+<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#get-best-fit-model">Get Best Fit Model</a></li>
+<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#further-extraction-diagnostics">Further Extraction Diagnostics</a></li>
+<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#plot-syllable-statistics">Plot Syllable Statistics</a></li>
+<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#plot-syllable-transition-graphs">Plot Syllable Transition Graphs</a></li>
+<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#additional-resources">Additional Resources</a></li>
+</ul>
+</details>
+</ul>
+
+</details>
+
+<details>
+<summary><b><a href="https://github.com/dattalab/kinect2-nidaq/wiki/Troubleshooting">Troubleshooting and Tips</a></b></summary>
+<ul>
+<li><a ref="https://github.com/dattalab/kinect2-nidaq/wiki/Troubleshooting">Acquisition Troubleshooting</a></li>
+<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Installation-Troubleshooting">Installation Troubleshooting</a></li>
+<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Analysis-Troubleshooting">Analysis Troubleshooting</a></li>
+<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Analysis-Tips">Analysis Tips</a></li>
+</ul>
+</details>
+
+<details>
+<summary><b><a href="https://github.com/dattalab/moseq2-app/wiki/Tutorials">Tutorials</a></b></summary>
+<ul>
+<li><a ref="https://colab.research.google.com/drive/1XPHHifxcxChBFeDGgSmjllFdpQaZ4z9d?usp=sharing">Google Colab</a></li>
+<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data">Download Test Data</a></li>
+<li><a ref="https://github.com/dattalab/moseq2-app/wiki/Tutorials#video-tutorials">Video Tutorials</a></li>
+</ul>
+</details>
+
+<details>
+<summary><b>Other Resources</a></b></summary>
+<ul>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/MoSeq-Developer-Guidelines">Developer Guidelines</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/issues/new/choose">Submit a Bug Report</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/issues/new/choose">Submit a Feature Request</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/issues">Existing Issues</a></li>
+<li><a href="https://forms.gle/FbtEN8E382y8jF3p6">User Survey</a></li>
+</ul>
+</details>
+
+</ul>
