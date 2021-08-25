@@ -92,9 +92,7 @@
 <li><a href="https://github.com/dattalab/moseq2-app/wiki/Tutorials#video-tutorials">Video Tutorials</a></li>
 </ul>
 
-
-<details>
-<summary><b>Other Resources</a></b></summary>
+<li><b>Other Resources</a></b></li>
 <ul>
 <li><a href="https://github.com/dattalab/moseq2-app/wiki/MoSeq-Developer-Guidelines">Developer Guidelines</a></li>
 <li><a href="https://github.com/dattalab/moseq2-app/issues/new/choose">Submit a Bug Report</a></li>
@@ -102,6 +100,5 @@
 <li><a href="https://github.com/dattalab/moseq2-app/issues">Existing Issues</a></li>
 <li><a href="https://forms.gle/FbtEN8E382y8jF3p6">User Survey</a></li>
 </ul>
-</details>
 
 </ul>
