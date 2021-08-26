@@ -1,119 +1,122 @@
 # Overview
+Interactive model results exploration notebook offers a series interactive widgets for you to explore model results. Besides the Juypter notebook, MoSeq also offers a series of Command Line Interface (CLI) tool to visualize model results. You can access a short description of the tool by running `moseq2-viz --help` in the Terminal. You can use `--help` to access the available options for a specific command, eg. `moseq2-viz make-crowd-movies
+--help`.
 
-Command Line Interface for Visualization
+<!---we need some overview write up for the CLI, check the doc strings, update them and regenerate the documenations-->
+
 # Project Setup
+## Directory Structure
+**Note: if you are modeling more than one experimental group, you should first assign group labels in the `moseq2-index.yaml` file prior to creating any visualizations. You can find more information on using CLI to assign group labels [here](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#assign-groups-in-moseq2-indexyaml).**
 
-__Note: if you are modeling more than one experimental group, 
- ensure that you have already set the groups in the `moseq2-index.yaml` 
- file prior to creating any visualizations.__
- 
-To view additional configuration parameters for any of the commands listed below,
- use the `--help` flag after the `moseq2-viz` command name. E.g:
-```bash
-moseq2-viz plot-stats --help # "plot-stats" can be replaced with any command listed below
-``` 
+At this stage, you should have a folder for the PCA output, such as `_pca`, and a folder for trained ARHMM model(s), such as `model_dir`. To better organize the output, we recommend that your working directory being `<base_dir>`. 
 
-Let's say your directory now looks like this,
 ```bash
-.
-├── moseq2-index.yaml
-├── aggregate_results/
-├── _pca/
-├── model_dir/
-│   └── model.p
-├── session_20180503101758
+.                       ** current working directory
+├── moseq2-index.yaml  
+├── aggregate_results/  ** the folder that contains aggregated extraction results
+├── _pca/               ** the folder that contains pca and changepoint outputs
+├── model_dir/          ** the folder that contains trained ARHMM model(s)
+│   └── model.p   ** a trained ARHMM model
+├── session_1/          ** the folder containing all of a single session's data
 ...
-└── session_20180503112433
+└── session_n/
 ```
-
-`moseq2-viz` contains all the functionality in order to produce visualizations from the
- extraction and modeling results.
 
 # Get Best Fit Model
 
-This command will save a plot `model_pca_changepoints.png/pdf` showing the comparative changepoint distribution curves
- between the trained model and the PCA scores. 
+This command will save a plot `model_pca_changepoints.png/pdf` at current working directory showing the comparative changepoint distribution curves between the trained model and the PCA scores. 
  
-If there are multiple models in the inputted folder, 
- then the outputted figure will show multiple __dashed__ distribution curves representing distributions of unselected models,
- and 2 __solid__ distribution curves: 1 for the "Best"/chosen model with respect to the PCA-Changepoint durations,
- and 1 for the PCA-based Changepoint Distribution.
-  
+If there are multiple models in the inputted folder, then the outputted figure will plot multiple **dashed** distribution curves representing distributions of unselected models and 2 __solid__ distribution curves that show the "Best"/chosen model with respect to the PC changepoint durations, the PCA-based Changepoint Distribution.
+
+
 ```bash
 moseq2-viz get-best-model model_dir/ _pca/changepoints.h5 model_pca_changepoints
 ```
 
 # Generate Syllable Crowd Movies
+<!---Do we need to explain what crowd movies are?-->
+The following commands generate crowd movies for the syllables. You can use the crowd movies to understand the mouse's behavior during the syllables, and you can use method of your choice to record descriptions and behavior labels for the syllable. you can access information about the CLI flags associate with the command by running `moseq2-viz make-crowd-movies --help`.
 
+The following command generates crowd movies for the top 40 syllables with a maximum of 20 different examples of the syllable. The generated crowd movies will be in `cro`
 ```bash
-# generates crowd movies for the top 40 syllables with a maximum of 20 different examples of the syllable
-moseq2-viz make-crowd-movies moseq2-index.yaml my_model.p --max-syllable 40 --max-examples 20
+# Assuming your working directory is base_dir
+moseq2-viz make-crowd-movies moseq2-index.yaml model_dir/my_model.p --max-syllable 40 --max-examples 20
 ```
 
+The generates a crowd movie of syllable "1" with 40 examples, which is the default value for `--max-examples`. 
 ```bash
-# generates 1 crowd movie of syllable "1" 
-moseq2-viz make-crowd-movies moseq2-index.yaml my_model.p --specific-syllable 1 
+# Assuming your working directory is base_dir
+moseq2-viz make-crowd-movies moseq2-index.yaml model_dir/my_model.p --specific-syllable 1 
 ```
+generates separate group crowd movies of syllable "1". If there are 2 groups in the experiment, 2 crowd movies will be generated. 
 
 ```bash
-# generates N crowd movies of syllable "1" with examples from sessions within a given group. For N = number of groups.
-moseq2-viz make-crowd-movies moseq2-index.yaml my_model.p -separate-by groups --specific-syllable 1
+# Assuming your working directory is base_dir
+moseq2-viz make-crowd-movies moseq2-index.yaml model_dir/my_model.p -separate-by groups --specific-syllable 1
+```
+generates separate session crowd movies of syllable "1". If there are 20 sessions in the experiment, 20 crowd movies will be generated.
+```bash
+# Assuming your working directory is base_dir
+moseq2-viz make-crowd-movies moseq2-index.yaml model_dir/my_model.p -separate-by sessions -s session1 -s session2 --specific-syllable 1
 ```
 
-```bash
-# generates N crowd movies of syllable "1" with examples from specified sessions. For N = number of given session names.
-moseq2-viz make-crowd-movies moseq2-index.yaml my_model.p -separate-by sessions -s session1 -s session2 --specific-syllable 1
-```
 # Further Extraction Diagnostics
 ## Plot Scalar Summary
+The extraction step in MoSeq extracts kinematics-related scalar values. Using the following visualization tool to visualize the scalar values and position heatmaps can help you identify possible outliers.
 
-Next we can visualize what we call `scalars` such as velocity and average measured height, length, etc.:  
-
+Run the following command to visualize mean and standard deviation of velocity 2d, velocity 3d, average height, width and length.
 ```bash
+# Assuming your working directory is base_dir
 moseq2-viz plot-scalar-summary moseq2-index.yaml
 ```
 
 ## Plot Group Position Heatmaps
 
-To visualize the average position density heatmaps per group, run:
+Run the following command to visualize position heatmap by groups.
 
 ```bash
+# Assuming your working directory is base_dir
 moseq2-viz plot-group-position-heatmaps moseq2-index.yaml
 ```
 
 ## Plot Session Position Heatmaps
 
-To visualize the position density heatmaps per sessions, run:
+Run the following command to visualize position heatmap by sessions.
 
 ```bash
+# Assuming your working directory is base_dir
 moseq2-viz plot-verbose-position-heatmaps moseq2-index.yaml
 ```
 
 # Plot Syllable Statistics
+The following commands generate plots for syllable statistics. You can use the plots to see syllable usage distribution and understand behavior differences among experimental groups. You can access information about the CLI flags associate with the command by running `moseq2-viz plot-stats --help`.
 
-- Plot Syllable Usages
+## Plot Syllable Usages
+Run the following command to plot usages for syllables.
 ```bash
-moseq2-viz plot-stats moseq2-index.yaml my_model.p --stat usage
+# Assuming your working directory is base_dir
+moseq2-viz plot-stats moseq2-index.yaml model_dir/my_model.p --stat usage --group group1 --group group2
+```
+ 
+To plot the average velocity for syllables.
+```bash
+# Assuming your working directory is base_dir
+moseq2-viz plot-stats moseq2-index.yaml model_dir/my_model.p --stat velocity_2d_mm --group group1 --group group2
 ```
 
-- Plot Syllable Usages sorted by the usage difference between two groups.
+## Plot Syllable Usages sorted by the usage difference
+Run the following command to plot syllable usages sorted by usage difference between two groups, eg. group1 and group2 in the following command.
 ```bash
-# plot stat difference between 2 groups
-moseq2-viz plot-stats moseq2-index.yaml my_model.p --stat usage -o difference --ctrl-group group1 --exp-group group2
-```
-
-To plot the average velocity of the mice for each syllable,
-
-```bash
-moseq2-viz plot-stats moseq2-index.yaml my_model.p --stat velocity_2d_mm --group group1 --group group2
+# Assuming your working directory is base_dir
+moseq2-viz plot-stats moseq2-index.yaml model_dir/my_model.p --stat usage -o difference --ctrl-group group1 --exp-group group2
 ```
 
 # Plot Syllable Transition Graphs
-Finally, we can visualize the transition graphs and their differences. 
- You don't need to specify groups or a model here, by default each group's transition graph is plotted separately. 
+Run the following command to plot the syllable transition graphs and their differences. The transition plot for each group will be plotted separately. 
 
 ```bash
-moseq2-viz plot-transition-graph moseq2-index.yaml my_model.p
+# Assuming your working directory is base_dir
+moseq2-viz plot-transition-graph moseq2-index.yaml model_dir/my_model.p
 ```
 
 # Additional Resources
