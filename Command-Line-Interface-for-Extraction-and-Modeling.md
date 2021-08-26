@@ -13,7 +13,7 @@ The currently accepted depth data extensions are:
 **We recommend recording more than 10 hours of depth video (~1 million frames at 30 frames per second) to ensure quality MoSeq models**
 
 ## Directory Structure
-Each MoSeq project is contained within a base directory, and you should see the base directory using  `ls` in your current working directory when you see the CLI. To better organize the output, you may want to specify `<base_dir>` as your input directory and output directory. At this stage, the base directory should contain **separate subfolders** for each depth recording session, as shown below:
+Each MoSeq project is contained within a base directory, and you should see the base directory using  `ls` in your current working directory when you see the CLI. To better organize the output, you may want to specify `<base_dir>` as your input directory and output directory, if your working directory is not `<base_dir>`. At this stage, the base directory should contain **separate subfolders** for each depth recording session, as shown below:
 
 ```
 .                   ** current working directory
