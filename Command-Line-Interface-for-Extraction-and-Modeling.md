@@ -18,10 +18,10 @@ Each MoSeq project is contained within a base directory, and you should see the 
 ```
 .                   ** current working directory
 └── <base_dir>/     ** base directory with all depth recordings
-    ├── session_1/  ** - the folder containing all of a single session's data
-    ├   ├── depth.dat        ** depth data - the recording itself
-    ├   ├── depth_ts.txt     ** timestamps - csv/txt file of the frame timestamps
-    ├   └── metadata.json    ** metadata - json file that contains the rodent's info (group, subjectName, etc.)
+    ├── session_1/  ** the folder containing all of a single session's data
+    ├   ├── depth.dat        ** depth data
+    ├   ├── depth_ts.txt     ** timestamps csv/txt file of the frame timestamps
+    ├   └── metadata.json    ** metadata json file that contains the rodent's info (group, subjectName, etc.)
     ...
     ├── session_n/
     ├   ├── depth.dat
@@ -34,8 +34,8 @@ __Note: if your data was acquired using an Azure Kinect, you will not have `dept
 ```
 .                   ** current working directory
 └── <base_dir>/
-    ├── session_1/  ** - the folder containing all of a single session's data
-    ├   └── session_1.mkv    ** depth data - the recording itself
+    ├── session_1/  ** the folder containing all of a single session's data
+    ├   └── session_1.mkv    ** depth data
     ...
     ├── session_n/
     └── └── session_n.mkv
