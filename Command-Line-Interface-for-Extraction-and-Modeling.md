@@ -23,7 +23,7 @@ Each MoSeq project is contained within a base directory, and you should see the 
     ├   ├── depth_ts.txt     ** timestamps - csv/txt file of the frame timestamps
     ├   └── metadata.json    ** metadata - json file that contains the rodent's info (group, subjectName, etc.)
     ...
-    ├── session_n/ **
+    ├── session_n/
     ├   ├── depth.dat
     ├   ├── depth_ts.txt
     └── └── metadata.json
