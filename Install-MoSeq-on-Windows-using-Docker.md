@@ -31,13 +31,13 @@ To download the MoSeq Container Image and connect your data folder to the contai
 ```bash
 docker run -ti -p 8888:8888 -v <data folder path>:/root/data verseysherry/moseq2:latest
 ```
-**Notes:** For data folder path, please use `\\` instead of `\ `. For example, if your data folder is called `example_data`, and it lives on your Desktop, the command may look like
+For data folder path, please use `\\` instead of `\ `. For example, if your data folder is called `example_data`, and it lives on your Desktop, the command may look like
 ```bash
 # download and launch container
 docker run -ti -p 8888:8888 -v C:\\Users\\<username>\\Desktop\\example_data:/root/data verseysherry/moseq2:latest
 ```
-Notes: This command wil automatically download the container image if it is not already downloaded and **this is the same command to launch the container for future usage**.
-Once the container is launched, you can run the following code block to verify the versions of MoSeq related packages. To check the versions of all the related packages, run
+This command will automatically download the container image if it is not already downloaded and **this is the same command to launch the container for future usage**.
+Once the container is launched, you can run the following code block to verify the versions of MoSeq related packages. 
 ```bash
 moseq2-extract --version
 moseq2-pca --version
