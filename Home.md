@@ -5,7 +5,7 @@
 # MoSeq2 ![Moseq Logo](https://github.com/dattalab/moseq2-docs/blob/master/media/images/logos/moseq.png)
 
 <!---We need a better summary than this-->
-This wiki contains documentation, for how to set up hardware, how to acquire data, and how to install and run the full MoSeq2 pipeline.  Note that the documentation reflects the latest release versions of the codebase.
+This wiki contains documentation for how to set up hardware, how to acquire data, and how to install and run the full MoSeq2 pipeline.  Note that the documentation reflects the latest release versions of the codebase.
 
 Updated 08/20/2021.
 
