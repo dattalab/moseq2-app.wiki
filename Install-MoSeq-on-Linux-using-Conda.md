@@ -53,7 +53,7 @@ $HOME/miniconda3_latest.sh
 ```
 We recommend that you say **yes** when the installation prompt asks if you want to initialize Miniconda3 by running `conda init`.
 
-## Step 5: Clone(Download) the `moseq2-app` repository
+## Step 5: Clone (Download) the `moseq2-app` repository
 To clone (download) `moseq2-app` repository and navigate to the directory, run
 ```bash
 git clone -b release https://github.com/dattalab/moseq2-app.git
