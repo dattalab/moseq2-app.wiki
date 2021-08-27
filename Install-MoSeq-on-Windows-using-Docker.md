@@ -16,7 +16,7 @@ We recommend the following resources setting:
 ![Docker Resource](https://github.com/dattalab/moseq2-app/blob/release/media/dockerresource.png)
 
 ## Step 3: Set Up Your Data Folder
-The data folder is the folder that get connected to the Docker container that runs MoSeq. This folder can be any folder on your machine that's easy to find for you, and the data to run MoSeq on should live there.
+The data folder gets connected to the Docker container that runs MoSeq. The data folder should be easy to find and contain all the data intended for MoSeq analysis.
 
 For example, you can create folder on your Desktop called `example_data` and store the data there.
 
