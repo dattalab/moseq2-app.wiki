@@ -1,10 +1,12 @@
+## Overview
+There are three ways to run MoSeq analysis pipeline, which are Jupyter Notebooks, CLI and [Google Colab](https://colab.research.google.com/drive/1JOFvvUIfQlhjWZ3MZ3yZ0_hryhI-u55U?usp=sharing). The following sections contain instructions for Jupyter notebooks and CLI.
 
 ## MoSeq Jupyter Notebooks
 - [Main MoSeq Notebook](https://github.com/dattalab/moseq2-app/blob/dev/notebooks/Main-MoSeq2-Notebook.ipynb)
 - [Interactive Model Results Exploration Notebook](https://github.com/dattalab/moseq2-app/blob/dev/notebooks/Interactive-Model-Results-Exploration.ipynb)
 - [Flip Classifier Training Notebook](https://github.com/dattalab/moseq2-app/blob/dev/notebooks/Flip%20Classifier%20Training%20Notebook.ipynb)
 
-## Analysis Pipeline Instructions
+## Jupyter Notebooks Instructions
 - [Directory Structures and yaml Files in MoSeq Pipeline](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline)
   - [Directory Structures](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#directory-structures)
   - [yaml Files in MoSeq Pipeline](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#yaml-files-in-moseq-pipeline)
@@ -13,12 +15,14 @@
   - [Raw Data Extraction](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#raw-data-extraction)
   - [PCA](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#pca)
   - [ARHMM Modeling](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#arhmm-modelling)
-- [Interactive Model Results Exploration Notebook Instructions]((https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions))
+- [Interactive Model Results Exploration Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions)
   - [Project Setup](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#project-setup)
   - [Compute Syllable Statistics](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#syllable-statistics)
   - [Interactive Syllable Labelling](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#interactive-syllable-labelling)
   - [Interactive Syllable Statistics Graphing](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#interactive-syllable-statistics-graphing)
   - [Syllable Transition Analysis](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#syllable-transition-analysis)
+
+
 
 ## Command Line Interface Instructions
 - [Command Line Interface for Extraction and Modeling](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling)
@@ -26,6 +30,12 @@
   - [PCA](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#pca) 
   - [ARHMM Modeling](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#arhmm-modeling)
 - [Command Line Interface for Visualization](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization)
+- [Get Best Fit Model](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#get-best-fit-model)
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#further-extraction-diagnostics">Further Extraction Diagnostics</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#plot-syllable-statistics">Plot Syllable Statistics</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#plot-syllable-transition-graphs">Plot Syllable Transition Graphs</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#additional-resources">Additional Resources</a></li>
+</ul>
   - Lorem Ipsum
   - Lorem Ipsum
   - Lorem Ipsum
