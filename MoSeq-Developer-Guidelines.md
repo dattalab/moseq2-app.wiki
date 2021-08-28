@@ -22,6 +22,13 @@ PRs from external developers will only be reviewed when all the CI tests pass an
 # CI Checks and Tests
 We use Travis CI and the CI tests will be automatically triggered when external developers submit PRs and internal developers commit changes. We use `pytests` to write unit/functional tests. Developers should test the code locally with `pytest`. New features must be accompanied by appropriate tests before they can be merged. The tests are `./test` folder and triggered by `pytest.ini`. New tests should be added to `./test` folder. 
 
+Follow the steps to run the test suites locally:
+1. Run `pip install pytest==5.4.1 codecov pytest-cov` to download necessary packages for testing.
+2. Run `./scripts/download_test_data.sh` to download test data.
+3. Run `pytest --cov-report xml --cov-report term` to run the tests.
+
+You only need to run step 1 once for each environment. Test data are downloaded to `data` folder and because `data` folder is in `.gitignore`, you only need to run step 2 once for each repository.
+
 # Code Review
 We follow the code review process in [Google's Engineering Practices](https://google.github.io/eng-practices/review). When submitting a PR, at least one of the internal MoSeq team developers should review the code and give feedback. If the PR is not ready, the reviewer MUST Request Changes so that the PR can’t be merged into the branch without the changes being addressed.
 
