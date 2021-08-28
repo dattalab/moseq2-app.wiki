@@ -7,12 +7,9 @@
 
 <li><b><a href="https://github.com/dattalab/moseq2-app/wiki#set-up-acquisition-hardware-and-software">Acquisition</a></b></li>
 <ul>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/Experimental-Setup">Experimental Setup</a></li>
 <li><a href="https://github.com/dattalab/kinect2-nidaq/wiki/Setup">Kinect2</a></li>
 <li><a href="https://github.com/dattalab/moseq-azure/wiki/Setup">Azure (beta)</a></li>
-<li><a href="https://github.com/dattalab/kinect2-nidaq/wiki/Setup:-bill-of-materials">Bill of Materials</a></li>
-<li><a href="https://github.com/dattalab/kinect2-nidaq/wiki/Setup:-moseq2-cage">MoSeq Cage Installation</a></li>
-<li><a href="https://github.com/dattalab/kinect2-nidaq/wiki/Setup:-moseq2-bucket">MoSeq Bucket Preparation</a></li>
-<li><a href="https://github.com/dattalab/moseq2-app/wiki">Acquisition System Requirements</a></li>
 </ul>
 
 
