@@ -1,5 +1,5 @@
 ## Overview
-There are three ways to run MoSeq analysis pipeline, which are Jupyter Notebooks, CLI and [Google Colab](https://colab.research.google.com/drive/1JOFvvUIfQlhjWZ3MZ3yZ0_hryhI-u55U?usp=sharing). The following sections contain instructions for Jupyter notebooks and CLI.
+There are three ways to run MoSeq analysis pipeline, which are Jupyter Notebooks, CLI and [Google Colab](https://colab.research.google.com/drive/1JOFvvUIfQlhjWZ3MZ3yZ0_hryhI-u55U?usp=sharing). The following sections contain instructions for Jupyter notebooks and CLI. You can find more information about the directory structure and intermediate yaml files in the analysis pipeline [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline).
 
 ## MoSeq Jupyter Notebooks
 - [Main MoSeq Notebook](https://github.com/dattalab/moseq2-app/blob/dev/notebooks/Main-MoSeq2-Notebook.ipynb)
@@ -7,9 +7,6 @@ There are three ways to run MoSeq analysis pipeline, which are Jupyter Notebooks
 - [Flip Classifier Training Notebook](https://github.com/dattalab/moseq2-app/blob/dev/notebooks/Flip%20Classifier%20Training%20Notebook.ipynb)
 
 ## Jupyter Notebooks Instructions
-- [Directory Structures and yaml Files in MoSeq Pipeline](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline)
-  - [Directory Structures](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#directory-structures)
-  - [yaml Files in MoSeq Pipeline](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#yaml-files-in-moseq-pipeline)
 - [Main MoSeq Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions)
   - [Project Setup](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#project-setup)
   - [Raw Data Extraction](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#raw-data-extraction)
@@ -34,6 +31,12 @@ There are three ways to run MoSeq analysis pipeline, which are Jupyter Notebooks
   - [Further Extraction Diagnostics](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#further-extraction-diagnostics)
   - [Plot Syllable Statistics](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#plot-syllable-statistics)
   - [Plot Syllable Transition Graphs](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#plot-syllable-transition-graphs)
+
+## Useful Resources
+- [Directory Structures and yaml Files in MoSeq Pipeline](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline)
+  - [Directory Structures](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#directory-structures)
+  - [yaml Files in MoSeq Pipeline](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#yaml-files-in-moseq-pipeline)
+- [Google Colab](https://colab.research.google.com/drive/1JOFvvUIfQlhjWZ3MZ3yZ0_hryhI-u55U?usp=sharing)
   
 ## Try Our Test Data
 If you want to explore MoSeq functionalities, check out our [test data](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data). 
