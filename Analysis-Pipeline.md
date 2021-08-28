@@ -30,16 +30,10 @@ There are three ways to run MoSeq analysis pipeline, which are Jupyter Notebooks
   - [PCA](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#pca) 
   - [ARHMM Modeling](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#arhmm-modeling)
 - [Command Line Interface for Visualization](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization)
-- [Get Best Fit Model](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#get-best-fit-model)
-<li><a href="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#further-extraction-diagnostics">Further Extraction Diagnostics</a></li>
-<li><a href="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#plot-syllable-statistics">Plot Syllable Statistics</a></li>
-<li><a href="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#plot-syllable-transition-graphs">Plot Syllable Transition Graphs</a></li>
-<li><a href="https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#additional-resources">Additional Resources</a></li>
-</ul>
-  - Lorem Ipsum
-  - Lorem Ipsum
-  - Lorem Ipsum
-  - Lorem Ipsum
-
+  - [Get Best Fit Model](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#get-best-fit-model)
+  - [Further Extraction Diagnostics](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#further-extraction-diagnostics)
+  - [Plot Syllable Statistics](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#plot-syllable-statistics)
+  - [Plot Syllable Transition Graphs](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#plot-syllable-transition-graphs)
+  
 ## Try Our Test Data
 If you want to explore MoSeq functionalities, check out our [test data](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data). 
