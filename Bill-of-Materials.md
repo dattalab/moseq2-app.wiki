@@ -1,5 +1,4 @@
-The full bill of materials, including parts for the MoSeq2 cage (just beams for mounting the camera) and the acquisition PC can be found in the links below.
- - [Kinect v2 Bill of Materials](https://docs.google.com/spreadsheets/d/1CiGjz4TB9C6SuoaPUQmMgxWjKxpxEHtX9CNcWyiTFcU/edit?usp=sharing). 
+The full bill of materials, including parts for the MoSeq2 cage (just beams for mounting the camera) and the acquisition PC can be found in [Bill of Materials](https://docs.google.com/spreadsheets/d/1CiGjz4TB9C6SuoaPUQmMgxWjKxpxEHtX9CNcWyiTFcU/edit?usp=sharing). 
 
 A couple of things to note:
 
