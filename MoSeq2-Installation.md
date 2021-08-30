@@ -13,6 +13,5 @@ We need some kind of summary paragraph here to summarize all the platforms we cl
 - [Install MoSeq2 using Docker](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Docker)
 - [Install MoSeq2 using Conda](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Conda)
 
-
 ### Linux
 - [Install MoSeq2 using Conda](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Linux-using-Conda)

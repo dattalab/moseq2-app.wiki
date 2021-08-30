@@ -13,7 +13,7 @@ After installing Docker, launch Docker Desktop. It takes a while for Docker to s
 Click on setting button and then click on the "Resources" tab to configure Docker resources to achieve good MoSeq Performance.
 ![Docker Setting](https://github.com/dattalab/moseq2-app/blob/release/media/dockersetting.png)
 We recommend the following resources setting:
-<!---insert docker resources-->
+
 ![Docker Resource](https://github.com/dattalab/moseq2-app/blob/release/media/dockerresource.png)
 
 ## Step 3: Set Up Your Data Folder

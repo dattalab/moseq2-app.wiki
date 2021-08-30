@@ -112,7 +112,7 @@ __Note: if the cell seems to be running out of memory after the first use, set `
 ***
 
 ## Possible Model-Free Changepoints Problems
-<!---We might want to ellaborate on this-->
+<!---We might want to elaborate on this-->
 #### Good changepoint
 <img src="https://drive.google.com/uc?export=view&id=1zlIaunlhwu0dX-Fw8jk3Xqp9K4FxJLTn" width=450 height=450>
 

@@ -1,7 +1,7 @@
 ## Installation
 
 **I: Installation process is stalling when running `./scripts/install_moseq2_app.sh`.**  
-*S: If GitHub is stalling when trying to clone MoSeq repos, run `git pull` prior to the install command.*
+*S: If GitHub is stalling when trying to clone MoSeq repos, run `git pull` prior to the installation command.*
 
 ***
 
