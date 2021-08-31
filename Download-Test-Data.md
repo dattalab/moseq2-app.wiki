@@ -1,6 +1,11 @@
 ## Test Datasets
 We have three datasets for users to explore MoSeq's functionalities. In the datasets, the mice are injected with amphetamine in some sessions and saline in others. We want to use these datasets to show users how MoSeq is useful in distinguishing different behavioral patterns in different experiment groups.
 
+If you are on WSL/linux (Ubuntu/Debian), you might need to install the `unzip` package:
+```bash
+sudo apt install unzip
+```
+
 ### Small Dataset
 Small dataset contains 20 sessions of depth videos. In 10 sessions, the mice are injected with amphetamine and in the other 10 sessions, the mice are injected with saline. 
 
