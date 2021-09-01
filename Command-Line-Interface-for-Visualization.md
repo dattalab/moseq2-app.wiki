@@ -108,7 +108,7 @@ moseq2-viz plot-stats moseq2-index.yaml model_dir/my_model.p --stat velocity_2d_
 Run the following command to plot syllable usages sorted by usage difference between two groups, eg. group1 and group2 in the following command.
 ```bash
 # Assuming your working directory is base_dir
-moseq2-viz plot-stats moseq2-index.yaml model_dir/my_model.p --stat usage -o difference --ctrl-group group1 --exp-group group2
+moseq2-viz plot-stats moseq2-index.yaml model_dir/my_model.p --stat usage -o diff --ctrl-group group1 --exp-group group2
 ```
 
 # Plot Syllable Transition Graphs
