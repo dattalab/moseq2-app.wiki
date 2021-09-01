@@ -10,7 +10,7 @@ Interactive model results exploration notebook offers a series interactive widge
 
 At this stage, you should have a folder for the PCA output, such as `_pca`, and a folder for trained ARHMM model(s), such as `model_dir`. To better organize the output, we recommend that your working directory being `<base_dir>`. 
 
-```bash
+```
 .                       ** current working directory
 ├── moseq2-index.yaml  
 ├── aggregate_results/  ** the folder that contains aggregated extraction results
