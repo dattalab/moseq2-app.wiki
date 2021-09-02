@@ -21,6 +21,7 @@ To check if you have the correct version of `gcc-7` and `g++-7`, run:
 which gcc-7
 which g++-7
 ```
+<!---should say something about other gcc version because on mac, gcc is already sufficient-->
 **If either command is not found**, you can run the following to install `gcc-7` and `g++-7`:
 ```bash
 sudo apt-get install -y software-properties-common
