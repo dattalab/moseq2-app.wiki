@@ -35,7 +35,7 @@ Updated 08/20/2021.
 ### Tutorials and Resources
 - [Google Colab](https://colab.research.google.com/drive/1XPHHifxcxChBFeDGgSmjllFdpQaZ4z9d?usp=sharing)
 - [Download Test Data](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data)
-- [Video Tutorials](https://github.com/dattalab/moseq2-app/wiki/Video-Tutorials)
+- [Video Tutorials](https://github.com/dattalab/moseq2-app/wiki/Tutorials#video-tutorials)
 
 
 - [Troubleshooting and Tips](https://github.com/dattalab/moseq2-app/wiki/Troubleshooting-and-Tips) 
