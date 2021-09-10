@@ -8,7 +8,12 @@ To check if you have `curl` in your environment, run:
 ```bash
 curl
 ```
-MacOS should come with `curl`. If the command is not found, you may need to seek addtional resources to install `curl`. <!---I am trying to say users should just google it-->
+`curl` is in your environment if you see the following message.
+```
+curl: try 'curl --help' or 'curl --manual' for more information
+```
+
+MacOS should come with `curl`. If the command is not found, you may need to seek additional resources to install `curl`. <!---I am trying to say users should just google it-->
 ## Step 2: Check if `gcc-7` and `g++-7` are installed and set necessary environment variables
 To check if you have the correct version of `gcc-7` and `g++-7`, run:
 ```bash
