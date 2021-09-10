@@ -8,8 +8,8 @@
 <li><b><a href="https://github.com/dattalab/moseq2-app/wiki#set-up-acquisition-hardware-and-software">Acquisition</a></b></li>
 <ul>
 <li><a href="https://github.com/dattalab/moseq2-app/wiki/Experimental-Setup">Experimental Setup</a></li>
-<li><a href="https://github.com/dattalab/kinect2-nidaq/wiki/Setup">Kinect2</a></li>
-<li><a href="https://github.com/dattalab/moseq-azure/wiki/Setup">Azure (beta)</a></li>
+<li><a href="https://github.com/dattalab/kinect2-nidaq/wiki">Kinect2</a></li>
+<li><a href="https://github.com/dattalab/moseq-azure/wiki">Azure (beta)</a></li>
 </ul>
 
 
