@@ -7,7 +7,7 @@ operating system. To install WSL, follow the steps below.
  1. Enable WSL in Windows 10. Official instructions [here](https://docs.microsoft.com/en-us/windows/wsl/install-win10) and unofficial instructions [here](https://winaero.com/blog/enable-wsl-windows-10-fall-creators-update/)
  2. Download and install the Ubuntu distribution from the [Microsoft Store](https://www.microsoft.com/en-us/p/ubuntu/9nblggh4msv6?activetab=pivot:overviewtab). This step is included in the official instructions.
 
-## **Go to your CMD to complete the following steps.**
+## **Go to your WSL Ubuntu to complete the following steps.**
 
 
 ## Step 2: Check if `curl` is installed
@@ -15,6 +15,11 @@ To check if you have `curl` in your environment, run:
 ```bash
 curl
 ```
+`curl` is in your environment if you see the following message.
+```
+curl: try 'curl --help' or 'curl --manual' for more information
+```
+
 **If the command is not found**, you can run the following to install the curl package:
 ```bash
 sudo apt update
