@@ -46,7 +46,7 @@ During project setup, the notebook generates or restores variables from `progres
 
 # Raw Data Extraction
 ## Interactive ROI Detection Tool
-**Running Interactive ROI Detection Tool is optional.** Running this tool, the depth of the bucket in each session gets automatically detected and the values are stored in `session-config.yaml`. This tool is useful to diagnose certain extraction anomalies, properly remove any noise or wall reflections, indicate min and max rodent heights to capture, filtering out tails or cables, etc. These manually set parameters for each session are also stored in `session-config.yaml`.
+**Running Interactive ROI Detection Tool is optional.** If the interactive ROI detection tool is not run, the default parameters in `config.yaml` file will be used in the extraction step. Running this tool, the depth of the bucket in each session gets automatically detected and the values are stored in `session-config.yaml`. This tool is useful to diagnose certain extraction anomalies, properly remove any noise or wall reflections, indicate min and max rodent heights to capture, filtering out tails or cables, etc. These manually set parameters for each session are also stored in `session-config.yaml`.
 
 Use this interactive tool to optimize the extraction parameters before extracting all of your data. Most of the parameters are related to detecting the Region of Interest (ROI), which is the region occupied by the mouse. This tool can also be used to catch possibly corrupted or inconsistent sessions, and to diagnose ROI detection/extraction errors.
 
@@ -70,19 +70,7 @@ Upon running `Check All Sessions`, the following checks will occur:
  - The number of pixels within each captured ROI will be counted and compared with the latest passing baseline ROI. (If no ROI is considered passing prior to running the command, all the sessions will be compared to the first one).
 Note: If not all the sessions pass, you can navigate to the failing session(s) and fine tune their specific parameters to match the other cases. __Ensure to save the parameters after setting a different/unique parameter set to an individual session.__ This way the `session_config.yaml` will used to extract each session with its respective set parameters.
 
-### Troubleshooting for Not Passing Sessions
-#### ROI Not Detected Correctly
-Adjust the Depth Range Selector to include the depth range of the detected bucket floor distance (which can be found by hovering over the Background image with your mouse). You can also manually enter slider values by clicking on the numbers.
-If the mouse seems to be cropped when at the bucket edge, increase the "dilate iterations" settings to enlarge the size of the included floor area.
-#### Too Much Noise Around Mouse Body
-Use the Rodent Height Threshold Slider to remove any noise/speckle from the bucket floor or walls. 
-Ensure the min height parameter is small enough to only filter out floor reflections. Do not exclude too much of the mouse's body.
-Ensure the max height parameter is large enough to include the largest possible mouse height, (i.e., when the mouse is rearing). A reasonable value is around 100 mm for Kinect v2 recordings.
-Hover over the mouse in either of the bottom two plots to explore its height.
-#### Flagged Session
-If a session is flagged, click on the session and adjust the parameters until the session passes. Click `Save Parameters` to save the parameters. The `Save ROI` button can be used to manually accept a session's parameter set.
-
-__Note: if the cell seems to be running out of memory after the first use, set `compute_all_bgs=False` to reduce the memory pressure.__
+If you have not passing sessions, please check out the [ROI troubleshooting part in out Wiki](https://github.com/dattalab/moseq2-app/wiki/Analysis-Troubleshooting#troubleshooting-for-not-passing-sessions-in-interactive-roi-detection-tool).
 
 ### Run Extraction Validation Tests
 __Error tests__: 
@@ -117,11 +105,13 @@ If outlier sessions do exist, you can review the extraction video using the Prev
 
 # PCA
 ## Fitting PCA
-Fit PCA to your extracted data to determine the principal components (PCs) that explain the largest possible variance in your dataset. The PCs should look smooth and well-defined. The PCs should explain >90% of the variance in the dataset using around 10 PCs. If this isn't the case, check out our [Wiki](https://github.com/dattalab/moseq2-app/wiki) for more information. You can configure the parameter for the PCA step by modifying these parameters:
+Fit PCA to your extracted data to determine the principal components (PCs) that explain the largest possible variance in your dataset. The PCs should look smooth and well-defined. The PCs should explain >90% of the variance in the dataset using around 10 PCs. If this isn't the case, check out our [PCA troubleshooting part in the Wiki](https://github.com/dattalab/moseq2-app/wiki/Analysis-Troubleshooting#possible-pca-problems) for more information. You can configure the parameter for the PCA step by modifying these parameters:
 ![PCA Parameter](https://github.com/dattalab/moseq2-app/blob/release/media/pca.png)
 
 ## Computing Model-Free Changepoints (Optional)
-This step can be used to determine a target syllable duration for the modeling step. Typically the distribution of change-point durations is smooth, left-skewed, and peak around 0.3 seconds. If that is not the case, check out our [Wiki](https://github.com/dattalab/moseq2-app/wiki) for more information.
+This step can be used to determine a target syllable duration for the modeling step. Typically the distribution of change-point durations is smooth, left-skewed, and peak around 0.3 seconds. If that is not the case, check out our
+[model-free changepoints problem in the Wiki](https://github.com/dattalab/moseq2-app/wiki/Analysis-Troubleshooting#possible-model-free-changepoints-problems)
+for more information.
 
 __Note: the parameters below are configured for C57 mouse data, and have not been tested for other strains/species.__
 
