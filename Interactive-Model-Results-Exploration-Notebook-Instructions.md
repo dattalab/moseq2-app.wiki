@@ -72,6 +72,6 @@ Interactive Syllable Transition Graph Tool is for exploring the behavioral trans
 - Use `Graph Layout` DropDown Menu to specify the graph layout and `Node Coloring` to specify the scalar value the node colors are based on.
 - Use the `Threshold Edge Weights` slider to select a range for syllable transition probabilities to display in the graphs.
 - Use the `Threshold Nodes by Usage` slider to select a range for syllable usages to display in the graphs.
-- Use the `Threshold Nodes by <lorem ipsum>` to select a range for `<lorem ipsum>` to display in the graphs.
+- Use the `Threshold Nodes by speed to select a range for syllable speed to display in the graphs. The slider below Node Coloring changes with the Node Coloring selection. 
 
 **Note: Nodes outside the threshold will be hidden.**
