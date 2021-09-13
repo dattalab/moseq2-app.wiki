@@ -20,7 +20,16 @@
 
 **Analysis Pipeline**
 - Extraction and Modeling
-- Visualization
-
+<!---
   - [Notbook Video](https://www.youtube.com/watch?v=g745HbpqayA)
   - [Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Conda)
+  - [CLI Video](https://www.youtube.com/watch?v=g745HbpqayA)
+  - [CLI Instructions](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Conda)
+-->
+- Visualization
+<!---
+  - [Notbook Video](https://www.youtube.com/watch?v=g745HbpqayA)
+  - [Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Conda)
+-->
+  - [CLI Video](https://www.youtube.com/watch?v=DOgtkxY_V1A)
+  - [CLI Instructions](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization)
