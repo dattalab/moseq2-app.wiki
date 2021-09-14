@@ -2,6 +2,14 @@
 Main MoSeq Notebook has 3 parts, extraction, PCA, and ARHMM Modeling. These more detailed instructions are complementary to the instructions in the notebook. This notebook should be run linearly.
 
 # Project Setup
+To run the analysis pipeline, please make sure you are in an environment with all the MoSeq modules installed. If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. You can verify that all MoSeq modules by running
+```bash
+moseq2-extract --version
+moseq2-pca --version
+moseq2-model --version
+moseq2-viz --version
+```
+
 ## Files and Directory Structure
 ### Currently Supported Depth File Extensions
 The currently accepted depth data extensions are:
