@@ -42,7 +42,7 @@ Interactive Syllable Labelling is for assigning behavioral labels and short desc
 
 ![Interactive Syllable Labeller](https://github.com/dattalab/moseq2-app/blob/release/media/photoisl.png)
 ### Instructions
-- Run the following cell to launch the interactive Syllable Labelling Tool.
+- Run the cell to launch the interactive Syllable Labelling Tool.
 - Select a syllable from the `Syllable` dropdown menu to view the associated crowd movie and syllable info.
 - Use the `Playback Speed` slider to adjust the crowd movie playback speed to better observe the behavior associated with short/fast syllables.
 - Enter the syllable label in the `Syllable Name` field and desired description in `Short Description`.
@@ -54,11 +54,11 @@ Interactive Syllable Statistics Graphing is for plotting different syllable stat
 ![Interactive Stats Graphing](https://github.com/dattalab/moseq2-app/blob/release/media/istat.png)
 
 ### Instructions
-- Run the following cell to launch the Interactive Syllable Statistics Tool.
+- Run the cell to launch the Interactive Syllable Statistics Tool.
 - Select the parameters from the dropdown menus to control the graph. 
     - If you select `Difference` from the `Sorting` dropdown menu, the syllables will be sorted by the value difference between two groups and additional menus will appear for statistical testing to test whether the differences between groups are significant.  
     - If you select `group` from `Grouping`, the mean of all the sessions within each group will be plotted in the graph.
-    - If you select `SessionName` or `SubjectName`, you can select multiple sessions/subjects in the `Sessions` menu by holding down CTRL/COMMAND key. you can click on the legend items to selectively hide the corresponding data points.
+    - If you select `SessionName` or `SubjectName`, you can select multiple sessions/subjects in the `Sessions` menu by holding down the [Ctrl]/[Command]/[Shift] key. you can click on the legend items to selectively hide the corresponding data points.
     - If you have label the syllables, you can use specify the syllables you want to plot in the `Syllable to Display` field, such as "run", "walk" etc. The text input is not case-sensitive.
 - Select a threshold criterion from the "Threshold By" dropdown menu. Use the Thresholding Slider to include syllables with statistics within a specific value range.
 - Hover over the circle data points to display a pop-up window with additional syllable metadata.
@@ -68,7 +68,7 @@ Interactive Syllable Transition Graph Tool is for exploring the behavioral trans
 
 ![Interactive Transition](https://github.com/dattalab/moseq2-app/blob/release/media/itrans.png)
 ### Instructions
-- Run the following cell to launch the Interactive Syllable Transition Graphing Tool.
+- Run the cell to launch the Interactive Syllable Transition Graphing Tool.
 - Use `Graph Layout` DropDown Menu to specify the graph layout and `Node Coloring` to specify the scalar value the node colors are based on.
 - Use the `Threshold Edge Weights` slider to select a range for syllable transition probabilities to display in the graphs.
 - Use the `Threshold Nodes by Usage` slider to select a range for syllable usages to display in the graphs.
