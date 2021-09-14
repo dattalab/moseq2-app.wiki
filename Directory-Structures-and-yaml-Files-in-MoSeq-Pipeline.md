@@ -1,6 +1,14 @@
 
 ## Directory Structures
 ### Project setup
+To run the analysis pipeline, please make sure you are in an environment with all the MoSeq modules installed. If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. You can verify that all MoSeq modules by running
+```bash
+moseq2-extract --version
+moseq2-pca --version
+moseq2-model --version
+moseq2-viz --version
+```
+
 Each MoSeq project is contained within a base directory. To better organize the extraction, modeling and analysis results, you can copy the MoSeq notebooks to the base directory and navigate to the base directory using `cd`. At this stage, the base directory should contain **separate subfolders** for each depth recording session, as shown below:
 
 ```
