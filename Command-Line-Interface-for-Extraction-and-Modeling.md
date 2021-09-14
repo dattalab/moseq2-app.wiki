@@ -3,6 +3,14 @@ Besides the Juypter notebooks, MoSeq also offers a series of Command Line Interf
 
 <!---we need some overview write up for the CLI, check the doc strings, update them and regenerate the documenations-->
 # Project Setup
+To run the analysis pipeline, please make sure you are in an environment with all the MoSeq modules installed. If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. You can verify that all MoSeq modules by running
+```bash
+moseq2-extract --version
+moseq2-pca --version
+moseq2-model --version
+moseq2-viz --version
+```
+
 ## Currently Supported Depth File Extensions
 The currently accepted depth data extensions are:
 - `.dat` (raw depth files from our kinect2 data acquisition software)
