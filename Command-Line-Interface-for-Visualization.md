@@ -5,6 +5,13 @@ Interactive model results exploration notebook offers a series interactive widge
 <!---we need some overview write up for the CLI, check the doc strings, update them and regenerate the documenations-->
 
 # Project Setup
+To run the analysis pipeline, please make sure you are in an environment with all the MoSeq modules installed. If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. You can verify that all MoSeq modules by running
+```bash
+moseq2-extract --version
+moseq2-pca --version
+moseq2-model --version
+moseq2-viz --version
+```
 ## Directory Structure
 **Note: if you are modeling more than one experimental group, you should first assign group labels in the `moseq2-index.yaml` file prior to creating any visualizations. You can find more information on using CLI to assign group labels [here](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#assign-groups-in-moseq2-indexyaml).**
 
