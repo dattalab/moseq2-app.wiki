@@ -3,7 +3,7 @@
 [![Documentation](https://img.shields.io/badge/docs-GitHub%20Wiki-blue)](https://github.com/dattalab/moseq2-app/wiki)
 
 <p align="center">
-  <img src="https://github.com/dattalab/moseq2-docs/blob/master/media/images/logos/Main%20Logo.png" />
+  <img src="https://drive.google.com/uc?export=view&id=1oc0_0mlN0VTZEPMQTg_hnYAC87Lb58MI" />
 </p>
 
 
