@@ -5,9 +5,9 @@
 
 ***
 
-**Q: I am experiencing a GCC related error while running the `./scripts/install_moseq2_app.sh` command. What do I do?**
+**Q: I am experiencing a GCC, `autoregressive`, or `moseq2-model` related error while running the `./scripts/install_moseq2_app.sh` command. What do I do?**<br>
 *A: First, make sure you have a compatible version of GCC installed. You can do this by running the following command(s):*
-```
+```bash
 # below commands output a path similars to: /usr/local/bin/gcc-7
 which gcc-7 
 which g++-7
@@ -16,13 +16,13 @@ which g++-7
 If either of the paths are not showing up, follow the following instructions:
 
 For Mac users:
-```
+```bash
 # install homebrew if it is not already installed
 brew install gcc@7
 ```
 
 For Linux users:
-```
+```bash
 sudo apt-get install -y software-properties-common
 sudo add-apt-repository ppa:ubuntu-toolchain-r/test
 sudo apt update
@@ -30,7 +30,7 @@ sudo apt install g++-7 -y
 ```
 
 Next, create environmental variables to indicate to MoSeq explicitly which gcc versions to use:
-```
+```bash
 export CC="$(which gcc-7)"
 export CXX="$(which g++-7)"
 ```
@@ -50,8 +50,8 @@ Finally, run the installation script again: `./scripts/install_moseq2_app.sh`
 ```bash
 # to install gcc, run the following:
 brew install gcc
-export CC=/usr/local/bin/gcc-7 # if you have version 7
-export CXX=/usr/local/bin/g++-7 # if you have version 7
+export CC="$(which gcc-7)" # if you have version 7
+export CXX="$(which g++-7)" # if you have version 7
 ```
 
 If you installed `moseq2-model` via `git clone https://github.com/dattalab/moseq2-model.git`, run the following:
