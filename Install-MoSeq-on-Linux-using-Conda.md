@@ -15,7 +15,24 @@ sudo apt upgrade
 sudo apt install curl
 ```
 
-## Step 2: Check if `gcc-7` and `g++-7` are installed and set necessary environment variables
+## Step 2: Check if `gcc` and `g++` are installed
+To check if you have `gcc` and `g++`, run:
+```bash
+which gcc
+which g++
+```
+<!---should say something about other gcc version because on mac, gcc is already sufficient-->
+**If either command is not found**, you can run the following to install `gcc` and `g++`:
+```bash
+sudo apt-get install -y software-properties-common
+sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+sudo apt update
+sudo apt install g++ -y
+```
+If `which gcc` and `which g++` is found, you should see something similar to `/usr/local/bin/gcc` and `/usr/local/bin/g++`.
+
+
+## Step 3: Check if `gcc-7` and `g++-7` are installed and set necessary environment variables
 To check if you have the correct version of `gcc-7` and `g++-7`, run:
 ```bash
 which gcc-7
@@ -34,14 +51,16 @@ If `which gcc-7` and `which g++-7` is found, you should see something similar to
 export CC="$(which gcc-7)"
 export CXX="$(which g++-7)"
 ```
-## Step 3: Check if `git` is installed
+Note: In some environments, having only `gcc` and `g++` is sufficient but we recommend that you install `gcc-7` and `g++-7` to ensure reliable installation.
+
+## Step 4: Check if `git` is installed
 To check if you have `git` in your environment, run:
 ```bash
 which git
 ```
 **If the command is not found**, plese visit the [official documentation](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git/) to install git.
 
-## Step 4: Check if Anaconda/Miniconda is installed
+## Step 5: Check if Anaconda/Miniconda is installed
 To check if you have conda installed in your environment, run:
 ```bash
 conda info
@@ -54,7 +73,7 @@ $HOME/miniconda3_latest.sh
 ```
 We recommend that you say **yes** when the installation prompt asks if you want to initialize Miniconda3 by running `conda init`.
 
-## Step 5: Clone (Download) the `moseq2-app` repository
+## Step 6: Clone (Download) the `moseq2-app` repository
 To clone (download) `moseq2-app` repository and navigate to the directory, run
 ```bash
 git clone -b dev https://github.com/dattalab/moseq2-app.git
@@ -65,14 +84,14 @@ cd moseq2-app
 
 _Don't know if you have 2FA enabled? If you get a message that says `fatal: Authentication failed for 'https://github.com/dattalab/moseq2-app/` after inputting your GitHub password and your login password, you should check out the [personal token documentation](https://docs.github.com/en/github/authenticating-to-github/securing-your-account-with-two-factor-authentication-2fa/accessing-github-using-two-factor-authentication#using-two-factor-authentication-with-the-command-line).)_
 
-## Step 6: Create a Conda Environment Using `moseq2-env.yaml`
+## Step 7: Create a Conda Environment Using `moseq2-env.yaml`
 To create a Conda Environment using the MoSeq environment yaml file, run
 ```bash
 # assuming you're in the moseq2-app directory
 conda env create -n moseq2-app --file scripts/moseq2-env.yaml
 ```
 
-## Step 7: Activate the Conda Environment and install `moseq2-app` and the Related Packages
+## Step 8: Activate the Conda Environment and install `moseq2-app` and the Related Packages
 ```bash
 # activate the new conda environment
 conda activate moseq2-app
@@ -81,7 +100,7 @@ conda activate moseq2-app
 ```
 **Notes:** If you get any errors running that script, open the script in a text file and run each line of the script independently. This will help you (and us) figure out where the error is occurring.
 
-## Step 8: Check If All the Related Packages are Successfully Installed
+## Step 9: Check If All the Related Packages are Successfully Installed
 To check the versions of all the related packages, run
 ```
 moseq2-extract --version
