@@ -74,7 +74,7 @@
 </details>
 </ul>
 
-<li><b><a href="https://github.com/dattalab/kinect2-nidaq/wiki/Troubleshooting">Troubleshooting and Tips</a></b></li>
+<li><b><a href="https://github.com/dattalab/moseq2-app/wiki/Troubleshooting-and-Tips">Troubleshooting and Tips</a></b></li>
 <ul>
 <li><a href="https://github.com/dattalab/kinect2-nidaq/wiki/Troubleshooting">Acquisition Troubleshooting</a></li>
 <li><a href="https://github.com/dattalab/moseq2-app/wiki/Installation-Troubleshooting">Installation Troubleshooting</a></li>
