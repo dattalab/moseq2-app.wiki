@@ -2,7 +2,10 @@
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1XPHHifxcxChBFeDGgSmjllFdpQaZ4z9d?usp=sharing)
 [![Documentation](https://img.shields.io/badge/docs-GitHub%20Wiki-blue)](https://github.com/dattalab/moseq2-app/wiki)
 
-![Moseq Logo](https://drive.google.com/uc?export=view&id=1kHdmkBx_XlueTJocREDx4YeHGrjfYKJv)
+<p align="center">
+  <img src="https://github.com/dattalab/moseq2-docs/blob/master/media/images/logos/Main%20Logo.png" />
+</p>
+
 
 <!---We need a better summary than this-->
 Welcome MoSeq2 Wiki!
