@@ -5,7 +5,7 @@
 
 ***
 
-**Q: I am experiencing a GCC, `autoregressive`, or `moseq2-model` related error while running the `./scripts/install_moseq2_app.sh` command. What do I do?**<br>
+**Q: I am experiencing a GCC, `autoregressive`, or `moseq2-model` related error while running the `./scripts/install_moseq2_app.sh` command in `moseq2-app`. What do I do?**<br>
 *A: First, make sure you have a compatible version of GCC installed. You can do this by running the following command(s):*
 ```bash
 # below commands output a path similars to: /usr/local/bin/gcc-7
@@ -36,6 +36,35 @@ export CXX="$(which g++-7)"
 ```
 
 Finally, run the installation script again: `./scripts/install_moseq2_app.sh`
+
+***
+
+**Q: How can I install the `autoregressive` module separately?**<br>
+*A: First step is to ensure you have the compatible version of GCC/GXX installed and have the environmental variables previously exported. (shown below)*<br>
+```bash
+which gcc-7
+>> /usr/local/bin/gcc-7 
+which g++-7
+>> /usr/local/bin/g++-7 
+```
+If either of the above commands do not emit an output, follow the steps in the issue above. Otherwise, to set an environmental variable and check whether it exists, run the following commands:
+```bash
+# setting the environmental variable (this will not emit any output)
+export CC="$(which gcc-7)" 
+export CXX="$(which g++-7)"
+
+# checking whether the previously set environmental variable exists, if so, each `echo` command will output a path.
+echo $CC
+>> /usr/local/bin/gcc-7 
+echo $CXX
+>> /usr/local/bin/g++-7 
+```
+Next, clone the repository, and install it using `pip`.
+```bash
+git clone https://github.com/dattalab/pyhsmm-autoregressive.git autoregressive
+cd autoregressive
+pip install .
+```
 
 ***
 
@@ -75,6 +104,4 @@ If you installed it via `pip install git+https://github.com/dattalab/moseq2-mode
 **Q: Why I do get an error about logsumexp not being imported correctly when running moseq2-model?**  
 *A: SciPy changed the import path for the function `logsumexp` in v1.0.  You can install the latest version before 1.0 via `pip install scipy<1.0` (pass the force option if necessary).*
 
-
-***
 ***
