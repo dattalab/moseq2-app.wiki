@@ -45,13 +45,12 @@ moseq2-model --version
 moseq2-viz --version
 ```
 The version number should be:
-```bash
-moseq2-extract==
-moseq2-pca==
-moseq2-model==
-moseq2-viz==
 ```
-
+moseq2-extract == 1.0.0
+moseq2-pca == 1.0.0
+moseq2-model == 1.0.0
+moseq2-viz == 1.0.0
+```
 At this stage, you are ready to use our Command Line Interface (CLI) MoSeq tools. You can see instructions for the tools by running:
 ```bash
 moseq2-extract --help
