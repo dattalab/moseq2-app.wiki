@@ -119,10 +119,17 @@ Usage:
 ## Scalar Summary for Further Extraction Diagnostics
 <!---I am not sure how I feel about this. Yes, users can use this tool to diagnose outliers, but do we want to give them some instructions on how to use this tool and how is this information relevant? Do we want to give users some threshold for STD, or diff between mean?-->
 **Running Further Extraction Diagnostics tool is optional.** Running this tool, scalar values such as mouse sizes and speeds are plotted and you can interactively identify sessions that may be outliers. If you are modeling more than one groups, it is essential for MoSeq that the scalar values related mouse size are not too different, meaning that the length, width and height of the mouse across sessions should be similar. Otherwise, the data should be preprocessed before the modeling step.<!---we should provide some kind of threshold here to say when to exclude sessions, or normalize the size. Not sure how far we should go there -->
+
 ![Sclar Summary](https://github.com/dattalab/moseq2-app/blob/release/media/scalar.png)
+
 If outlier sessions do exist, you can review the extraction video using the Preview Extractions tool and check for any irregularities that could indicate the session either need to be re-extracted or discarded (due to different forms of corruption).
 
+
 <!---The mouse should have similar size between groups, and shouldn't be stationary. Should talk about the looking up uuid-->
+
+If you want to look up the file paths, session name, and subject name for a particular data point in the Scalar Summary, you can use the uuid look up cell.
+
+![UUID Look Up](https://github.com/dattalab/moseq2-app/blob/release/media/notebook/uuid_lookup.png)
 
 
 # PCA
