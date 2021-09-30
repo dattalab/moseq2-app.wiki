@@ -94,6 +94,17 @@ __Warning tests__:
     1. Mouse is stationary for >5% of the session.
     2. Mouse's position distribution is at least 2 standard deviations away from the mean of all the sessions, measured using Kullback–Leibler divergence. (This would occur, for example, if a mouse explored a much larger or smaller region of the arena compared to the other recordings in the dataset.)
 
+
+<!---There is no more error test. Users should get warnings instead of errors
+scalar_anomaly': True Does not fit the elipic envelop thing, 0.1 containment. still need to read about it to figure out what is happening here
+'dropped_frames': False there is more to say about the distrubution of the dropped frames. we don't have the evidence for the percentage threshold for dropped frames, is it 1 out of 10, or all of the stuff together. Maybe up to 10% of frames getting droped are still okay. Right now, we should just tell users that these dropped frames exist. They can model it and check the crowd movies and syllable usages then figure out if they need to re-do the sesson.
+
+'corrupted': False number of frames that have nas for extracted value. same treatment as dropped frames.
+'stationary': False, the mose is not moving. very important, if the mouse doesn't move most of the time, may consider excluding the session.
+'missing': False no mouse. may work. model at own risk or try to re-extract so there is a mouse.
+'size_anomaly': False number of frames with super small size. count frame
+-->
+
 ## Specify Groups
 The tool is intended for users to specify groups for the sessions interactively. The `group` field in the `moseq2-index.yaml` is used to store group labels, so the sessions can be grouped by experimental design for downstream analysis. Group labels in the `moseq2-index.yaml` can be used analyses comparing different cohorts or experimental conditions. Initially, all sessions are labeled "default" and the Group Setter tool below is used to assigning group labels to sessions. This step requires that all your sessions have a metadata.json file containing a session name.
 ![Specify Groups](https://github.com/dattalab/moseq2-app/blob/release/media/groupsetter.png)
@@ -110,6 +121,9 @@ Usage:
 **Running Further Extraction Diagnostics tool is optional.** Running this tool, scalar values such as mouse sizes and speeds are plotted and you can interactively identify sessions that may be outliers. If you are modeling more than one groups, it is essential for MoSeq that the scalar values related mouse size are not too different, meaning that the length, width and height of the mouse across sessions should be similar. Otherwise, the data should be preprocessed before the modeling step.<!---we should provide some kind of threshold here to say when to exclude sessions, or normalize the size. Not sure how far we should go there -->
 ![Sclar Summary](https://github.com/dattalab/moseq2-app/blob/release/media/scalar.png)
 If outlier sessions do exist, you can review the extraction video using the Preview Extractions tool and check for any irregularities that could indicate the session either need to be re-extracted or discarded (due to different forms of corruption).
+
+<!---The mouse should have similar size between groups, and shouldn't be stationary. Should talk about the looking up uuid-->
+
 
 # PCA
 ## Fitting PCA
