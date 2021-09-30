@@ -102,10 +102,10 @@ moseq2-viz --version
 ```
 The version number should be:
 ```
-moseq2-extract==
-moseq2-pca==
-moseq2-model==
-moseq2-viz==
+moseq2-extract == 1.0.0
+moseq2-pca == 1.0.0
+moseq2-model == 1.0.0
+moseq2-viz == 1.0.0
 ```
 ## Try Our Test Data
 Now you should have MoSeq installed in your environment. If you want to explore MoSeq functionalities, check out our [test data](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data). 
