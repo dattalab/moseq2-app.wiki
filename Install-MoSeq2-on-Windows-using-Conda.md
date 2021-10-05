@@ -68,7 +68,7 @@ We recommend that you say **yes** when the installation prompt asks if you want 
 ## Step 6: Clone (Download) the `moseq2-app` repository
 To clone (download) `moseq2-app` repository and navigate to the directory, run
 ```bash
-git clone -b dev https://github.com/dattalab/moseq2-app.git
+git clone -b release https://github.com/dattalab/moseq2-app.git
 cd moseq2-app
 ```
 <!---Private repository notes, only relevant before public release-->
