@@ -35,10 +35,11 @@ which g++-7
 ```
 **If either command is not found**, you can run the following to install `gcc-7` and `g++-7`:
 ```bash
-sudo apt-get install -y software-properties-common
-sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+sudo apt-get update
+sudo apt-get upgrade
+sudo apt install build-essential
 sudo apt update
-sudo apt install g++-7 -y
+sudo apt -y install g++-7
 ```
 If `which gcc-7` and `which g++-7` is found, you should see something similar to `/usr/local/bin/gcc-7` and `/usr/local/bin/g++-7`, and you are ready to set the environment variables. To set the environment variables, run:
 ```bash
