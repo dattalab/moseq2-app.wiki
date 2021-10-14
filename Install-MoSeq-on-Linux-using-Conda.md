@@ -24,13 +24,19 @@ which g++
 <!---should say something about other gcc version because on mac, gcc is already sufficient-->
 **If either command is not found**, you can run the following to install `gcc` and `g++`:
 ```bash
-sudo apt-get install -y software-properties-common
-sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+sudo apt-get update
+sudo apt-get upgrade
+sudo apt install build-essential
 sudo apt update
 sudo apt install g++ -y
 ```
-If `which gcc` and `which g++` is found, you should see something similar to `/usr/local/bin/gcc` and `/usr/local/bin/g++`.
 
+<!---Tell users to set the environment variable just in case-->
+If `which gcc` and `which g++` is found, you should see something similar to `/usr/local/bin/gcc` and `/usr/local/bin/g++`. Run the following command to set the environment variables:
+```bash
+export CC="$(which gcc)"
+export CXX="$(which g++)"
+```
 
 ## Step 3: Check if `gcc-7` and `g++-7` are installed and set necessary environment variables
 To check if you have the correct version of `gcc-7` and `g++-7`, run:
@@ -40,18 +46,27 @@ which g++-7
 ```
 <!---should say something about other gcc version because on mac, gcc is already sufficient-->
 **If either command is not found**, you can run the following to install `gcc-7` and `g++-7`:
+
 ```bash
-sudo apt-get install -y software-properties-common
-sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+sudo apt-get update
+sudo apt-get upgrade
+sudo apt install build-essential
 sudo apt update
-sudo apt install g++-7 -y
+sudo apt -y install g++-7
 ```
+
 If `which gcc-7` and `which g++-7` is found, you should see something similar to `/usr/local/bin/gcc-7` and `/usr/local/bin/g++-7`, and you are ready to set the environment variables. To set the environment variables, run:
 ```bash
 export CC="$(which gcc-7)"
 export CXX="$(which g++-7)"
 ```
-Note: In some environments, having only `gcc` and `g++` is sufficient but we recommend that you install `gcc-7` and `g++-7` to ensure reliable installation.
+
+<!---intentional repetiton-->
+**Note: In some environments, having only `gcc` and `g++` is sufficient but we recommend that you install `gcc-7` and `g++-7` to ensure reliable installation. If you can't get `gcc-7` and `g++-7` on your environment, please ensure you run the following command in the last step to set the environment variables:**
+```bash
+export CC="$(which gcc)"
+export CXX="$(which g++)"
+```
 
 ## Step 4: Check if `git` is installed
 To check if you have `git` in your environment, run:
