@@ -20,16 +20,15 @@
 
 **Analysis Pipeline**
 - Extraction and Modeling
-<!---
-  - [Notbook Video](https://www.youtube.com/watch?v=g745HbpqayA)
-  - [Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Conda)
-  - [CLI Video](https://www.youtube.com/watch?v=g745HbpqayA)
-  - [CLI Instructions](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Conda)
--->
+  - [Notbook Video Part 1](https://youtu.be/OtWDxEuWJPo)
+  - [Notbook Video Part 2](https://youtu.be/0rGRrGlRRzA)
+  - [Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions)
+  - [CLI Video](https://youtu.be/FKYWnQy0Q1c)
+  - [CLI Instructions](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling)
+
 - Visualization
-<!---
-  - [Notbook Video](https://www.youtube.com/watch?v=g745HbpqayA)
-  - [Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Conda)
--->
-  - [CLI Video](https://www.youtube.com/watch?v=DOgtkxY_V1A)
+
+  - [Notbook Video](https://youtu.be/1aiuR-T2AtU)
+  - [Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions)
+  - [CLI Video](https://youtu.be/DOgtkxY_V1A)
   - [CLI Instructions](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization)
