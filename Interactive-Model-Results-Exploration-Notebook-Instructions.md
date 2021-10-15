@@ -34,7 +34,7 @@ At this stage, the base directory should contain the necessary files above, as s
     └── aggregate_results/
 
 ```
-**Note: this notebook uses `progress.yaml` to keep track of all the necessary paths.** Please ensure you run the `Load Progress` cell before running any analysis modules.
+**Note: this notebook uses `progress.yaml` to keep track of all the necessary paths.** Please ensure you run the `Load Progress` cell before running any analysis modules. If the PCA and modeling steps are done uing the Command Line Interface, set `init = True` and `overwrite = True` in `progress_paths = restore_progress_vars(progress_file=progress_filepath, init = False, overwrite = False)`.
 
 # Compute Syllable Statistics
 Compute Syllable Statistics section produce 2 dataframes: `scalar_df` and `mean_df`.

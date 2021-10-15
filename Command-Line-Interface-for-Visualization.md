@@ -2,6 +2,8 @@
 Interactive model results exploration notebook offers a series interactive widgets for you to explore model results. Besides the Juypter notebook, MoSeq also offers a series of Command Line Interface (CLI) tool to visualize model results. You can access a short description of the tool by running `moseq2-viz --help` in the Terminal. You can use `--help` to access the available options for a specific command, eg. `moseq2-viz make-crowd-movies
 --help`.
 
+You can use the [Interactive Model Results Exploration Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/Interactive-Model-Results-Exploration.ipynb) to explore model results and generate model results interactively. You can find the documentation for the notebook [here](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions).
+
 <!---we need some overview write up for the CLI, check the doc strings, update them and regenerate the documenations-->
 
 # Project Setup
