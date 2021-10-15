@@ -5,9 +5,9 @@ This step-by-step guide walks you through installing MoSeq using conda. To insta
 WSL with the Ubuntu distribution allows you to use Linux within the Windows
 operating system. To install WSL, follow the steps below.
  1. Enable WSL in Windows 10. Official instructions [here](https://docs.microsoft.com/en-us/windows/wsl/install-win10) and unofficial instructions [here](https://winaero.com/blog/enable-wsl-windows-10-fall-creators-update/)
- 2. Download and install the Ubuntu distribution from the [Microsoft Store](https://www.microsoft.com/en-us/p/ubuntu/9nblggh4msv6?activetab=pivot:overviewtab). This step is included in the official instructions.
+ 2. Download and install the Ubuntu distribution from the [Microsoft Store](https://www.microsoft.com/en-us/p/ubuntu/9nblggh4msv6?activetab=pivot:overviewtab). This step is included in the official instructions. 
 
-## **Go to your WSL Ubuntu to complete the following steps.**
+## **Go to your WSL Ubuntu kernel (Ubuntu Terminal) to complete the following steps.**
 
 
 ## Step 2: Check if `curl` is installed
