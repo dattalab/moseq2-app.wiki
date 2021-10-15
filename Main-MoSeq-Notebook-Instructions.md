@@ -81,30 +81,14 @@ Note: If not all the sessions pass, you can navigate to the failing session(s) a
 If you have not passing sessions, please check out the [ROI troubleshooting part in out Wiki](https://github.com/dattalab/moseq2-app/wiki/Analysis-Troubleshooting#troubleshooting-for-not-passing-sessions-in-interactive-roi-detection-tool).
 
 ### Run Extraction Validation Tests
-__Error tests__: 
-- Count Dropped Frames: an error is raised if a session is missing >5% of the frames based on timestamps (requires a timestamp file).
-- Missing Mouse Check: raises an error if a mouse is missing from the video for any reason for >5% of the session's total frames.
-- Scalar Anomaly: raises an error if >5% of a session's computed scalar values are NaN.
-
-__Warning tests__:
-- Size Anomaly: Warning is raised when a mouse's detected body size on a given frame is greater than 2 standard deviations from the mean size throughout the session.
-- Scalar Anomaly: Warning is when scalar values such as velocity, height, etc. on a given frame are classified as outliers using the [EllipticEnvelope
-](https://scikit-learn.org/stable/modules/generated/sklearn.covariance.EllipticEnvelope.html) algorithm. 
-- Position Anomaly: There are two cases that raise warnings:
-    1. Mouse is stationary for >5% of the session.
-    2. Mouse's position distribution is at least 2 standard deviations away from the mean of all the sessions, measured using Kullback–Leibler divergence. (This would occur, for example, if a mouse explored a much larger or smaller region of the arena compared to the other recordings in the dataset.)
-
-
-<!---There is no more error test. Users should get warnings instead of errors
-scalar_anomaly': True Does not fit the elipic envelop thing, 0.1 containment. still need to read about it to figure out what is happening here
-'dropped_frames': False there is more to say about the distrubution of the dropped frames. we don't have the evidence for the percentage threshold for dropped frames, is it 1 out of 10, or all of the stuff together. Maybe up to 10% of frames getting droped are still okay. Right now, we should just tell users that these dropped frames exist. They can model it and check the crowd movies and syllable usages then figure out if they need to re-do the sesson.
-
-'corrupted': False number of frames that have nas for extracted value. same treatment as dropped frames.
-'stationary': False, the mose is not moving. very important, if the mouse doesn't move most of the time, may consider excluding the session.
-'missing': False no mouse. may work. model at own risk or try to re-extract so there is a mouse.
-'size_anomaly': False number of frames with super small size. count frame
--->
-
+<!---I re-ordered this list based on assumed importance-->
+Warning Interpretations:
+- stationary: The session has over 5% of the total frames where the mouse appears to be stationary. MoSeq models mouse pose dynamics so if the mouse stays stationary for a prolonged period of time, the model may not yield accuarate results. You may want to further examine the extracted data and/or exclude the session(s) in the modelling step.
+- missing: The session has over 5% of the total frames where the mouse appears missing. MoSeq may still yield accurate results but we recommend that you examine the extracted data and change the paramemter to re-extract the data.
+- size_anomaly: The session has over 5% of the total frames where the mouse area is smaller than 2 standard deviations of the mean mouse area.
+- dropped_frames: The session has over 5% of the total frames dropped. We recommend going through the extracted data and see if all the dropped frames are clustered together or scatterred thoughout the session. If all the dropped frames are clustered together, you may want to split the session into two to exclude the dropped frames.
+- corrupted: The session has over 5% of the total frames that have no extracted values. We recommend going through the extracted data and see if all the corrupted frames are clustered together or scatterred thoughout the session. If all the corrupted frames are clustered together, you may want to split the session into two to exclude the corrupted frames.
+- scalar_anomaly: Average scalar outliers are detected using [Elliptic Envelope alogirithm](https://scikit-learn.org/stable/modules/generated/sklearn.covariance.EllipticEnvelope.html) with 10% containmination. Sessions flagged with scalar_anomaly flag means that the average scalar values such as velocity, height, etc are not within the fitted elliptical envelop that contains 90% of the data. <!---I tried my best-->
 ## Specify Groups
 The tool is intended for users to specify groups for the sessions interactively. The `group` field in the `moseq2-index.yaml` is used to store group labels, so the sessions can be grouped by experimental design for downstream analysis. Group labels in the `moseq2-index.yaml` can be used analyses comparing different cohorts or experimental conditions. Initially, all sessions are labeled "default" and the Group Setter tool below is used to assigning group labels to sessions. This step requires that all your sessions have a metadata.json file containing a session name.
 ![Specify Groups](https://github.com/dattalab/moseq2-app/blob/release/media/groupsetter.png)
