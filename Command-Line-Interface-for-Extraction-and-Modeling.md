@@ -79,10 +79,28 @@ You can pass in the path to your config file to the command:
 moseq2-extract download-flip-file <specific path>/config.yaml
 ```
 
-
 ## Train Your Own Flip Classifier  
 If your dataset does not work well with our pre-trained flip classifiers, we provide a [flip-classifier training
  notebook](https://github.com/dattalab/moseq2-app/blob/dev/notebooks/Flip%20Classifier%20Training%20Notebook.ipynb). After using this notebook, add the absolute path of your custom classifier to the `flip_classifier` field `config.yaml` file.
+
+
+## (Optional) Using the Interactive ROI Tool to find Extraction Parameters
+You can use the interactive ROI tool in the [Main MoSeq Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/Main-MoSeq2-Notebook.ipynb) to interactively find extraction paramters such as depth range, dialate iters and mouse height, previewing the ROI for extraction and extraction samples. Before running the cell for the interactive tool, run the Setup/Restore cell to setup progress variables. 
+
+**Running Interactive ROI Detection Tool is optional.** If the interactive ROI detection tool is not run, the default parameters in `config.yaml` file will be used in the extraction step. Running this tool, the depth of the bucket in each session gets automatically detected and the values are stored in `session-config.yaml`. This tool is useful to diagnose certain extraction anomalies, properly remove any noise or wall reflections, indicate min and max rodent heights to capture, filtering out tails or cables, etc. These manually set parameters for each session are also stored in `session-config.yaml`.
+
+![Interactive ROI Detection](https://github.com/dattalab/moseq2-app/blob/release/media/interactive_extract.png)
+
+### Instructions
+- Run the ROI Detection Tool cell to launch the tool.
+- Click on a session from `Session Select` to load the session for interactive ROI detection.
+- Drag the slider or change the number on the right of the slider to change the parameters. Click away from the slider such that the handle change from blue to white to set the parameters.
+- Use the `Current Frame` slider to change the displayed preview session frame in the bottom 2 plots.
+- Use the `Frame Range to Extract` slider to select the range of frames to include in the preview video segment. Click `Extract Example` to extract the selected frames and display the preview video.
+- **If the parameters for the session's ROI are acceptable, the dot next to the session name will turn green, indicating that the session is ready for extraction**. If the parameters for ROI haven't been examined or are not acceptable, the dot next to the session name will be red.
+- Click `Save ROI` if you want to save the current parameters and mark the session as passing, ignoring the warning.
+- Click `Check All Sessions` to check if the parameters for all the sessions are acceptable. If you have set parameters for specific sessions, those parameters will be checked. Otherwise, the default and autodetect parameters will be checked. A set of filters described [here](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#check-all-session-protocol) will be applied to detect possible poor extractions.
+- Click `Save Parameters` to save the parameters for extraction when all sessions pass.
 
 ## Extract Data
 
@@ -151,7 +169,8 @@ moseq2-extract aggregate-results
 
 The copied files in the `aggregate_results/` will be named according to the variables in the recording's `metadata.json` file with the following naming scheme: `{start_time}_{session_name}_{subject_name}`.
 
-## Assign Groups in `moseq2-index.yaml`
+## Assign Groups
+### Assign Groups in `moseq2-index.yaml`
 The session information in `metadata.json` are stored in `metadata` field in `moseq2-index.yaml` for each session, and a unique key (UUID) is given to each session. You can assign group labels to sessions for analyses comparing different cohorts or experimental conditions and the labels will also be stored in `moseq2-index.yaml`. 
  
 `moseq2-viz add-group` is used to specify groups for each session and current working directory should the same as `aggregate_results`. For example, if you `aggregate_results` is a folder in base directory, then your current working directory should also be base directory.
@@ -167,6 +186,19 @@ You can also specify multiple values to look for. For example, the following com
 moseq2-viz add-group -k SubjectName -v 000069 -v 000077 -v 000086 -g saline moseq2-index.yaml
 ```
 
+### Interactive Assign Group Tool
+You can use the interactive assign group tool in the [Main MoSeq Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/Main-MoSeq2-Notebook.ipynb) to assign groups to sessions. Before running the cell for the interactive tool, run the Setup/Restore cell to setup progress variables. 
+
+ The tool is intended for users to specify groups for the sessions interactively. The `group` field in the `moseq2-index.yaml` is used to store group labels, so the sessions can be grouped by experimental design for downstream analysis. Group labels in the `moseq2-index.yaml` can be used analyses comparing different cohorts or experimental conditions. Initially, all sessions are labeled "default" and the Group Setter tool below is used to assigning group labels to sessions. This step requires that all your sessions have a metadata.json file containing a session name.
+![Specify Groups](https://github.com/dattalab/moseq2-app/blob/release/media/groupsetter.png)
+Usage:
+- Run the following cell to launch the Group Setter tool.
+- Click on a column name to sort the table by values in the column.
+- Click the filter button to filter the values in a column.
+- Click on the session to select the session. To select multiple sessions, click the sessions while holding the CTRL/COMMAND key, or click the first and last entry while holding the SHIFT key.
+- Enter the group name in the text field and click `Set Group` to update the `group` column for the selected sessions.
+- Click the `Update Index File` button to save current group assignments.
+
 # PCA
 ## Fit PCA for dimensionality reduction
 Fitting a PCA to the extracted data to determine the pose trajectories. This process computes Principal Components (PCs) that explain the largest possible percentage of the variance in your data. 
@@ -181,7 +213,7 @@ Upon completion a new folder, `_pca/`, will have been created containing the fol
 
  ```sh
 # Assuming you are in the same directory as aggregate_results
-moseq2-pca train-pca -i aggregate_results/ -o _pca/ 
+moseq2-pca train-pca -i aggregate_results/ -o _pca/ --config-file config.yaml 
 ```
 
 You should see `pca_componnts.png` and `pca_scree.png` in `_pca` along with `pca.h5`, which stores the results of the computation. Here's a typical example of the first 50 components:
@@ -195,13 +227,15 @@ And the corresponding scree plot:
 ***
 <!---Do we want this note here?-->
 Note that running locally can be fairly slow, we typically run our PCA and modeling on [Google Compute Engine using Slurm](https://cloudplatform.googleblog.com/2018/03/easy-HPC-clusters-on-GCP-with-Slurm.html).
+
+-q short
   If you have a GCE Slurm cluster running (or Slurm locally), you need to start the analysis from an interactive node, e.g.
   __Ensure to add the flag `--cluster-type slurm` in order to specify the cluster of choice.__
 
 ```bash
 ssh $slurm_login_node # login to a slurm cluster
 srun --pty --mem=30G -n 5 bash # open an interactive node
-moseq2-pca train-pca -i aggregate_results/ -o _pca/ --cluster-type slurm
+moseq2-pca train-pca -i aggregate_results/ -o _pca/ --cluster-type slurm -q short --config-file config.yaml 
 ```
 ***
 
@@ -214,7 +248,7 @@ Upon completion, a `pca_scores.h5` file will be created in the same directory as
 
 ```bash
 # assuming you are in the same directory as _pca and the data aggregate_result
-moseq2-pca apply-pca
+moseq2-pca apply-pca -i aggregate_results/ --config-file config.yaml 
 ```
 
 ## Compute Model-free Syllable Changepoints
@@ -228,7 +262,7 @@ Upon completion, you should have a few additional files in the `_pca/` folder th
  - `changepoints_dist.pdf/png`: Images that contain the distribution of behavior block durations captured by the PCs.
  
 ```sh
-moseq2-pca compute-changepoints
+moseq2-pca compute-changepoints --config-file config.yaml 
 ```
 
 The changepoint distribution is typically a left-skewed distribution that has a median block duration of ~0.3 seconds.
