@@ -150,8 +150,25 @@ If you have multiple sessions to extract, and the directory is structured as the
 ```
 You can run the following command to extract the sessions sequentially. If your depth file extension is not `.dat`, you can specify your file extension using `--extensions` flag, eg `--extensions .avi`.
 ```
-moseq2-extract batch-extract <base_dir>
+moseq2-extract batch-extract <base_dir> --config-file ./<base_dir>/config.yaml
 ```
+***
+**Slurm**
+
+If you are running `batch-extract`, the sessions will be extracted sequentially and the process can be fairly slow. You can extract the sessions parallelly with [Google Compute Engine using Slurm](https://cloudplatform.googleblog.com/2018/03/easy-HPC-clusters-on-GCP-with-Slurm.html). If you have a GCE Slurm cluster running (or Slurm locally), you can use `--cluster-type slurm` to generate a bash script to run an extraction job for each session. **Before running the bash script, don't forget to activate the virtual environment MoSeq packages are.** You can find more infomration about the CLI options by running `moseq2-extract batch-extract --help`.
+
+```bash
+ssh $slurm_login_node # login to a slurm cluster
+moseq2-extract batch-extract <base_dir> --config-file ./<base_dir>/config.yaml --cluster-type slurm
+```
+
+After the bash script is generated, run the following command to run the script:
+```bash
+conda activate moseq2-app #activate virtual environment
+bash ./<base_dir>/extract_out.sh
+```
+***
+
 
 ## Aggregate Results and Generate `moseq2-index.yaml`
 <!---Really? we must consolidate all the extracted files into one directory or this is another thing that the GUI and the CLI are not connected-->
@@ -225,16 +242,13 @@ And the corresponding scree plot:
 <img src="https://github.com/dattalab/moseq2-docs/blob/master/media/images/pca/pca_scree.png" width="75%">
 
 ***
-<!---Do we want this note here?-->
-Note that running locally can be fairly slow, we typically run our PCA and modeling on [Google Compute Engine using Slurm](https://cloudplatform.googleblog.com/2018/03/easy-HPC-clusters-on-GCP-with-Slurm.html).
-
--q short
-  If you have a GCE Slurm cluster running (or Slurm locally), you need to start the analysis from an interactive node, e.g.
-  __Ensure to add the flag `--cluster-type slurm` in order to specify the cluster of choice.__
+**Slurm**
+If you are running `train-pca`, the process can be fairly slow and you can train PCA parallelly with [Google Compute Engine using Slurm](https://cloudplatform.googleblog.com/2018/03/easy-HPC-clusters-on-GCP-with-Slurm.html). If you have a GCE Slurm cluster running (or Slurm locally), you can use `--cluster-type slurm` to train PCA with Slurm. You can find more infomration about the CLI options by running `moseq2-pca train-pca --help`. 
 
 ```bash
 ssh $slurm_login_node # login to a slurm cluster
 srun --pty --mem=30G -n 5 bash # open an interactive node
+# Assuming you are in the same directory as aggregate_results and the partition you intend to use is short
 moseq2-pca train-pca -i aggregate_results/ -o _pca/ --cluster-type slurm -q short --config-file config.yaml 
 ```
 ***
