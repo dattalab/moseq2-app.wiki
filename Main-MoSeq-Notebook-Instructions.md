@@ -117,6 +117,8 @@ Usage:
 - Click the `Update Index File` button to save current group assignments.
 
 ## Scalar Summary for Further Extraction Diagnostics
+
+### Scalar Summary
 **Running Further Extraction Diagnostics tool is optional.** Running this tool, scalar values such as mouse sizes and speeds are plotted and you can interactively identify sessions that may be outliers.
 
 ![Sclar Summary](https://github.com/dattalab/moseq2-app/blob/release/media/scalar.png)
@@ -127,9 +129,7 @@ MoSeq models pose dynamics so the model results may be inaccurate if the mice ar
 
 If outlier sessions do exist, you can review the extraction video using the Preview Extractions tool and check for any irregularities that could indicate the session either need to be re-extracted or discarded (due to different forms of corruption).
 
-
-<!---The mouse should have similar size between groups, and shouldn't be stationary. Should talk about the looking up uuid-->
-
+### UUID Lookup
 If you want to look up the file paths, session name, and subject name for a particular data point in the Scalar Summary, you can use the uuid look up cell.
 
 ![UUID Look Up](https://github.com/dattalab/moseq2-app/blob/release/media/notebook/uuid_lookup.png)
