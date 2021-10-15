@@ -243,6 +243,7 @@ And the corresponding scree plot:
 
 ***
 **Slurm**
+
 If you are running `train-pca`, the process can be fairly slow and you can train PCA parallelly with [Google Compute Engine using Slurm](https://cloudplatform.googleblog.com/2018/03/easy-HPC-clusters-on-GCP-with-Slurm.html). If you have a GCE Slurm cluster running (or Slurm locally), you can use `--cluster-type slurm` to train PCA with Slurm. You can find more infomration about the CLI options by running `moseq2-pca train-pca --help`. 
 
 ```bash
@@ -293,6 +294,8 @@ You can fit different variations of ARHMMs to your input data using `moseq2-mode
 
 Below are examples on how to use each of the listed parameters above to train the different model types. The command specifies the input being `_pca/pca_scores.h5` and the output model is `model_dir/my_model.p`.
 
+<!---Should we talk a bit about different types of models?-->
+
 1. Non-Robust Single Transition Graph ARHMM
 ```bash
 # assuming you are in the same directory as _pca
@@ -317,12 +320,26 @@ moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p --robust
 moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p --robust --separate-trans
 ```
 
-**The most important free parameter is `kappa`, which corresponds to the
- model's prior probability distribution for outputted syllable durations. By default, kappa is set to the total number of frames in the dataset**. 
- 
-Increasing the value of kappa will increase the outputted syllable durations by the model, and vice versa.
+The most important free parameter is `kappa`, which corresponds to the model's prior probability distribution for outputted syllable durations. By default, kappa is set to the total number of frames in the dataset**. Increasing the value of kappa will increase the outputted syllable durations by the model, and vice versa. To find the best kappa value that matches the PC score changepoints, you can use `moseq2-model kappa-scan` to run models with a series of kappa values. You can find more infomration about the CLI options by running `moseq2-model kappa-scan --help`.
 
-<!---Do we need these info, is it still relevant-->
+***
+**`kappa-scan` Using Slurm**
+Currently, we support running `kappa-scan` using [Google Compute Engine using Slurm](https://cloudplatform.googleblog.com/2018/03/easy-HPC-clusters-on-GCP-with-Slurm.html). If you have a GCE Slurm cluster running (or Slurm locally), you can use `--cluster-type slurm` to generate a bash script to run a series of models with differnt kappa values. You can specify minimum kappa value using `--min-kappa` flag (eg. `--min-kappa 10000`), and maximum kappa value using `--max-kappa` flag (eg. '`--max-kappa 10000000`). The bash script will be generated in the specified model directory. **Before running the bash script, don't forget to activate the virtual environment MoSeq packages are.**
+
+```bash
+ssh $slurm_login_node # login to a slurm cluster
+moseq2-model kappa-scan _pca/pca_scores.h5 model_dir --cluster-type slurm
+```
+
+After the bash script is generated, run the following command to run the script:
+```bash
+conda activate moseq2-app #activate virtual environment
+bash ./model_dir/out.sh
+```
+***
+
+When all the models finish running, you can run `moseq2-viz get-best-model` to find the model that best fit the PC changepoints. 
+
 __Note that the model results have -5 prepended to the actual labels to account for the number of lags in the model.
  Thus, if you set `nlags` to `3` (the default value), and your data has 5 frames, you should see the following,__
 
