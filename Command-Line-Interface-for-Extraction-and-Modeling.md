@@ -1,7 +1,6 @@
 # Overview
-Besides the Juypter notebooks, MoSeq also offers a series of Command Line Interface (CLI) tool. You can access a short description of the tool by running `moseq2-extract --help`, `moseq2-pca --help`, `moseq2-model --help` and `moseq2-model --help`in the Terminal. You can use `--help` to access the available options for a specific command, eg. `moseq2-extract extract --help`.
+Besides the Juypter notebooks, MoSeq also offers a series of Command Line Interface (CLI) tool. You can access a short description of the tool by running `moseq2-extract --help`, `moseq2-pca --help`, `moseq2-model --help` and `moseq2-model --help` in the Terminal. You can use `--help` to access the available options for a specific command, eg. `moseq2-extract extract --help`.
 
-<!---we need some overview write up for the CLI, check the doc strings, update them and regenerate the documenations-->
 # Project Setup
 To run the analysis pipeline, please make sure you are in an environment with all the MoSeq modules installed. If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. You can verify that all MoSeq modules by running
 ```bash
@@ -292,7 +291,7 @@ The changepoint distribution is typically a left-skewed distribution that has a 
 MoSeq uses ARHMM on PC scores from the previous step to generate syllables.
 You can fit different variations of ARHMMs to your input data using `moseq2-model` and you can access information about the CLI flags associate with the command by running `moseq2-model learn-model --help`.
 
-Below are examples on how to use each of the listed parameters above to train the different model types. The command specifies the input being `_pca/pca_scores.h5` and the output model is `model_dir/my_model.p`.
+Below are examples of how to use each of the listed parameters above to train the different model types. The command specifies the input being `_pca/pca_scores.h5` and the output model is `model_dir/my_model.p`. `--num-iter` specifies the number of times to resample the model, and the default number is 100. 100 iterations are good enough to explore the model parameters but we recommend setting `--num-iter` to 1000 to get a more accurate model once decided on a set of parameters.
 
 <!---Should we talk a bit about different types of models?-->
 
