@@ -47,7 +47,7 @@ moseq2-viz get-best-model model_dir/ _pca/changepoints.h5 model_pca_changepoints
 
 Syllable crowd movies are movies that show the mice's behavior within the syllable so they act as a tool to understand what behavior the syllables represent. The following commands generate crowd movies for the syllables. You can use the crowd movies to understand the mouse's behavior during the syllables, and you can use method of your choice to record descriptions and behavior labels for the syllable. you can access information about the CLI flags associate with the command by running `moseq2-viz make-crowd-movies --help`.
 
-<img src="https://github.com/dattalab/moseq2-docs/blob/master/usage-docs/media/crowd_movie.gif" height=500 width=500></img>
+<img src="https://github.com/dattalab/moseq2-viz/blob/release/media/rear_up_wall.gif" width=500 height=500></img>
 
 The following command generates crowd movies for the top 40 syllables with a maximum of 20 different examples of the syllable. The generated crowd movies will be in `crowd_movies` folder.
 ```bash
