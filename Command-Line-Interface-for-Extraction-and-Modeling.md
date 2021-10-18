@@ -202,7 +202,7 @@ You can also specify multiple values to look for. For example, the following com
 moseq2-viz add-group -k SubjectName -v 000069 -v 000077 -v 000086 -g saline moseq2-index.yaml
 ```
 
-### Interactive Assign Group Tool
+### (Optional) Interactive Assign Group Tool
 You can use the interactive assign group tool in the [Main MoSeq Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/Main-MoSeq2-Notebook.ipynb) to assign groups to sessions. Before running the cell for the interactive tool, run the Setup/Restore cell to setup progress variables. 
 
  The tool is intended for users to specify groups for the sessions interactively. The `group` field in the `moseq2-index.yaml` is used to store group labels, so the sessions can be grouped by experimental design for downstream analysis. Group labels in the `moseq2-index.yaml` can be used analyses comparing different cohorts or experimental conditions. Initially, all sessions are labeled "default" and the Group Setter tool below is used to assigning group labels to sessions. This step requires that all your sessions have a metadata.json file containing a session name.
