@@ -43,10 +43,13 @@ moseq2-viz get-best-model model_dir/ _pca/changepoints.h5 model_pca_changepoints
 ```
 
 # Generate Syllable Crowd Movies
-<!---Do we need to explain what crowd movies are?-->
-The following commands generate crowd movies for the syllables. You can use the crowd movies to understand the mouse's behavior during the syllables, and you can use method of your choice to record descriptions and behavior labels for the syllable. you can access information about the CLI flags associate with the command by running `moseq2-viz make-crowd-movies --help`.
 
-The following command generates crowd movies for the top 40 syllables with a maximum of 20 different examples of the syllable. The generated crowd movies will be in `cro`
+
+Syllable crowd movies are movies that show the mice's behavior within the syllable so they act as a tool to understand what behavior the syllables represent. The following commands generate crowd movies for the syllables. You can use the crowd movies to understand the mouse's behavior during the syllables, and you can use method of your choice to record descriptions and behavior labels for the syllable. you can access information about the CLI flags associate with the command by running `moseq2-viz make-crowd-movies --help`.
+
+<img src="https://github.com/dattalab/moseq2-docs/blob/master/usage-docs/media/crowd_movie.gif" height=500 width=500></img>
+
+The following command generates crowd movies for the top 40 syllables with a maximum of 20 different examples of the syllable. The generated crowd movies will be in `crowd_movies` folder.
 ```bash
 # Assuming your working directory is base_dir
 moseq2-viz make-crowd-movies moseq2-index.yaml model_dir/my_model.p --max-syllable 40 --max-examples 20
@@ -122,6 +125,8 @@ moseq2-viz plot-stats moseq2-index.yaml model_dir/my_model.p --stat usage -o dif
 
 # Plot Syllable Transition Graphs
 Run the following command to plot the syllable transition graphs and their differences. The transition plot for each group will be plotted separately. 
+
+<img src="https://github.com/dattalab/moseq2-docs/blob/master/usage-docs/media/transitions2.png" height=500 width=500></img>
 
 ```bash
 # Assuming your working directory is base_dir
