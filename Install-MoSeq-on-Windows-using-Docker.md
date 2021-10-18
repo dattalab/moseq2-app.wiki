@@ -10,7 +10,7 @@ After installing Docker, launch Docker Desktop. It takes a while for Docker to s
 ![Docker Dashboard](https://github.com/dattalab/moseq2-app/blob/release/media/dockerimg1.png)
 
 ## Step 2: Configure Docker Resource
-Click on setting button and then click on the "Resources" tab to configure Docker resources to achieve good MoSeq Performance.
+Click on the setting button and then click on the "Resources" tab to configure Docker resources to achieve good MoSeq Performance.
 ![Docker Setting](https://github.com/dattalab/moseq2-app/blob/release/media/dockersetting.png)
 We recommend the following resources setting:
 ![Docker Resource](https://github.com/dattalab/moseq2-app/blob/release/media/dockerresource.png)
@@ -18,12 +18,12 @@ We recommend the following resources setting:
 ## Step 3: Set Up Your Data Folder
 The data folder gets connected to the Docker container that runs MoSeq. The data folder should be easy to find and contain all the data intended for MoSeq analysis.
 
-For example, you can create folder on your Desktop called `example_data` and store the data there.
+For example, you can create a folder on your Desktop called `example_data` and store the data there.
 
 **Step 4 - 6 are in CMD**
 
 ## Step 4: Download the MoSeq Container Image to Install MoSeq and Launch the Container
-In your Start menu, search for `cmd` to launch CMD, the Windows default command line interpreter.
+In your Start menu, search for `cmd` to launch CMD, the Windows default command-line interpreter.
 Navigate to the directory that your data lives using `cd`. When you are in the right directory, you should see your data in the directory when you run `dir`. The absolute path to your data folder is on the left side of the prompt.
 
 To download the MoSeq Container Image and connect your data folder to the container, run
@@ -64,7 +64,7 @@ The container comes with a series of Jupyter notebooks for your to use MoSeq. To
 ```bash
 # copy the notebooks to your data folder
 cp *ipynb ./data
-# navigate to data folder
+# navigate to the data folder
 cd data
 # start Jupyter Notebook server
 jupyter notebook --port=8888 --ip=0.0.0.0 --no-browser --allow-root

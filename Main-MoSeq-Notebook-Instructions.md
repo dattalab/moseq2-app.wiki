@@ -15,7 +15,7 @@ moseq2-viz --version
 The currently accepted depth data extensions are:
 - `.dat` (raw depth files from our kinect2 data acquisition software)
 - `.tar.gz` (compressed depth files from our kinect2 data acquisition software)
-- `.avi` (compressed depth files from the `moseq2-extract` command line interface)
+- `.avi` (compressed depth files from the `moseq2-extract` CLI)
 - `.mkv` (generated from Microsoft's recording software for the Azure Kinect)
 
 **We recommend recording more than 10 hours of depth video (~1 million frames at 30 frames per second) to ensure quality MoSeq models**
@@ -50,7 +50,7 @@ __Note: if your data was acquired using an Azure Kinect, you will not have `dept
     
 ```
 
-During project setup, the notebook generates or restores variables from `progress.yaml` and `config.yaml`, and download the pre-trained flip classifier model file for extraction if the file doesn't exit yet. You can read more about directory structures and the yaml files [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline).
+During project setup, the notebook generates or restores variables from `progress.yaml` and `config.yaml`, and downloads the pre-trained flip classifier model file for extraction if the file doesn't exist yet. You can read more about directory structures and the yaml files [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline).
 
 # Raw Data Extraction
 ## Interactive ROI Detection Tool
@@ -75,20 +75,20 @@ Use this interactive tool to optimize the extraction parameters before extractin
 ### Check All Session Protocol
 Upon running `Check All Sessions`, the following checks will occur:
  - The ROI for each session will be computed (if it wasn't already) using the set of configuration parameters. I.e. the current values of all the displayed widgets.
- - The number of pixels within each captured ROI will be counted and compared with the latest passing baseline ROI. (If no ROI is considered passing prior to running the command, all the sessions will be compared to the first one).
-Note: If not all the sessions pass, you can navigate to the failing session(s) and fine tune their specific parameters to match the other cases. __Ensure to save the parameters after setting a different/unique parameter set to an individual session.__ This way the `session_config.yaml` will used to extract each session with its respective set parameters.
+ - The number of pixels within each captured ROI will be counted and compared with the latest passing baseline ROI. (If no ROI is considered passing before running the command, all the sessions will be compared to the first one).
+Note: If not all the sessions pass, you can navigate to the failing session(s) and fine-tune their specific parameters to match the other cases. __Ensure to save the parameters after setting a different/unique parameter set to an individual session.__ This way the `session_config.yaml` will be used to extract each session with its respective set parameters.
 
-If you have not passing sessions, please check out the [ROI troubleshooting part in out Wiki](https://github.com/dattalab/moseq2-app/wiki/Analysis-Troubleshooting#troubleshooting-for-not-passing-sessions-in-interactive-roi-detection-tool).
+If you have flagged sessions, please check out the [ROI troubleshooting part in our Wiki](https://github.com/dattalab/moseq2-app/wiki/Analysis-Troubleshooting#troubleshooting-for-not-passing-sessions-in-interactive-roi-detection-tool).
 
 ### Run Extraction Validation Tests
 <!---I re-ordered this list based on assumed importance-->
 Warning Interpretations:
-- stationary: The session has over 5% of the total frames where the mouse appears to be stationary. MoSeq models mouse pose dynamics so if the mouse stays stationary for a prolonged period of time, the model may not yield accuarate results. You may want to further examine the extracted data and/or exclude the session(s) in the modelling step.
-- missing: The session has over 5% of the total frames where the mouse appears missing. MoSeq may still yield accurate results but we recommend that you examine the extracted data and change the paramemter to re-extract the data.
+- stationary: The session has over 5% of the total frames where the mouse appears to be stationary. MoSeq models mouse pose dynamics so if the mouse stays stationary for a prolonged period, the model may not yield accurate results. You may want to further examine the extracted data and/or exclude the session(s) in the modeling step.
+- missing: The session has over 5% of the total frames where the mouse appears missing. MoSeq may still yield accurate results but we recommend that you examine the extracted data and change the parameters to re-extract the data.
 - size_anomaly: The session has over 5% of the total frames where the mouse area is smaller than 2 standard deviations of the mean mouse area.
-- dropped_frames: The session has over 5% of the total frames dropped. We recommend going through the extracted data and see if all the dropped frames are clustered together or scatterred thoughout the session. If all the dropped frames are clustered together, you may want to split the session into two to exclude the dropped frames.
-- corrupted: The session has over 5% of the total frames that have no extracted values. We recommend going through the extracted data and see if all the corrupted frames are clustered together or scatterred thoughout the session. If all the corrupted frames are clustered together, you may want to split the session into two to exclude the corrupted frames.
-- scalar_anomaly: Average scalar outliers are detected using [Elliptic Envelope alogirithm](https://scikit-learn.org/stable/modules/generated/sklearn.covariance.EllipticEnvelope.html) with 10% containmination. Sessions flagged with scalar_anomaly flag means that the average scalar values such as velocity, height, etc are not within the fitted elliptical envelop that contains 90% of the data. <!---I tried my best-->
+- dropped_frames: The session has over 5% of the total frames dropped. We recommend going through the extracted data and see if all the dropped frames are clustered together or scattered throughout the session. If all the dropped frames are clustered together, you may want to split the session into two to exclude the dropped frames.
+- corrupted: The session has over 5% of the total frames that have no extracted values. We recommend going through the extracted data and see if all the corrupted frames are clustered together or scattered throughout the session. If all the corrupted frames are clustered together, you may want to split the session into two to exclude the corrupted frames.
+- scalar_anomaly: Average scalar outliers are detected using [Elliptic Envelope alogirithm](https://scikit-learn.org/stable/modules/generated/sklearn.covariance.EllipticEnvelope.html) with 10% contamination. Sessions flagged with scalar_anomaly flag means that the average scalar values such as velocity, height, etc are not within the fitted elliptical envelop that contains 90% of the data. <!---I tried my best-->
 ## Assign Groups
 The tool is intended for users to specify groups for the sessions interactively. The `group` field in the `moseq2-index.yaml` is used to store group labels, so the sessions can be grouped by experimental design for downstream analysis. Group labels in the `moseq2-index.yaml` can be used analyses comparing different cohorts or experimental conditions. Initially, all sessions are labeled "default" and the Group Setter tool below is used to assigning group labels to sessions. This step requires that all your sessions have a metadata.json file containing a session name.
 ![Specify Groups](https://github.com/dattalab/moseq2-app/blob/release/media/groupsetter.png)
@@ -106,10 +106,10 @@ Usage:
 **Running Further Extraction Diagnostics tool is optional.** Running this tool, scalar values such as mouse sizes and speeds are plotted and you can interactively identify sessions that may be outliers.
 
 ![Sclar Summary](https://github.com/dattalab/moseq2-app/blob/release/media/scalar.png)
-If you are modeling more than one groups, it is essential for MoSeq that the scalar values related mouse size are not too different, meaning that **the mouse average area should be similar**. Additionally, you can look at the length, width and height of the mouse across sessions and those metrics should also be similar. Otherwise, the data should be preprocessed before the modeling step.
+If you are modeling more than one group, it is essential for MoSeq that the scalar values related to mouse size are not too different, meaning that **the mouse average area should be similar**. Additionally, you can look at the length, width, and height of the mouse across sessions and those metrics should also be similar. Otherwise, the data should be preprocessed before the modeling step.
 
 <!---need review-->
-MoSeq models pose dynamics so the model results may be inaccurate if the mice are stationary for a prolonged period of time. If you see sessions with very low average velocity, you may want to further examine the extracted data and/or exclude the sessions in the modelling step.
+MoSeq models pose dynamics so the model results may be inaccurate if the mice are stationary for a prolonged period. If you see sessions with very low average velocity, you may want to further examine the extracted data and/or exclude the sessions in the modeling step.
 
 If outlier sessions do exist, you can review the extraction video using the Preview Extractions tool and check for any irregularities that could indicate the session either need to be re-extracted or discarded (due to different forms of corruption).
 
@@ -142,6 +142,6 @@ __Note: if loading a model checkpoint, ensure the modeling parameters (especiall
 ## Finding Best Model Fit
 Find best model fit is used to determine whether the trained model has captured median syllable durations that match the principal components' changepoints. If there are more than one trained models in `progress_paths['main_model_path']`, the feature returns the best model that matches the principal components' changepoints from a list of models.
 
-The command supports comparison with respect to two objectives: `duration` and `jsd`. `duration` finds the model where **the median syllable duration** best matches that of the principal components' changepoints. `jsd` finds the model where **the distribution of syllable durations** best match that of the principal components' changepoints.
+The command supports comparison concerning two objectives: `duration` and `jsd`. `duration` finds the model where **the median syllable duration** best matches that of the principal components' changepoints. `jsd` finds the model where **the distribution of syllable durations** best match that of the principal components' changepoints.
 
 If there are multiple models in the inputted folder, then the outputted figure will plot multiple **dashed** distribution curves representing distributions of unselected models and 2 __solid__ distribution curves that show the "Best"/chosen model and the principal compoments' changepoint durations.

@@ -1,8 +1,8 @@
 ## Latest / 08-20-2021
-- Update to moseq2-extract == xxx
-- Update to moseq2-pca == xxx
-- Update to moseq2-model == xxx
-- Update to moseq2-viz == xxx
+- Update to moseq2-extract == 1.0.0beta
+- Update to moseq2-pca == 1.0.0beta
+- Update to moseq2-model == 1.0.0beta
+- Update to moseq2-viz == 1.0.0beta
   ### Cross-Repo Common Edits
 
 ## 0.2.0 / 06-01-2020

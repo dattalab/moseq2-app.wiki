@@ -12,7 +12,7 @@ Once you have identified the outlier session, you can choose to diagnose the ROI
 **Q: My ROI is not being detected at all, what parameters do I change to fix this?**   
 *A: Edit the following configuration parameters to control how the ROI is being computed:*
  - Set the `camera_type` to `'manual'`.
- - Increase the `noise_tolerance` in order for more depth values to be counted in the depth range (included in the ROI).
+ - Increase the `noise_tolerance` for more depth values to be counted in the depth range (included in the ROI).
  - Edit the `bg_roi_weights` to accept larger depth value regions. The `bg_roi_weights` parameters is a 3-tuple describing `(area, extent, dist)`.
     - Increase the `area` value to be less restrictive.
     - Set the `dist` value to equal the number of corners (1 for circular arenas), and
@@ -26,8 +26,7 @@ Once you have identified the outlier session, you can choose to diagnose the ROI
 ***
 
 **Q: My crowd movies are empty and the movies are 0 bytes in size but I don't see any errors, why?**  
-*A: You likely are using the wrong version of ffmpeg, or don't have the proper movie encoders. Make sure you download ffmpeg 
-like so: `conda install -c conda-forge ffmpeg`.*
+*A: You likely are using the wrong version of FFmpeg, or don't have the proper movie encoders. Make sure you download FFmpeg like so: `conda install -c conda-forge ffmpeg`.*
 
 ***
 
@@ -53,7 +52,7 @@ raw_frames = reshape(fread(fid, (width * height) * frames_to_read, '*int16'), [w
 ***
 
 **Q: The ROI detection isn't working, how do I fix this?**  
-*A: First, make sure that the floor of the arena is between the bounds set by `--bg-roi-depth-range` in `moseq2-extract find-roi` or `moseq2-extract extract`.  If that doesn't work you will likely need to tweak `--bg-roi-weights`, which set weights for the area, extent, and distance from center for the ROI, e.g. if you only want the largest ROI by area, set to `--bg-roi-weights 1 0 0`, which excludes extent and distance altogether.  The ROI detector finds all planes within the specified depth range and ranks them according to their area (higher weight favors larger area), extent (using the OpenCV contour definition, higher weight favors larger extent), and distance from center (higher weight favors closeness to the center).  Note that only the relative magnitudes are used, the absolute mangitudes of the weights do not matter. If you find it hard to exclude walls, also turn on the gradient filter with `--bg-roi-gradient-filter True`.*
+*A: First, make sure that the floor of the arena is between the bounds set by `--bg-roi-depth-range` in `moseq2-extract find-roi` or `moseq2-extract extract`.  If that doesn't work you will likely need to tweak `--bg-roi-weights`, which set weights for the area, extent, and distance from the center for the ROI, e.g. if you only want the largest ROI by area, set to `--bg-roi-weights 1 0 0`, which excludes extent and distance altogether.  The ROI detector finds all planes within the specified depth range and ranks them according to their area (higher weight favors larger area), extent (using the OpenCV contour definition, higher weight favors larger extent), and distance from the center (higher weight favors closeness to the center).  Note that only the relative magnitudes are used, the absolute magnitudes of the weights do not matter. If you find it hard to exclude walls, also turn on the gradient filter with `--bg-roi-gradient-filter True`.*
 
 ***
 # Troubleshooting output from MoSeq Pipeline
@@ -90,13 +89,13 @@ __Note: if the cell seems to be running out of memory after the first use, set `
 
 <img src="https://drive.google.com/uc?export=view&id=1DazNIPlGLAIPPQNeGF3eLR2l1QBnek4N" width=450 height=450>
 
-**Problem description: Cannot achieve a explained variance of over 90% from less than 15 Principal Components (PCs).**
+**Problem description: Cannot achieve an explained variance of over 90% from less than 15 Principal Components (PCs).**
 
 **Possible Solutions:**
 - Check if the crop size is too large, if so, decrease it and re-extract your data.
 - Try (incrementally) adjusting the spatial and temporal filtering kernel sizes in the PCA step. Generally, increasing temporal smoothing will aid in increasing explained variance, but can potentially throw out data.
 - If there are cable occlusions, try setting missing_data=True. Using an iterative PCA to reconstruct the PCs can aid in increasing the explained variance ratio.
-- Increase the size of your dataset. If your dataset is too small, it may contribute to overfit PCs.
+- Increase the size of your dataset. If your dataset is too small, it may contribute to overfitting PCs.
 
 ### Bad Principal Component Example
 
@@ -106,7 +105,7 @@ __Note: if the cell seems to be running out of memory after the first use, set `
 
 **Possible Solutions:**
 - Ensure that an appropriate amount of spatial and temporal filtering is applied.
-- If you set missing_data=True, adjust spatial and temporal filtering, and try adjusting the amount of PCs used for reconstruction (the recon_pcs parameter).
+- If you set missing_data=True, adjust spatial and temporal filtering, and try adjusting the number of PCs used for reconstruction (the recon_pcs parameter).
 - Acquire and extract more data, then try again.
 
 ***

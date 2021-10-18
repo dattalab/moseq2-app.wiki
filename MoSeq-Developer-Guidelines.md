@@ -43,7 +43,7 @@ MoSeq is based on Python and here are some of the common anti-patterns that deve
 You can read more about anti-patterns [here](https://deepsource.io/blog/8-new-python-antipatterns).
 
 ## GitHub Issues
-We encourage users to submit bug reports and feature requests [here](https://github.com/dattalab/moseq2-app/issues/new/choose) when there is a bug or a desired feature that is not implemented. We encourage you to check out the [troubleshooting and tips section](loremipsum) and search your issues in the existing issues first.
+We encourage users to submit bug reports and feature requests [here](https://github.com/dattalab/moseq2-app/issues/new/choose) when there is a bug or a desired feature that is not implemented. We encourage you to check out the [troubleshooting and tips section](https://github.com/dattalab/moseq2-app/wiki/Troubleshooting-and-Tips) and search your issues in existing issues first.
 
 ## Feedback
 Please join our Slack channel [![MoSeq Slack Channel](https://img.shields.io/badge/slack-MoSeq-blue.svg?logo=slack)](https://moseqworkspace.slack.com) for more discussion!

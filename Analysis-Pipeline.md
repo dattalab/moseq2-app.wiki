@@ -1,5 +1,5 @@
 ## Overview
-There are three ways to run MoSeq analysis pipeline, which are Jupyter Notebooks, CLI and [Google Colab](https://colab.research.google.com/drive/1JOFvvUIfQlhjWZ3MZ3yZ0_hryhI-u55U?usp=sharing). The following sections contain instructions for Jupyter notebooks and CLI. Instructions for the Colab notebook are in the notebook. You can find more information about the directory structure and intermediate yaml files in the analysis pipeline [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline).
+There are three ways to run the MoSeq analysis pipeline, which are Jupyter Notebooks, CLI, and [Google Colab](https://colab.research.google.com/drive/1JOFvvUIfQlhjWZ3MZ3yZ0_hryhI-u55U?usp=sharing). The following sections contain instructions for Jupyter notebooks and CLI. Instructions for the Colab notebook are in the notebook. You can find more information about the directory structure and intermediate yaml files in the analysis pipeline [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline).
 
 
 ## Jupyter Notebooks Instructions

@@ -61,8 +61,7 @@ export CC="$(which gcc-7)"
 export CXX="$(which g++-7)"
 ```
 
-<!---intentional repetiton-->
-**Note: In some environments, having only `gcc` and `g++` is sufficient but we recommend that you install `gcc-7` and `g++-7` to ensure reliable installation. If you can't get `gcc-7` and `g++-7` on your environment, please ensure you run the following command in the last step to set the environment variables:**
+**Note: In some environments, having only `gcc` and `g++` is sufficient but we recommend that you install `gcc-7` and `g++-7` to ensure a reliable installation. If you can't get `gcc-7` and `g++-7` on your environment, please ensure you run the following command in the last step to set the environment variables:**
 ```bash
 export CC="$(which gcc)"
 export CXX="$(which g++)"
@@ -73,7 +72,7 @@ To check if you have `git` in your environment, run:
 ```bash
 which git
 ```
-**If the command is not found**, plese visit the [official documentation](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git/) to install git.
+**If the command is not found**, please visit the [official documentation](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git/) to install git.
 
 ## Step 5: Check if Anaconda/Miniconda is installed
 To check if you have conda installed in your environment, run:
@@ -95,7 +94,7 @@ git clone -b release https://github.com/dattalab/moseq2-app.git
 cd moseq2-app
 ```
 <!---Private repository notes, only relevant before public release-->
-**GitHub Authentication Notes:** `moseq2-app` is a private repository so you will be prompted to input your username and password running the code block above. If you don't have 2-Factor Authentication(2FA), you should input your GitHub username and log-in password. If you have 2FA enabled, please follow the [official documentation](https://docs.github.com/en/github/authenticating-to-github/securing-your-account-with-two-factor-authentication-2fa/accessing-github-using-two-factor-authentication#using-two-factor-authentication-with-the-command-line) to generate a personal token as your password, and input the token every time when you are prompted to input your password. 
+**GitHub Authentication Notes:** `moseq2-app` is a private repository so you will be prompted to input your username and password running the code block above. If you don't have 2-Factor Authentication(2FA), you should input your GitHub username and log-in password. If you have 2FA enabled, please follow the [official documentation](https://docs.github.com/en/github/authenticating-to-github/securing-your-account-with-two-factor-authentication-2fa/accessing-github-using-two-factor-authentication#using-two-factor-authentication-with-the-command-line) to generate a personal token as your password, and input the token whenever you are prompted to input your password. 
 
 _Don't know if you have 2FA enabled? If you get a message that says `fatal: Authentication failed for 'https://github.com/dattalab/moseq2-app/` after inputting your GitHub password and your login password, you should check out the [personal token documentation](https://docs.github.com/en/github/authenticating-to-github/securing-your-account-with-two-factor-authentication-2fa/accessing-github-using-two-factor-authentication#using-two-factor-authentication-with-the-command-line).)_
 

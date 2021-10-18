@@ -10,7 +10,7 @@ After installing Docker, launch Docker Desktop. It takes a while for Docker to s
 ![Docker Dashboard](https://github.com/dattalab/moseq2-app/blob/release/media/dockerimg1.png)
 
 ## Step 2: Configure Docker Resource
-Click on setting button and then click on the "Resources" tab to configure Docker resources to achieve good MoSeq Performance.
+Click on the setting button and then click on the "Resources" tab to configure Docker resources to achieve good MoSeq Performance.
 ![Docker Setting](https://github.com/dattalab/moseq2-app/blob/release/media/dockersetting.png)
 We recommend the following resources setting:
 
@@ -19,7 +19,7 @@ We recommend the following resources setting:
 ## Step 3: Set Up Your Data Folder
 The data folder gets connected to the Docker container that runs MoSeq. The data folder should be easy to find and contain all the data intended for MoSeq analysis.
 
-For example, you can create folder on your Desktop called `example_data` and store the data there.
+For example, you can create a folder on your Desktop called `example_data` and store the data there.
 
 **Step 4 - 6 are in your terminal**
 
@@ -71,7 +71,7 @@ The container comes with a series of Jupyter notebooks for your to use MoSeq. To
 ```bash
 # copy the notebooks to your data folder
 cp *ipynb ./data
-# navigate to data folder
+# navigate to the data folder
 cd data
 # start Jupyter Notebook server
 jupyter notebook --port=8888 --ip=0.0.0.0 --no-browser --allow-root

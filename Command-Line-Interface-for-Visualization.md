@@ -1,10 +1,8 @@
 # Overview
-Interactive model results exploration notebook offers a series interactive widgets for you to explore model results. Besides the Juypter notebook, MoSeq also offers a series of Command Line Interface (CLI) tool to visualize model results. You can access a short description of the tool by running `moseq2-viz --help` in the Terminal. You can use `--help` to access the available options for a specific command, eg. `moseq2-viz make-crowd-movies
+The interactive model results exploration notebook offers a series of interactive widgets for you to explore model results. Besides the Juypter notebook, MoSeq also offers a series of Command Line Interface (CLI) tools to visualize model results. You can access a short description of the tool by running `moseq2-viz --help` in the Terminal. You can use `--help` to access the available options for a specific command, eg. `moseq2-viz make-crowd-movieI
 --help`.
 
 You can use the [Interactive Model Results Exploration Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/Interactive-Model-Results-Exploration.ipynb) to explore model results and generate model results interactively. You can find the documentation for the notebook [here](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions).
-
-<!---we need some overview write up for the CLI, check the doc strings, update them and regenerate the documenations-->
 
 # Project Setup
 To run the analysis pipeline, please make sure you are in an environment with all the MoSeq modules installed. If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. You can verify that all MoSeq modules by running
@@ -15,7 +13,7 @@ moseq2-model --version
 moseq2-viz --version
 ```
 ## Directory Structure
-**Note: if you are modeling more than one experimental group, you should first assign group labels in the `moseq2-index.yaml` file prior to creating any visualizations. You can find more information on using CLI to assign group labels [here](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#assign-groups-in-moseq2-indexyaml).**
+**Note: if you are modeling more than one experimental group, you should first assign group labels in the `moseq2-index.yaml` file before creating any visualizations. You can find more information on using CLI to assign group labels [here](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#assign-groups-in-moseq2-indexyaml).**
 
 At this stage, you should have a folder for the PCA output, such as `_pca`, and a folder for trained ARHMM model(s), such as `model_dir`. To better organize the output, we recommend that your working directory being `<base_dir>`. 
 
@@ -25,7 +23,7 @@ At this stage, you should have a folder for the PCA output, such as `_pca`, and 
 ├── aggregate_results/  ** the folder that contains aggregated extraction results
 ├── _pca/               ** the folder that contains pca and changepoint outputs
 ├── model_dir/          ** the folder that contains trained ARHMM model(s)
-│   └── model.p   ** a trained ARHMM model
+│   └── model.p   ** a trained ARHMM model
 ├── session_1/          ** the folder containing all of a single session's data
 ...
 └── session_n/
@@ -33,9 +31,9 @@ At this stage, you should have a folder for the PCA output, such as `_pca`, and 
 
 # Get Best Fit Model
 
-This command will save a plot `model_pca_changepoints.png/pdf` at current working directory showing the comparative changepoint distribution curves between the trained model and the PCA scores. 
+This command will save a plot `model_pca_changepoints.png/pdf` at the current working directory showing the comparative changepoint distribution curves between the trained model and the PCA scores. 
  
-If there are multiple models in the inputted folder, then the outputted figure will plot multiple **dashed** distribution curves representing distributions of unselected models and 2 __solid__ distribution curves that show the "Best"/chosen model with respect to the PC changepoint durations, the PCA-based Changepoint Distribution.
+If there are multiple models in the inputted folder, then the outputted figure will plot multiple **dashed** distribution curves representing distributions of unselected models and 2 __solid__ distribution curves that show the "Best"/chosen model concerning the PC changepoint durations, the PCA-based Changepoint Distribution.
 
 
 ```bash
@@ -45,7 +43,7 @@ moseq2-viz get-best-model model_dir/ _pca/changepoints.h5 model_pca_changepoints
 # Generate Syllable Crowd Movies
 
 
-Syllable crowd movies are movies that show the mice's behavior within the syllable so they act as a tool to understand what behavior the syllables represent. The following commands generate crowd movies for the syllables. You can use the crowd movies to understand the mouse's behavior during the syllables, and you can use method of your choice to record descriptions and behavior labels for the syllable. you can access information about the CLI flags associate with the command by running `moseq2-viz make-crowd-movies --help`.
+Syllable crowd movies are movies that show the mice's behavior within the syllable so they act as a tool to understand what behavior the syllables represent. The following commands generate crowd movies for the syllables. You can use the crowd movies to understand the mouse's behavior during the syllables, and you can use the method of your choice to record descriptions and behavior labels for the syllable. you can access information about the CLI flags associate with the command by running `moseq2-viz make-crowd-movies --help`.
 
 <img src="https://github.com/dattalab/moseq2-viz/blob/release/media/rear_up_wall.gif" width=500 height=500></img>
 
@@ -55,18 +53,20 @@ The following command generates crowd movies for the top 40 syllables with a max
 moseq2-viz make-crowd-movies moseq2-index.yaml model_dir/my_model.p --max-syllable 40 --max-examples 20
 ```
 
-The generates a crowd movie of syllable "1" with 40 examples, which is the default value for `--max-examples`. 
+The following command generates a crowd movie of syllable "1" with 40 examples, which is the default value for `--max-examples`. 
 ```bash
 # Assuming your working directory is base_dir
 moseq2-viz make-crowd-movies moseq2-index.yaml model_dir/my_model.p --specific-syllable 1 
 ```
-generates separate group crowd movies of syllable "1". If there are 2 groups in the experiment, 2 crowd movies will be generated. 
+
+The following command generates separate group crowd movies of syllable "1". If there are 2 groups in the experiment, 2 crowd movies will be generated. 
 
 ```bash
 # Assuming your working directory is base_dir
 moseq2-viz make-crowd-movies moseq2-index.yaml model_dir/my_model.p -separate-by groups --specific-syllable 1
 ```
-generates separate session crowd movies of syllable "1". If there are 20 sessions in the experiment, 20 crowd movies will be generated.
+
+The following command generates separate session crowd movies of syllable "1". If there are 20 sessions in the experiment, 20 crowd movies will be generated.
 ```bash
 # Assuming your working directory is base_dir
 moseq2-viz make-crowd-movies moseq2-index.yaml model_dir/my_model.p -separate-by sessions -s session1 -s session2 --specific-syllable 1
@@ -76,7 +76,7 @@ moseq2-viz make-crowd-movies moseq2-index.yaml model_dir/my_model.p -separate-by
 ## Plot Scalar Summary
 The extraction step in MoSeq extracts kinematics-related scalar values. Using the following visualization tool to visualize the scalar values and position heatmaps can help you identify possible outliers.
 
-Run the following command to visualize mean and standard deviation of velocity 2d, velocity 3d, average height, width and length.
+Run the following command to visualize the mean and standard deviation of velocity 2d, velocity 3d, average height, width, and length.
 ```bash
 # Assuming your working directory is base_dir
 moseq2-viz plot-scalar-summary moseq2-index.yaml

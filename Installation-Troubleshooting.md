@@ -1,14 +1,14 @@
 ## Installation
 
 **I: Installation process is stalling when running `./scripts/install_moseq2_app.sh`.**  
-*S: If GitHub is stalling when trying to clone MoSeq repos, run `git pull` prior to the installation command.*
+*S: If GitHub is stalling when trying to clone MoSeq repos, run `git pull` before the installation command.*
 
 ***
 
 **Q: I am experiencing a GCC, `autoregressive`, or `moseq2-model` related error while running the `./scripts/install_moseq2_app.sh` command in `moseq2-app`. What do I do?**<br>
 *A: First, make sure you have a compatible version of GCC installed. You can do this by running the following command(s):*
 ```bash
-# below commands output a path similars to: /usr/local/bin/gcc-7
+# below commands output a path similar to: /usr/local/bin/gcc-7
 which gcc-7 
 which g++-7
 ```
@@ -74,7 +74,7 @@ pip install .
 <br><br>
 
 **Q: Why do I get an OpenMP error when trying to install MoSeq2-model on a Mac?**  
-*A: This is an issue with the Mac supplied version of gcc.  Install the latest gcc using [homebrew](https://brew.sh/) then set your gcc and gxx to use the homebrew version.* . Note that this command is relevant for gcc-7, this may change at any point to, e.g. gcc-8. Run `ls /usr/local/bin/gcc*` to determine the gcc version you have.
+*A: This is an issue with the Mac-supplied version of gcc.  Install the latest gcc using [homebrew](https://brew.sh/) then set your gcc and gxx to use the homebrew version.* . Note that this command is relevant for gcc-7, this may change at any point to, e.g. gcc-8. Run `ls /usr/local/bin/gcc*` to determine the gcc version you have.
 
 ```bash
 # to install gcc, run the following:

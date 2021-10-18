@@ -1,5 +1,5 @@
 ## Test Datasets
-We have three datasets for users to explore MoSeq's functionalities. In the datasets, the mice are injected with amphetamine in some sessions and saline in others. We want to use these datasets to show users how MoSeq is useful in distinguishing different behavioral patterns in different experiment groups.
+We have three datasets for users to explore MoSeq's functionalities. In the datasets, the mice are injected with amphetamine in some sessions and saline in others. We want to use these datasets to show users how MoSeq is useful in distinguishing different behavioral patterns in different experimental groups.
 
 If you are on **WSL/linux (Ubuntu/Debian)**, you might need to install the `unzip` package:
 ```bash
@@ -7,24 +7,24 @@ sudo apt install unzip
 ```
 
 ### Small Dataset
-Small dataset contains 20 sessions of depth videos. In 10 sessions, the mice are injected with amphetamine and in the other 10 sessions, the mice are injected with saline. 
+The small dataset contains 20 sessions of depth videos. In 10 sessions, the mice are injected with amphetamine and in the other 10 sessions, the mice are injected with saline. 
 
-You can download the small dataset using [this download script](https://github.com/dattalab/moseq2-app/blob/release/scripts/download_small_dataset.sh). This script is also available in `scripts` folder in `moseq2-app` folder when you clone the repository. Put the script in your desired location where you want to store the test data. In your Terminal, run:
+You can download the small dataset using [this download script](https://github.com/dattalab/moseq2-app/blob/release/scripts/download_small_dataset.sh). This script is also available in the `scripts` folder in the `moseq2-app` folder when you clone the repository. Put the script in your desired location where you want to store the test data. In your Terminal, run:
 ```bash
 ./download_small_dataset.sh
 ```
 ### Full Dataset
-Full dataset contains 48 sessions of depth videos. In 24 sessions, the mice are injected with amphetamine and in the other 24 sessions, the mice are injected with saline. 
+The full dataset contains 48 sessions of depth videos. In 24 sessions, the mice are injected with amphetamine and in the other 24 sessions, the mice are injected with saline. 
 
-You can download the full dataset using [this download script](https://github.com/dattalab/moseq2-app/blob/release/scripts/download_full_dataset.sh). This script is also available in `scripts` folder in `moseq2-app` folder when you clone the repository. Put the script in your desired location where you want to store the test data. In your Terminal, run:
+You can download the full dataset using [this download script](https://github.com/dattalab/moseq2-app/blob/release/scripts/download_full_dataset.sh). This script is also available in the `scripts` folder in the `moseq2-app` folder when you clone the repository. Put the script in your desired location where you want to store the test data. In your Terminal, run:
 ```bash
 ./download_full_dataset.sh
 ```
 
 ### Extracted Full Dataset
-Extracted full dataset contains the same 48 session as the full dataset. Processing depth videos, extract the regions of interest and running the model  could be resource-intensive and time-consuming so this dataset contains pre-extracted and pre-computed models for users to explore the interactive results widgets.
+The extracted full dataset contains the same 48 sessions as the full dataset. Processing depth videos, extract the regions of interest, and running the model could be resource-intensive and time-consuming so this dataset contains pre-extracted and pre-computed models for users to explore the interactive results widgets.
 
-You can download the extracted full dataset using [this download script](https://github.com/dattalab/moseq2-app/blob/release/scripts/download_extracted_full_dataset.sh). This script is also available in `scripts` folder in `moseq2-app` folder when you clone the repository. Put the script in your desired location where you want to store the test data. In your Terminal, run:
+You can download the extracted full dataset using [this download script](https://github.com/dattalab/moseq2-app/blob/release/scripts/download_extracted_full_dataset.sh). This script is also available in the `scripts` folder in the `moseq2-app` folder when you clone the repository. Put the script in your desired location where you want to store the test data. In your Terminal, run:
 ```bash
 ./download_extracted_full_dataset.sh
 ```

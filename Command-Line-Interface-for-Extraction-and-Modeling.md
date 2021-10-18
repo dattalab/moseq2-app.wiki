@@ -1,5 +1,5 @@
 # Overview
-Besides the Juypter notebooks, MoSeq also offers a series of Command Line Interface (CLI) tool. You can access a short description of the tool by running `moseq2-extract --help`, `moseq2-pca --help`, `moseq2-model --help` and `moseq2-model --help` in the Terminal. You can use `--help` to access the available options for a specific command, eg. `moseq2-extract extract --help`.
+Besides the Juypter notebooks, MoSeq also offers a series of Command Line Interface (CLI) tools. You can access a short description of the tool by running `moseq2-extract --help`, `moseq2-pca --help`, `moseq2-model --help`, and `moseq2-model --help` in the Terminal. You can use `--help` to access the available options for a specific command, eg. `moseq2-extract extract --help`.
 
 # Project Setup
 To run the analysis pipeline, please make sure you are in an environment with all the MoSeq modules installed. If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. You can verify that all MoSeq modules by running
@@ -14,7 +14,7 @@ moseq2-viz --version
 The currently accepted depth data extensions are:
 - `.dat` (raw depth files from our kinect2 data acquisition software)
 - `.tar.gz` (compressed depth files from our kinect2 data acquisition software)
-- `.avi` (compressed depth files from the `moseq2-extract` command line interface)
+- `.avi` (compressed depth files from the `moseq2-extract` CLI)
 - `.mkv` (generated from Microsoft's recording software for the Azure Kinect)
 
 **We recommend recording more than 10 hours of depth video (~1 million frames at 30 frames per second) to ensure quality MoSeq models**
@@ -50,7 +50,7 @@ __Note: if your data was acquired using an Azure Kinect, you will not have `dept
 ```
 # Raw Data Extraction
 ## Generate `config.yaml`
-`config.yaml` is the configuration file holds all configurable parameters for all steps in the MoSeq pipeline, such as extraction parameters and PCA parameters. The parameters in `config.yaml` are used to set relevant parameters in CLI commands.
+`config.yaml` is the configuration file that holds all configurable parameters for all steps in the MoSeq pipeline, such as extraction parameters and PCA parameters. The parameters in `config.yaml` are used to set relevant parameters in CLI commands.
 
 To generate the initial default `config.yaml` file in the **current working directory**, run the following command.
 ```sh
@@ -79,12 +79,11 @@ moseq2-extract download-flip-file <specific path>/config.yaml
 ```
 
 ## Train Your Own Flip Classifier  
-If your dataset does not work well with our pre-trained flip classifiers, we provide a [flip-classifier training
- notebook](https://github.com/dattalab/moseq2-app/blob/dev/notebooks/Flip%20Classifier%20Training%20Notebook.ipynb). After using this notebook, add the absolute path of your custom classifier to the `flip_classifier` field `config.yaml` file.
+If your dataset does not work well with our pre-trained flip classifiers, we provide a [flip-classifier training notebook](https://github.com/dattalab/moseq2-app/blob/dev/notebooks/Flip%20Classifier%20Training%20Notebook.ipynb). After using this notebook, add the absolute path of your custom classifier to the `flip_classifier` field `config.yaml` file.
 
 
 ## (Optional) Using the Interactive ROI Tool to find Extraction Parameters
-You can use the interactive ROI tool in the [Main MoSeq Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/Main-MoSeq2-Notebook.ipynb) to interactively find extraction paramters such as depth range, dialate iters and mouse height, previewing the ROI for extraction and extraction samples. Before running the cell for the interactive tool, run the Setup/Restore cell to setup progress variables. 
+You can use the interactive ROI tool in the [Main MoSeq Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/Main-MoSeq2-Notebook.ipynb) to interactively find extraction parameters such as depth range, dilate iters, and mouse height, previewing the ROI for extraction and extraction samples. Before running the cell for the interactive tool, run the Setup/Restore cell to set up progress variables. 
 
 **Running Interactive ROI Detection Tool is optional.** If the interactive ROI detection tool is not run, the default parameters in `config.yaml` file will be used in the extraction step. Running this tool, the depth of the bucket in each session gets automatically detected and the values are stored in `session-config.yaml`. This tool is useful to diagnose certain extraction anomalies, properly remove any noise or wall reflections, indicate min and max rodent heights to capture, filtering out tails or cables, etc. These manually set parameters for each session are also stored in `session-config.yaml`.
 
@@ -108,7 +107,7 @@ To extract data, pass path to any `depth.dat` file in a session subfolder and sp
 moseq2-extract extract ./<base_dir>/session_1/depth.dat --config-file ./<base_dir>/config.yaml 
 ```
 
-The command automatically selects an ROI and extract data to the `proc` folder where `depth.dat` is located. When the extraction is completed, the results are stored in `proc/results.h5`, 
+The command automatically selects an ROI and extracts data to the `proc` folder where `depth.dat` is located. When the extraction is completed, the results are stored in `proc/results.h5`, 
 and a movie of the extraction is stored in `proc/results.mp4`.  
 
 When the extraction completes, your recording folder should look like this,
@@ -130,7 +129,7 @@ When the extraction completes, your recording folder should look like this,
         
 ```
 
-If everything worked, you should see an extraction movie that looks (within reason) like the following video.
+If everything worked, you should see an extraction movie that looks like the following video (within reason).
 
 [[https://github.com/dattalab/moseq2-docs/blob/master/media/videos/good_recording.gif]]
 
@@ -170,7 +169,7 @@ bash ./<base_dir>/extract_out.sh
 
 ## Aggregate Results and Generate `moseq2-index.yaml`
 <!---Really? we must consolidate all the extracted files into one directory or this is another thing that the GUI and the CLI are not connected-->
-Once all of your raw data recordings have been extracted and are good quality, to simply keeping track of all the training data, you should consolidate all the output files from extraction in a single folder called `aggregate_results/`. The command below recursively searches the current working directory for fully extracted recordings, copy the files contained within their respective `proc/` directories into a new folder `aggregate_results`. 
+Once all of your raw data recordings have been extracted and are of good quality, to simply keeping track of all the training data, you should consolidate all the output files from extraction in a single folder called `aggregate_results/`. The command below recursively searches the current working directory for fully extracted recordings, copy the files contained within their respective `proc/` directories into a new folder `aggregate_results`. 
 
 To aggregate your extraction results and generate the corresponding Index File, run the following command:
 ```sh
@@ -186,9 +185,9 @@ The copied files in the `aggregate_results/` will be named according to the vari
 
 ## Assign Groups
 ### Assign Groups in `moseq2-index.yaml`
-The session information in `metadata.json` are stored in `metadata` field in `moseq2-index.yaml` for each session, and a unique key (UUID) is given to each session. You can assign group labels to sessions for analyses comparing different cohorts or experimental conditions and the labels will also be stored in `moseq2-index.yaml`. 
+The session information in `metadata.json` is stored in `metadata` field in `moseq2-index.yaml` for each session, and a unique key (UUID) is given to each session. You can assign group labels to sessions for analyses comparing different cohorts or experimental conditions and the labels will also be stored in `moseq2-index.yaml`. 
  
-`moseq2-viz add-group` is used to specify groups for each session and the current working directory should the same as `aggregate_results`. For example, if you `aggregate_results` is a folder in base directory, then your current working directory should also be base directory.
+`moseq2-viz add-group` is used to specify groups for each session and the current working directory should be the same as `aggregate_results`. For example, if you `aggregate_results` is a folder in the base directory, then your current working directory should also be the base directory.
 
 In this command, `-k` flag is for specifying the keyword field in `metadata` to look into, `-v` flag is for specifying the value to look for, `-g` flag is for specifying the group name. You can find more instructions for the command by running `moseq2-viz add-group --help`.
 
@@ -202,7 +201,7 @@ moseq2-viz add-group -k SubjectName -v 000069 -v 000077 -v 000086 -g saline mose
 ```
 
 ### (Optional) Interactive Assign Group Tool
-You can use the interactive assign group tool in the [Main MoSeq Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/Main-MoSeq2-Notebook.ipynb) to assign groups to sessions. Before running the cell for the interactive tool, run the Setup/Restore cell to setup progress variables. 
+You can use the interactive assign group tool in the [Main MoSeq Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/Main-MoSeq2-Notebook.ipynb) to assign groups to sessions. Before running the cell for the interactive tool, run the Setup/Restore cell to set up progress variables. 
 
  The tool is intended for users to specify groups for the sessions interactively. The `group` field in the `moseq2-index.yaml` is used to store group labels, so the sessions can be grouped by experimental design for downstream analysis. Group labels in the `moseq2-index.yaml` can be used analyses comparing different cohorts or experimental conditions. Initially, all sessions are labeled "default" and the Group Setter tool below is used to assigning group labels to sessions. This step requires that all your sessions have a metadata.json file containing a session name.
 ![Specify Groups](https://github.com/dattalab/moseq2-app/blob/release/media/groupsetter.png)
@@ -243,7 +242,7 @@ And the corresponding scree plot:
 ***
 **Slurm**
 
-If you are running `train-pca`, the process can be fairly slow and you can train PCA parallelly with [Google Compute Engine using Slurm](https://cloudplatform.googleblog.com/2018/03/easy-HPC-clusters-on-GCP-with-Slurm.html). If you have a GCE Slurm cluster running (or Slurm locally), you can use `--cluster-type slurm` to train PCA with Slurm. You can find more infomration about the CLI options by running `moseq2-pca train-pca --help`. 
+If you are running `train-pca`, the process can be fairly slow and you can train PCA parallelly with [Google Compute Engine using Slurm](https://cloudplatform.googleblog.com/2018/03/easy-HPC-clusters-on-GCP-with-Slurm.html). If you have a GCE Slurm cluster running (or Slurm locally), you can use `--cluster-type slurm` to train PCA with Slurm. You can find more information about the CLI options by running `moseq2-pca train-pca --help`. 
 
 ```bash
 ssh $slurm_login_node # login to a slurm cluster
@@ -254,8 +253,7 @@ moseq2-pca train-pca -i aggregate_results/ -o _pca/ --cluster-type slurm -q shor
 ***
 
 ## Computing Principal Component Scores
-Applying the computed PCs onto the extracted data to output
-  dimensionality reduced data points that will be used to train the ARHMM in the following pipeline step.
+Applying the computed PCs onto the extracted data to output dimensionality reduced data points that will be used to train the ARHMM in the following pipeline step.
 Run the following command to apply the PC coefficients and compute the principal component scores.
 
 Upon completion, a `pca_scores.h5` file will be created in the same directory as the files generated from `train-pca`, for example `_pca`.
@@ -266,8 +264,7 @@ moseq2-pca apply-pca -i aggregate_results/ --config-file config.yaml
 ```
 
 ## Compute Model-free Syllable Changepoints
-Computing the distribution of block durations of the behaviors
-  as captured by the PC Scores. The Model-Free Changepoints is used to compare with your ARHMM model fits.
+Computing the distribution of block durations of the behaviors as captured by the PC Scores. The Model-Free Changepoints is used to compare with your ARHMM model fits.
 
 Computing the Model-Free Changepoints of your dataset requires both the `pca.h5` and `pca_scores.h5`. Run the following command to compute the Model-Free Changepoints captured by your Principal Components.
 
@@ -319,12 +316,12 @@ moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p --robust
 moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p --robust --separate-trans
 ```
 
-The most important free parameter is `kappa`, which corresponds to the model's prior probability distribution for outputted syllable durations. By default, kappa is set to the total number of frames in the dataset**. Increasing the value of kappa will increase the outputted syllable durations by the model, and vice versa. To find the best kappa value that matches the PC score changepoints, you can use `moseq2-model kappa-scan` to run models with a series of kappa values. You can find more infomration about the CLI options by running `moseq2-model kappa-scan --help`.
+The most important free parameter is `kappa`, which corresponds to the model's prior probability distribution for outputted syllable durations. By default, kappa is set to the total number of frames in the dataset**. Increasing the value of kappa will increase the outputted syllable durations by the model, and vice versa. To find the best kappa value that matches the PC score changepoints, you can use `moseq2-model kappa-scan` to run models with a series of kappa values. You can find more information about the CLI options by running `moseq2-model kappa-scan --help`.
 
 ***
 **`kappa-scan` Using Slurm**
 
-Currently, we support running `kappa-scan` using [Google Compute Engine using Slurm](https://cloudplatform.googleblog.com/2018/03/easy-HPC-clusters-on-GCP-with-Slurm.html). If you have a GCE Slurm cluster running (or Slurm locally), you can use `--cluster-type slurm` to generate a bash script to run a series of models with differnt kappa values. You can specify minimum kappa value using `--min-kappa` flag (eg. `--min-kappa 10000`), and maximum kappa value using `--max-kappa` flag (eg. '`--max-kappa 10000000`). The bash script will be generated in the specified model directory. **Before running the bash script, don't forget to activate the virtual environment MoSeq packages are.**
+Currently, we support running `kappa-scan` using [Google Compute Engine using Slurm](https://cloudplatform.googleblog.com/2018/03/easy-HPC-clusters-on-GCP-with-Slurm.html). If you have a GCE Slurm cluster running (or Slurm locally), you can use `--cluster-type slurm` to generate a bash script to run a series of models with different kappa values. You can specify minimum kappa value using `--min-kappa` flag (eg. `--min-kappa 10000`), and maximum kappa value using `--max-kappa` flag (eg. '`--max-kappa 10000000`). The bash script will be generated in the specified model directory. **Before running the bash script, don't forget to activate the virtual environment MoSeq packages are.**
 
 ```bash
 ssh $slurm_login_node # login to a slurm cluster
@@ -333,12 +330,12 @@ moseq2-model kappa-scan _pca/pca_scores.h5 model_dir --cluster-type slurm
 
 After the bash script is generated, run the following command to run the script:
 ```bash
-conda activate moseq2-app #activate virtual environment
+conda activate moseq2-app #activate the virtual environment
 bash ./model_dir/out.sh
 ```
 ***
 
-When all the models finish running, you can run `moseq2-viz get-best-model` to find the model that best fit the PC changepoints. 
+When all the models finish running, you can run `moseq2-viz get-best-model` to find the model that best fits the PC changepoints. 
 
 __Note that the model results have -5 prepended to the actual labels to account for the number of lags in the model.
  Thus, if you set `nlags` to `3` (the default value), and your data has 5 frames, you should see the following,__
@@ -353,7 +350,7 @@ print(results['labels'])
 
 ## Get Best Fit Model
 
-This command will save a plot `model_pca_changepoints.png/pdf` showing the comparative changepoint distribution curves between the trained model and the PCA scores changepoints. The command supports comparison with respect to two objectives: `duration` and `jsd`. `duration` finds the model where **the median syllable duration** best matches that of the principal components' changepoints. `jsd` finds the model where **the distribution of syllable durations** best match that of the principal components' changepoints.
+This command will save a plot `model_pca_changepoints.png/pdf` showing the comparative changepoint distribution curves between the trained model and the PCA scores changepoints. The command supports comparison concerning two objectives: `duration` and `jsd`. `duration` finds the model where **the median syllable duration** best matches that of the principal components' changepoints. `jsd` finds the model where **the distribution of syllable durations** best match that of the principal components' changepoints.
  
 If there are multiple models in the inputted folder, then the outputted figure will plot multiple **dashed** distribution curves representing distributions of unselected models and 2 __solid__ distribution curves that show the "Best"/chosen model and the principal compoments' changepoint durations.
   

@@ -9,7 +9,7 @@ moseq2-model --version
 moseq2-viz --version
 ```
 
-Each MoSeq project is contained within a base directory. To better organize the extraction, modeling and analysis results, you can copy the MoSeq notebooks to the base directory and navigate to the base directory using `cd`. At this stage, the base directory should contain **separate subfolders** for each depth recording session, as shown below:
+Each MoSeq project is contained within a base directory. To better organize the extraction, modeling, and analysis results, you can copy the MoSeq notebooks to the base directory and navigate to the base directory using `cd`. At this stage, the base directory should contain **separate subfolders** for each depth recording session, as shown below:
 
 ```
 .                   ** current working directory
@@ -57,7 +57,7 @@ Running the Main MoSeq Notebook on your data the first time, the Notebook will g
     └── └── metadata.json
 ```
 ### After running Interactive ROI Detection Tool
-**Running Interactive ROI Detection Tool in Main MoSeq Notebook is an optional step**. After running Interactive ROI Detection Tool, the notebook generates a `session_config.yaml` that is later used in the extraction step.
+**Running Interactive ROI Detection Tool in Main MoSeq Notebook is an optional step**. After running the Interactive ROI Detection Tool, the notebook generates a `session_config.yaml` that is later used in the extraction step.
 
 ```
 .                   ** current working directory
@@ -196,7 +196,7 @@ If you run the Main MoSeq Notebook to initialize or restore a `progress.yaml` fi
 
 
 ###  `config.yaml` File
-The notebook generates a `config.yaml` that holds all configurable parameters for all steps in the MoSeq pipeline, such as extraction parameters and PCA parameters. The file is initialized with default values we empirically found work best for C57BL/6. <!---I don't know if this part is correct-->
+The notebook generates a `config.yaml` that holds all configurable parameters for all steps in the MoSeq pipeline, such as extraction parameters and PCA parameters. The file is initialized with default values we empirically found to work best for C57BL/6. <!---I don't know if this part is correct-->
 
 Parameters will be added to this file as you progress through the notebook. The config file can be used to run an identical pipeline in future analyses. 
 

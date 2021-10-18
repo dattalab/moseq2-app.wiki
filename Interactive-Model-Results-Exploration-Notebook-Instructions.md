@@ -18,7 +18,7 @@ To run this notebook, you need the following files in your data directory:
 - `_pca/` (PCA-related data generated from the PCA section)
 - `aggregate_results/` (aggregated session data)
 
-To better organize the extraction, modeling and analysis results, you can copy the MoSeq notebooks to the base directory and navigate to the base directory using `cd`.
+To better organize the extraction, modeling, and analysis results, you can copy the MoSeq notebooks to the base directory and navigate to the base directory using `cd`.
 
 At this stage, the base directory should contain the necessary files above, as shown below:
 ```
@@ -42,7 +42,7 @@ Compute Syllable Statistics section produce 2 dataframes: `scalar_df` and `mean_
 `scalar_df` is a vertically stacked dataframe of scalar values measured during the extraction step, aligned with the model_labels and timestamps. The shape would be (sum_of_session_frames, 31). To view all the measured scalars, print(scalar_df.columns)
 This dataframe can be used to plot the scalar feature values for any session over time.
 
-`mean_df` is a dataframe of the average syllable-scalar values for all the features included in `scalar_df` grouped by the resorted syllable labels, model groups and uuids.
+`mean_df` is a dataframe of the average syllable-scalar values for all the features included in `scalar_df` grouped by the resorted syllable labels, model groups, and uuids.
 This dataframe will be used to plot mean syllable statistics and perform hypothesis testing.
  
 # Interactive Syllable Labelling

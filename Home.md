@@ -8,7 +8,7 @@
 
 
 <!---We need a better summary than this-->
-Welcome MoSeq2 Wiki!
+Welcome to MoSeq2 Wiki!
 
 This wiki contains documentation for how to set up hardware, how to acquire data, and how to install and run the full MoSeq2 pipeline.  Note that the documentation reflects the latest release versions of the codebase.
 
