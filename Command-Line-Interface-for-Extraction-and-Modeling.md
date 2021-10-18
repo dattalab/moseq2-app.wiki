@@ -108,8 +108,7 @@ To extract data, pass path to any `depth.dat` file in a session subfolder and sp
 moseq2-extract extract ./<base_dir>/session_1/depth.dat --config-file ./<base_dir>/config.yaml 
 ```
 
-The command automatically selects an ROI and extract data to the `proc` folder where `depth.dat` is located. When the extraction is completedls
-c, the results are stored in `proc/results.h5`, 
+The command automatically selects an ROI and extract data to the `proc` folder where `depth.dat` is located. When the extraction is completed, the results are stored in `proc/results.h5`, 
 and a movie of the extraction is stored in `proc/results.mp4`.  
 
 When the extraction completes, your recording folder should look like this,
@@ -154,7 +153,7 @@ moseq2-extract batch-extract <base_dir> --config-file ./<base_dir>/config.yaml
 ***
 **Slurm**
 
-If you are running `batch-extract`, the sessions will be extracted sequentially and the process can be fairly slow. You can extract the sessions parallelly with [Google Compute Engine using Slurm](https://cloudplatform.googleblog.com/2018/03/easy-HPC-clusters-on-GCP-with-Slurm.html). If you have a GCE Slurm cluster running (or Slurm locally), you can use `--cluster-type slurm` to generate a bash script to run an extraction job for each session. **Before running the bash script, don't forget to activate the virtual environment MoSeq packages are.** You can find more infomration about the CLI options by running `moseq2-extract batch-extract --help`.
+If you are running `batch-extract`, the sessions will be extracted sequentially and the process can be fairly slow. You can extract the sessions parallelly with [Google Compute Engine using Slurm](https://cloudplatform.googleblog.com/2018/03/easy-HPC-clusters-on-GCP-with-Slurm.html). If you have a GCE Slurm cluster running (or Slurm locally), you can use `--cluster-type slurm` to generate a bash script to run an extraction job for each session. **Before running the bash script, don't forget to activate the virtual environment MoSeq packages are.** You can find more information about the CLI options by running `moseq2-extract batch-extract --help`.
 
 ```bash
 ssh $slurm_login_node # login to a slurm cluster
@@ -189,7 +188,7 @@ The copied files in the `aggregate_results/` will be named according to the vari
 ### Assign Groups in `moseq2-index.yaml`
 The session information in `metadata.json` are stored in `metadata` field in `moseq2-index.yaml` for each session, and a unique key (UUID) is given to each session. You can assign group labels to sessions for analyses comparing different cohorts or experimental conditions and the labels will also be stored in `moseq2-index.yaml`. 
  
-`moseq2-viz add-group` is used to specify groups for each session and current working directory should the same as `aggregate_results`. For example, if you `aggregate_results` is a folder in base directory, then your current working directory should also be base directory.
+`moseq2-viz add-group` is used to specify groups for each session and the current working directory should the same as `aggregate_results`. For example, if you `aggregate_results` is a folder in base directory, then your current working directory should also be base directory.
 
 In this command, `-k` flag is for specifying the keyword field in `metadata` to look into, `-v` flag is for specifying the value to look for, `-g` flag is for specifying the group name. You can find more instructions for the command by running `moseq2-viz add-group --help`.
 
@@ -207,7 +206,8 @@ You can use the interactive assign group tool in the [Main MoSeq Notebook](https
 
  The tool is intended for users to specify groups for the sessions interactively. The `group` field in the `moseq2-index.yaml` is used to store group labels, so the sessions can be grouped by experimental design for downstream analysis. Group labels in the `moseq2-index.yaml` can be used analyses comparing different cohorts or experimental conditions. Initially, all sessions are labeled "default" and the Group Setter tool below is used to assigning group labels to sessions. This step requires that all your sessions have a metadata.json file containing a session name.
 ![Specify Groups](https://github.com/dattalab/moseq2-app/blob/release/media/groupsetter.png)
-Usage:
+
+Instructions:
 - Run the following cell to launch the Group Setter tool.
 - Click on a column name to sort the table by values in the column.
 - Click the filter button to filter the values in a column.
@@ -323,6 +323,7 @@ The most important free parameter is `kappa`, which corresponds to the model's p
 
 ***
 **`kappa-scan` Using Slurm**
+
 Currently, we support running `kappa-scan` using [Google Compute Engine using Slurm](https://cloudplatform.googleblog.com/2018/03/easy-HPC-clusters-on-GCP-with-Slurm.html). If you have a GCE Slurm cluster running (or Slurm locally), you can use `--cluster-type slurm` to generate a bash script to run a series of models with differnt kappa values. You can specify minimum kappa value using `--min-kappa` flag (eg. `--min-kappa 10000`), and maximum kappa value using `--max-kappa` flag (eg. '`--max-kappa 10000000`). The bash script will be generated in the specified model directory. **Before running the bash script, don't forget to activate the virtual environment MoSeq packages are.**
 
 ```bash
