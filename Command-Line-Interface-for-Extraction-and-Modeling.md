@@ -289,16 +289,28 @@ MoSeq uses ARHMM on PC scores from the previous step to generate syllables.
 You can fit different variations of ARHMMs to your input data using `moseq2-model` and you can access information about the CLI flags associate with the command by running `moseq2-model learn-model --help`.
 
 Below are examples of how to use each of the listed parameters above to train the different model types. The command specifies the input being `_pca/pca_scores.h5` and the output model is `model_dir/my_model.p`. `--num-iter` specifies the number of times to resample the model, and the default number is 100. 100 iterations are good enough to explore the model parameters but we recommend setting `--num-iter` to 1000 to get a more accurate model once decided on a set of parameters.
+***
+**Non-Robust VS Robust**
 
-<!---Should we talk a bit about different types of models?-->
+In non-robust models, the noise in autoregressive is z-distributed, whereas in rousts models, the noise is t-distributed. Non-robust models generate fewer syllables than robust models.
 
-1. Non-Robust Single Transition Graph ARHMM
+**Single Transition VS Separate Group Transition**
+
+Single transition means all groups will have one transition matrix and separate group transition means different groups will have different transition matrices. If the size of the data is small, we don't recommend modeling your data with separate group transition.
+
+Notes:
+
+To attain accurate results, we recommend training at least 100 models, each with at least 1000 iterations by setting `--num-iter 1000`. After all the models are trained, `moseq2-viz get-best-model` can find the best model that matches the PC changepoints.
+***
+
+1. Non-Robust (z-distributed) Single Transition Graph ARHMM
+The noise in autoregressive is Gaussian and all groups are modelled with one single transition matrix.
 ```bash
 # assuming you are in the same directory as _pca
-moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p
+moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p 
 ```
 
-2. Non-Robust Separate Group Transition Graph ARHMM
+2. Non-Robust (z-distributed) Separate Group Transition Graph ARHMM
 ```bash
 # assuming you are in the same directory as _pca
 moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p --separate-trans
