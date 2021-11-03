@@ -39,11 +39,17 @@ At this stage, the base directory should contain the necessary files above, as s
 # Compute Syllable Statistics
 Compute Syllable Statistics section produce 2 dataframes: `scalar_df` and `mean_df`.
 
+## `scalar_df`
 `scalar_df` is a vertically stacked dataframe of scalar values measured during the extraction step, aligned with the model_labels and timestamps. The shape would be (sum_of_session_frames, 31). To view all the measured scalars, print(scalar_df.columns)
 This dataframe can be used to plot the scalar feature values for any session over time.
 
-`mean_df` is a dataframe of the average syllable-scalar values for all the features included in `scalar_df` grouped by the resorted syllable labels, model groups, and uuids.
-This dataframe will be used to plot mean syllable statistics and perform hypothesis testing.
+**Notes:** The units for `area_mm`,`area_px` are square mm and square px respectively. For `velocity_2d_mm`, `velocity_2d_px`, `velocity_3d_mm` and `velocity_3d_px`, the values represent the difference between consecutive frames. Therefore, to attain velocity, the values in the dataframe need to multiply by the frame rate (eg. 30fps). 
+
+## `mean_df`
+`mean_df` is a dataframe of the average syllable-scalar values for all the features included in `scalar_df` grouped by the resorted syllable labels, model groups, and uuids. This dataframe will be used to plot mean syllable statistics and perform hypothesis testing. 
+
+**Notes:** In `compute_behavioral_statistics` function, `count` parameter can be either `'usage'` or `'frames'`. `'usage'` indicates that the syllables are computed by run length encoding (RLE) and`'frames'` means syllables are counted by the number of frames.
+ For example, for `00000 11110 11111`, when `count = 'usage'`, syllable 0 will be 0.5 and syllable 1 will be 0.5 because RLE for the sequence would be `0101`. When `count = 'frames'`, syllable 0 will be 0.4 and syllable 1 will be 0.6. 
  
 # Interactive Syllable Labelling
 Interactive Syllable Labelling is for assigning behavioral labels and short descriptions to syllables by observing the crowd movies and the Syllable Info table.
@@ -67,7 +73,7 @@ Interactive Syllable Statistics Graphing is for plotting different syllable stat
     - If you select `Difference` from the `Sorting` dropdown menu, the syllables will be sorted by the value difference between two groups and additional menus will appear for statistical testing to test whether the differences between groups are significant.  
     - If you select `group` from `Grouping`, the mean of all the sessions within each group will be plotted in the graph.
     - If you select `SessionName` or `SubjectName`, you can select multiple sessions/subjects in the `Sessions` menu by holding down the [Ctrl]/[Command]/[Shift] key. you can click on the legend items to selectively hide the corresponding data points.
-    - If you have label the syllables, you can use specify the syllables you want to plot in the `Syllable to Display` field, such as "run", "walk" etc. The text input is not case-sensitive.
+    - If you have labelled the syllables, you can use specify the syllables you want to plot in the `Syllable to Display` field, such as "run", "walk" etc. The text input is not case-sensitive.
 - Select a threshold criterion from the "Threshold By" dropdown menu. Use the Thresholding Slider to include syllables with statistics within a specific value range.
 - Hover over the circle data points to display a pop-up window with additional syllable metadata.
 
