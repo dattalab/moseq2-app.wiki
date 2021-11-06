@@ -9,24 +9,37 @@ sudo apt install unzip
 ### Small Dataset
 The small dataset contains 20 sessions of depth videos. In 10 sessions, the mice are injected with amphetamine and in the other 10 sessions, the mice are injected with saline. 
 
-You can download the small dataset using [this download script](https://github.com/dattalab/moseq2-app/blob/release/scripts/download_small_dataset.sh). This script is also available in the `scripts` folder in the `moseq2-app` folder when you clone the repository. Put the script in your desired location where you want to store the test data. In your Terminal, run:
+You can download the small dataset using [this download script](https://github.com/dattalab/moseq2-app/blob/release/scripts/download_small_dataset.sh). This script is also available in the `scripts` folder in the `moseq2-app` folder when you clone the repository. Put the script in your desired location where you want to store the test data. In your Terminal, navigate to the directory where you want to keep the test data using `cd` (eg. `cd ./Desktop`). Then run:
 ```bash
-./download_small_dataset.sh
+<directory that has moseq2-app>/moseq2-app/scripts/download_small_dataset.sh
 ```
+If `moseq2-app` is in the same directory as the one you want to keep the test data (eg. Desktop), after running `cd Desktop`, run the following command to download the data: 
+```bash
+./moseq2-app/scripts/download_small_dataset.sh
+```
+
 ### Full Dataset
 The full dataset contains 48 sessions of depth videos. In 24 sessions, the mice are injected with amphetamine and in the other 24 sessions, the mice are injected with saline. 
 
-You can download the full dataset using [this download script](https://github.com/dattalab/moseq2-app/blob/release/scripts/download_full_dataset.sh). This script is also available in the `scripts` folder in the `moseq2-app` folder when you clone the repository. Put the script in your desired location where you want to store the test data. In your Terminal, run:
+You can download the full dataset using [this download script](https://github.com/dattalab/moseq2-app/blob/release/scripts/download_full_dataset.sh). This script is also available in the `scripts` folder in the `moseq2-app` folder when you clone the repository. Put the script in your desired location where you want to store the test data. In your Terminal, navigate to the directory where you want to keep the test data using `cd` (eg. `cd ./Desktop`). Then run:
 ```bash
-./download_full_dataset.sh
+<directory that has moseq2-app>/moseq2-app/scripts/download_full_dataset.sh
+```
+If `moseq2-app` is in the same directory as the one you want to keep the test data (eg. Desktop), after running `cd Desktop`, run the following command to download the data: 
+```bash
+./moseq2-app/scripts/download_full_dataset.sh
 ```
 
 ### Extracted Full Dataset
 The extracted full dataset contains the same 48 sessions as the full dataset. Processing depth videos, extract the regions of interest, and running the model could be resource-intensive and time-consuming so this dataset contains pre-extracted and pre-computed models for users to explore the interactive results widgets.
 
-You can download the extracted full dataset using [this download script](https://github.com/dattalab/moseq2-app/blob/release/scripts/download_extracted_full_dataset.sh). This script is also available in the `scripts` folder in the `moseq2-app` folder when you clone the repository. Put the script in your desired location where you want to store the test data. In your Terminal, run:
+You can download the extracted full dataset using [this download script](https://github.com/dattalab/moseq2-app/blob/release/scripts/download_extracted_full_dataset.sh). This script is also available in the `scripts` folder in the `moseq2-app` folder when you clone the repository. Put the script in your desired location where you want to store the test data. In your Terminal, navigate to the directory where you want to keep the test data using `cd` (eg. `cd ./Desktop`). Then run:
 ```bash
-./download_extracted_full_dataset.sh
+<directory that has moseq2-app>/moseq2-app/scripts/download_extracted_full_dataset.sh
+```
+If `moseq2-app` is in the same directory as the one you want to keep the test data (eg. Desktop), after running `cd Desktop`, run the following command to download the data:  
+```bash
+./moseq2-app/scripts/download_extracted_full_dataset.sh
 ```
 
 ## Good Extraction and Bad Extraction Example Sessions
