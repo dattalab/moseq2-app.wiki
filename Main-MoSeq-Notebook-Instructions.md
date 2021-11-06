@@ -50,6 +50,8 @@ __Note: if your data was acquired using an Azure Kinect, you will not have `dept
     
 ```
 
+To run the notebooks, in Terminal, navigate to the directory with the notebooks, run `jpyter notebook` to start the Jupyter server. You can read more about how to run code in Juypter Notebooks in [the official documentation](https://jupyter-notebook.readthedocs.io/en/stable/examples/Notebook/Running%20Code.html).
+
 During project setup, the notebook generates or restores variables from `progress.yaml` and `config.yaml`, and downloads the pre-trained flip classifier model file for extraction if the file doesn't exist yet. You can read more about directory structures and the yaml files [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline).
 
 # Raw Data Extraction
