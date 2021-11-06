@@ -51,7 +51,7 @@ If `which gcc-7` and `which g++-7` is found, you should see something similar to
 export CC="$(which gcc-7)"
 export CXX="$(which g++-7)"
 ```
-The two `export` commands have no outputs. If you like to see if the environment variables are correctly set, run and you should see the same paths as `which gcc-7` and `which g++-7`:
+The two `export` commands have no outputs. If you like to see if the environment variables are correctly set, run the following commands and you should see the same paths as `which gcc-7` and `which g++-7`:
 ```
 echo $CC
 echo $CXX
