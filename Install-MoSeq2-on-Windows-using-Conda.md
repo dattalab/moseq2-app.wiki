@@ -1,6 +1,5 @@
 This step-by-step guide walks you through installing MoSeq using conda. To install MoSeq, you need to have `curl`, `gcc-7`, `g++-7`, `git` and `Miniconda/Anaconda` installed on your machine. We recommend enabling Windows Subsystem for Linux (WSL) with the Ubuntu distribution.
 
-
 ## Step 1: Install WSL
 WSL with the Ubuntu distribution allows you to use Linux within the Windows
 operating system. To install WSL, follow the steps below.
@@ -8,7 +7,6 @@ operating system. To install WSL, follow the steps below.
  2. Download and install the Ubuntu distribution from the [Microsoft Store](https://www.microsoft.com/en-us/p/ubuntu/9nblggh4msv6?activetab=pivot:overviewtab). This step is included in the official instructions. 
 
 ## **Go to your WSL Ubuntu kernel (Ubuntu Terminal) to complete the following steps.**
-
 
 ## Step 2: Check if `curl` is installed
 To check if you have `curl` in your environment, run:
@@ -20,20 +18,40 @@ curl
 curl: try 'curl --help' or 'curl --manual' for more information
 ```
 
-**If the command is not found**, you can run the following to install the curl package:
+**If the command is not found**,  there will be a message that says `curl not found`, you can run the following to install the curl package:
 ```bash
 sudo apt update
 sudo apt upgrade
 sudo apt install curl
 ```
 
-## Step 3: Check if `gcc-7` and `g++-7` are installed and set necessary environment variables
+## Step 3: Check if `git` is installed
+To check if you have `git` in your environment, run:
+```bash
+which git
+```
+**If the command is not found**, there will be a message that says `git: command not found`, please visit the [official documentation](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git/) to install git.
+
+## Step 4: Check if Anaconda/Miniconda is installed
+To check if you have conda installed in your environment, run:
+```bash
+conda info
+```
+**If the command is not found**, there will be a message that says `conda: command not found`, run the following to install Miniconda:
+```bash
+curl -L https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh -o "$HOME/miniconda3_latest.sh"
+chmod +x $HOME/miniconda3_latest.sh
+$HOME/miniconda3_latest.sh
+```
+We recommend that you say **yes** when the installation prompt asks if you want to initialize Miniconda3. Or you can manually initialize conda by running `conda init`. **Restart your Terminal for the changes to be effective. **
+
+## Step 5: Check if `gcc-7` and `g++-7` are installed and set necessary environment variables
 To check if you have the correct version of `gcc-7` and `g++-7`, run:
 ```bash
 which gcc-7
 which g++-7
 ```
-**If either command is not found**, you can run the following to install `gcc-7` and `g++-7`:
+**If either command is not found**, there will be a message that says `gcc-7/g++-7 not found`, you can run the following to install `gcc-7` and `g++-7`:
 ```bash
 sudo apt-get update
 sudo apt-get upgrade
@@ -46,25 +64,11 @@ If `which gcc-7` and `which g++-7` is found, you should see something similar to
 export CC="$(which gcc-7)"
 export CXX="$(which g++-7)"
 ```
-## Step 4: Check if `git` is installed
-To check if you have `git` in your environment, run:
-```bash
-which git
+The two `export` commands have no outputs. If you like to see if the environment variables are correctly set, run the following commands and you should see the same paths as `which gcc-7` and `which g++-7`:
 ```
-**If the command is not found**, please visit the [official documentation](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git/) to install git.
-
-## Step 5: Check if Anaconda/Miniconda is installed
-To check if you have conda installed in your environment, run:
-```bash
-conda info
+echo $CC
+echo $CXX
 ```
-**If the command is not found**, run the following to install Miniconda:
-```bash
-curl -L https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh -o "$HOME/miniconda3_latest.sh"
-chmod +x $HOME/miniconda3_latest.sh  # turn script into excutable
-$HOME/miniconda3_latest.sh
-```
-We recommend that you say **yes** when the installation prompt asks if you want to initialize Miniconda3 by running `conda init`.
 
 ## Step 6: Clone (Download) the `moseq2-app` repository
 To clone (download) `moseq2-app` repository and navigate to the directory, run
@@ -72,7 +76,7 @@ To clone (download) `moseq2-app` repository and navigate to the directory, run
 git clone -b release https://github.com/dattalab/moseq2-app.git
 cd moseq2-app
 ```
-<!---Private repository notes, only relevant before public release-->
+
 **GitHub Authentication Notes:** `moseq2-app` is a private repository so you will be prompted to input your username and password running the code block above. If you don't have 2-Factor Authentication(2FA), you should input your GitHub username and log-in password. If you have 2FA enabled, please follow the [official documentation](https://docs.github.com/en/github/authenticating-to-github/securing-your-account-with-two-factor-authentication-2fa/accessing-github-using-two-factor-authentication#using-two-factor-authentication-with-the-command-line) to generate a personal token as your password, and input the token whenever you are prompted to input your password. 
 
 _Don't know if you have 2FA enabled? If you get a message that says `fatal: Authentication failed for 'https://github.com/dattalab/moseq2-app/` after inputting your GitHub password and your login password, you should check out the [personal token documentation](https://docs.github.com/en/github/authenticating-to-github/securing-your-account-with-two-factor-authentication-2fa/accessing-github-using-two-factor-authentication#using-two-factor-authentication-with-the-command-line).)_
