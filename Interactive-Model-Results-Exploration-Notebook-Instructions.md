@@ -34,6 +34,8 @@ At this stage, the base directory should contain the necessary files above, as s
     └── aggregate_results/
 
 ```
+To run the notebooks, in Terminal, navigate to the directory with the notebooks, run `jpyter notebook` to start the Jupyter server. You can read more about how to run code in Juypter Notebooks in [the official documentation](https://jupyter-notebook.readthedocs.io/en/stable/examples/Notebook/Running%20Code.html).
+
 **Note: this notebook uses `progress.yaml` to keep track of all the necessary paths.** Please ensure you run the `Load Progress` cell before running any analysis modules. If the PCA and modeling steps are done uing the Command Line Interface, set `init = True` and `overwrite = True` in `progress_paths = restore_progress_vars(progress_file=progress_filepath, init = False, overwrite = False)`.
 
 # Compute Syllable Statistics
