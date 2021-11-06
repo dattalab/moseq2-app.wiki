@@ -19,7 +19,7 @@ To check if you have `git` in your environment, run:
 ```bash
 which git
 ```
-**If the command is not found**, please visit the [official documentation](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git/) to install git.
+**If the command is not found**, there will be a message that says `git: command not found`, please visit the [official documentation](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git/) to install git.
 
 ## Step 3: Check if Anaconda/Miniconda is installed
 To check if you have conda installed in your environment, run:
@@ -29,10 +29,10 @@ conda info
 **If the command is not found**, there will be a message that says `conda: command not found`, run the following to install Miniconda:
 ```bash
 curl -L https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh -o "$HOME/miniconda3_latest.sh"
-chmod +x $HOME/miniconda3_latest.sh  # turn script into excutable
+chmod +x $HOME/miniconda3_latest.sh
 $HOME/miniconda3_latest.sh
 ```
-We recommend that you say **yes** when the installation prompt asks if you want to initialize Miniconda3. Or you can manually initialize conda by running `conda init`. Restart your Terminal for the changes to be effective. 
+We recommend that you say **yes** when the installation prompt asks if you want to initialize Miniconda3. Or you can manually initialize conda by running `conda init`. **Restart your Terminal for the changes to be effective. **
 
 ## Step 4: Check if `gcc` and `g++` are installed
 To check if you have `gcc` and `g++`, run:
@@ -40,7 +40,7 @@ To check if you have `gcc` and `g++`, run:
 which gcc
 which g++
 ```
-<!---should say something about other gcc versions because on mac, gcc is already sufficient-->
+
 **If either command is not found**, there will be a message that says `gcc/g++ not found`, you can run the following to install `gcc` and `g++`:
 ```bash
 sudo apt-get update
@@ -50,13 +50,12 @@ sudo apt update
 sudo apt install g++ -y
 ```
 
-<!---Tell users to set the environment variable just in case-->
 If `which gcc` and `which g++` is found, you should see something similar to `/usr/local/bin/gcc` and `/usr/local/bin/g++`. Run the following command to set the environment variables:
 ```bash
 export CC="$(which gcc)"
 export CXX="$(which g++)"
 ```
-The two `export` commands have no outputs. If you like to see if the environment variables are correctly set, run and you should see the same paths as `which gcc` and `which g++`:
+The two `export` commands have no outputs. If you like to see if the environment variables are correctly set, run the following command and you should see the same paths as `which gcc` and `which g++`:
 ```
 echo $CC
 echo $CXX
@@ -84,13 +83,13 @@ If `which gcc-7` and `which g++-7` is found, you should see something similar to
 export CC="$(which gcc-7)"
 export CXX="$(which g++-7)"
 ```
-The two `export` commands have no outputs. If you like to see if the environment variables are correctly set, run and you should see the same paths as `which gcc-7` and `which g++-7`:
+The two `export` commands have no outputs. If you like to see if the environment variables are correctly set, run the following commands and you should see the same paths as `which gcc-7` and `which g++-7`:
 ```
 echo $CC
 echo $CXX
 ```
 
-**Note: In some environments, having only `gcc` and `g++` is sufficient but we recommend that you install `gcc-7` and `g++-7` to ensure a reliable installation. If you can't get `gcc-7` and `g++-7` on your environment, please ensure you run the following command in the last step to set the environment variables:**
+**Note: In some environments, having only `gcc` and `g++` is sufficient but we recommend that you install `gcc-7` and `g++-7` to ensure a reliable installation. If you can't get `gcc-7` and `g++-7` on your environment, please ensure you run the following commands in the last step to set the environment variables:**
 ```bash
 export CC="$(which gcc)"
 export CXX="$(which g++)"
