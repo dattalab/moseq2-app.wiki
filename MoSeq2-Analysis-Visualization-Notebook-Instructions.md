@@ -69,6 +69,13 @@ If there is no `sklearn.preprocessing` object passed into the function, the unsc
 If an `sklearn.preprocessing` object such as `MinMaxScaler()`, the data will be scaled within a session, as shown below.
 ![fingerprint scaled minmax](https://github.com/dattalab/moseq2-app/blob/release/media/fingerprint_scaled_minmax.png)
 
+## Linear Classifiers 
+MoSeq syllables and MoSeq kinematic scalar values can be used to train linear classifiers to predict experimental groups. The linear classifier uses data from the summary dataframe in the fingerprint plot. If `n_bins` is set to `None`, the number of bins for the scalars matches the number of syllables, so that the scalar linear classifier and the MoSeq syllable classifier have compatible feature lengths. The `classifier_fingerprint` outputs a dictionary that stores results from the linear classifier. 
+
+`y_true` and `y_pred` are the true labels and the predicted labels in the test data in cross validation. `coefs` is the coefficients of the features in the linear classifier. `accuracy` keeps track of the prediction accuracy in test data. To better compare the results, we also train the classifier on shuffled data. `shuff_y_true` and `shuff_y_pred` are the true labels and the predicted labels in the test data in the shuffled data. `shuff_coefs` is the coefficients of the features in the linear classifier trained on shuffled data. `shuff_accuracy` keeps track of the prediction accuracy in test data for the shuffled data.
+
+The normalized confusion matrices and the model coefficients can be visualized as below. From the coefficient plot, you can see how the features contribute to the linear classifier.
+
 # Interactive Syllable Labelling
 Interactive Syllable Labelling is for assigning behavioral labels and short descriptions to syllables by observing the crowd movies and the Syllable Info table.
 
