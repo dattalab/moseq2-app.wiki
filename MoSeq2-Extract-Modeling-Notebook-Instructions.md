@@ -9,6 +9,13 @@ moseq2-pca --version
 moseq2-model --version
 moseq2-viz --version
 ```
+The version number should be:
+```
+moseq2-extract == 1.0.0
+moseq2-pca == 1.0.0
+moseq2-model == 1.0.0
+moseq2-viz == 1.0.0
+```
 
 ## Files and Directory Structure
 ### Currently Supported Depth File Extensions

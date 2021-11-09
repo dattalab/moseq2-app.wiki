@@ -2,12 +2,19 @@
 Besides the Juypter notebooks, MoSeq also offers a series of Command Line Interface (CLI) tools. You can access a short description of the tool by running `moseq2-extract --help`, `moseq2-pca --help`, `moseq2-model --help`, and `moseq2-model --help` in the Terminal. You can use `--help` to access the available options for a specific command, eg. `moseq2-extract extract --help`.
 
 # Project Setup
-To run the analysis pipeline, please make sure you are in an environment with all the MoSeq modules installed. If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. You can verify that all MoSeq modules by running
+To run the analysis pipeline, please make sure you are in an environment with all the MoSeq modules installed. If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your Docker is up and running and you should see `moseq` next to your terminal prompt. You can verify that all MoSeq modules by running
 ```bash
 moseq2-extract --version
 moseq2-pca --version
 moseq2-model --version
 moseq2-viz --version
+```
+The version number should be:
+```
+moseq2-extract == 1.0.0
+moseq2-pca == 1.0.0
+moseq2-model == 1.0.0
+moseq2-viz == 1.0.0
 ```
 
 ## Currently Supported Depth File Extensions

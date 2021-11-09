@@ -12,6 +12,14 @@ moseq2-pca --version
 moseq2-model --version
 moseq2-viz --version
 ```
+The version number should be:
+```
+moseq2-extract == 1.0.0
+moseq2-pca == 1.0.0
+moseq2-model == 1.0.0
+moseq2-viz == 1.0.0
+```
+
 ## Directory Structure
 **Note: if you are modeling more than one experimental group, you should first assign group labels in the `moseq2-index.yaml` file before creating any visualizations. You can find more information on using CLI to assign group labels [here](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#assign-groups-in-moseq2-indexyaml).**
 
