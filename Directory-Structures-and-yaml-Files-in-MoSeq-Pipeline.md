@@ -1,7 +1,7 @@
 
 ## Directory Structures
 ### Project setup
-To run the analysis pipeline, please make sure you are in an environment with all the MoSeq modules installed. If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. You can verify that all MoSeq modules by running
+To run the analysis pipeline, please make sure you are in an environment with all the MoSeq modules installed.  If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your Docker is up and running, and you should see `moseq` next to your terminal prompt. You can verify that all MoSeq modules by running
 ```bash
 moseq2-extract --version
 moseq2-pca --version
@@ -153,7 +153,7 @@ Results from the PCA step will be stored in the newly generated directory  `_pca
 
 ```
 ### After computing model-free changepoints
-**Computing model-free changepoints is an optional step**. After computing model-free changepoints, `changepoints_dist.png` will be added to `_pca`.
+**Computing model-free changepoints is an optional step** if you don't plan to use it as a reference to find the model that best matches the changepoints. After computing model-free changepoints, `changepoints_dist.png` will be added to `_pca`.
 ```
 .                   ** current working directory
 └── <base_dir>/.
@@ -192,7 +192,7 @@ Trained model(s) will be stored in the newly generated directory `modeling_sessi
 
 This notebook generates a `progress.yaml` file that stores the file paths to data generated from this notebook, including extraction data files, PC scores of the extractions, and model results.
 
-If your notebook kernel is shut down, you can load the progress file to 'restore' your progress. The progress file does **not** track MoSeq pipeline operations that were executed outside this notebook (for example, if you were to run PCA using the command line interface). If necessary, you can manually modify the paths in the progress file or the corresponding `progress_paths` dictionary to access the output of these external operations.
+If your notebook kernel is shut down, you can load the progress file to 'restore' your progress. The progress file may **not** correctly track MoSeq pipeline operations that were executed outside this notebook (for example, if you were to run PCA using the command line interface). If necessary, you can manually modify the paths in the progress file or the corresponding `progress_paths` dictionary to access the output of these external operations.
 
 We recommend running the notebooks from the folder where your data is located so the results are better organized. In that case, you can specify the `base_dir` as `./` (or the current folder). 
 
