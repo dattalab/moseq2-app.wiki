@@ -73,7 +73,10 @@ Use this interactive tool to optimize the extraction parameters before extractin
 - Run the ROI Detection Tool cell to launch the tool.
 - Click on a session from `Session Select` to load the session for interactive ROI detection.
 - Drag the slider or change the number on the right of the slider to change the parameters. Click away from the slider such that the handle change from blue to white to set the parameters.
-- Use the `Current Frame` slider to change the displayed preview session frame in the bottom 2 plots.
+- Use the `Depth Range` slider to change the range of the approximate depth of the bottom of the bucket.
+- Use the `Dilate Iters` slider to change the number dilation iterations to increase bucket floor size.
+- - Use the `Current Frame` slider to change the displayed preview session frame in the bottom 2 plots.
+- Use the `Mouse Height Range to Include` to change the range of the approximate height of the mouse.
 - Use the `Frame Range to Extract` slider to select the range of frames to include in the preview video segment. Click `Extract Example` to extract the selected frames and display the preview video.
 - **If the parameters for the session's ROI are acceptable, the dot next to the session name will turn green, indicating that the session is ready for extraction**. If the parameters for ROI haven't been examined or are not acceptable, the dot next to the session name will be red.
 - Click `Save ROI` if you want to save the current parameters and mark the session as passing, ignoring the warning.
