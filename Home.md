@@ -47,12 +47,12 @@ Updated 08/20/2021.
 - [Submit a Bug Report](https://github.com/dattalab/moseq2-app/issues/new/choose)
 
 
-# Latest versions <!---Needs updating-->
- - `moseq2-extract==0.7.0`
- - `moseq2-pca==0.4.0`
- - `moseq2-model==0.5.0`
- - `moseq2-viz==0.5.0`
- - `moseq2-app==0.2.1`
+# Latest versions
+ - `moseq2-extract==1.0.1beta`
+ - `moseq2-pca==1.0.1beta`
+ - `moseq2-model==1.0.0beta`
+ - `moseq2-viz==1.0.1beta`
+ - `moseq2-app==1.0.1beta`
 
 
 
