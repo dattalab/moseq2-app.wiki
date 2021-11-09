@@ -1,14 +1,6 @@
 
 # Analysis FAQ
 
-**Q: My session was flagged as corrupted, what do I do next?**  
-<img src="https://drive.google.com/uc?export=view&id=12g7AIq5jD0QdWE8_7jVTewlS9Q1fIrsb">  
-*A: Check the position heatmap for that session to check if the ROI was captured correctly. An example of the kind of irregularity that could cause a session to be flagged is shown below:*  
-<img src="https://drive.google.com/uc?export=view&id=1EtM_DzOj4DOc6JzfqRHaM3koaIswMkre">  
-Once you have identified the outlier session, you can choose to diagnose the ROI using the interactive ROI tool, and update the extraction parameters to properly re-extract the session. If that fails again, then you may need to discard the corrupted session.
-
-***
-
 **Q: My ROI is not being detected at all, what parameters do I change to fix this?**   
 *A: Edit the following configuration parameters to control how the ROI is being computed:*
  - Set the `camera_type` to `'manual'`.
