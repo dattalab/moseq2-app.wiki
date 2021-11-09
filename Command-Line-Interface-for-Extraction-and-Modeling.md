@@ -27,7 +27,7 @@ The currently accepted depth data extensions are:
 **We recommend recording more than 10 hours of depth video (~1 million frames at 30 frames per second) to ensure quality MoSeq models**
 
 ## Directory Structure
-Each MoSeq project is contained within a base directory, and you should see the base directory using  `ls` in your current working directory when you see the CLI. To better organize the output, you may want to specify `<base_dir>` as your input directory and output directory, if your working directory is not `<base_dir>`. At this stage, the base directory should contain **separate subfolders** for each depth recording session, as shown below:
+Each MoSeq project is contained within a base directory, and you should see the base directory using  `ls` in your current working directory and `cd` to change directory when you use the CLI. To better organize the output, you may want to specify `<base_dir>` as your input directory and output directory in the CLI commands, if your working directory is not `<base_dir>`. At this stage, the base directory should contain **separate subfolders** for each depth recording session, as shown below:
 
 ```
 .                   ** current working directory
@@ -71,7 +71,7 @@ moseq2-extract generate-config -o <specific path>/config.yaml # generates a conf
 ## Download the Flip Classifier
 MoSeq2 uses a Random Forest flip classifier to guarantee that the mouse's nose is always pointed to the right after cropping and rotationally aligning the depth videos. 
 
-The flip classifiers we provide are trained for experiments run with C57BL/6 mice using Kinect v2 depth cameras. We provide three kinds of pre-trained flip classifiers: large mice with fibers, adult male C57BL/6 mice, and 
+The flip classifiers we provide are trained for experiments run with C57BL/6 mice using Kinect v2 depth cameras. We provide three kinds of pre-trained flip classifiers: large mice with fibers, adult male C57BL/6 mice, and mice with Inscopix cables.
  
 To download a pre-trained flip classifier, run the following command. If the `config.yaml` is in your current working directory, the downloaded flip classifier will add the flip classifier path to the `config.yaml` file.
 ```sh
@@ -100,7 +100,10 @@ You can use the interactive ROI tool in the [MoSeq2 Extract Modeling Notebook](h
 - Run the ROI Detection Tool cell to launch the tool.
 - Click on a session from `Session Select` to load the session for interactive ROI detection.
 - Drag the slider or change the number on the right of the slider to change the parameters. Click away from the slider such that the handle change from blue to white to set the parameters.
-- Use the `Current Frame` slider to change the displayed preview session frame in the bottom 2 plots.
+- Use the `Depth Range` slider to change the range of the approximate depth of the bottom of the bucket.
+- Use the `Dilate Iters` slider to change the number dilation iterations to increase bucket floor size.
+- - Use the `Current Frame` slider to change the displayed preview session frame in the bottom 2 plots.
+- Use the `Mouse Height Range to Include` to change the range of the approximate height of the mouse.
 - Use the `Frame Range to Extract` slider to select the range of frames to include in the preview video segment. Click `Extract Example` to extract the selected frames and display the preview video.
 - **If the parameters for the session's ROI are acceptable, the dot next to the session name will turn green, indicating that the session is ready for extraction**. If the parameters for ROI haven't been examined or are not acceptable, the dot next to the session name will be red.
 - Click `Save ROI` if you want to save the current parameters and mark the session as passing, ignoring the warning.
@@ -307,7 +310,7 @@ Single transition means all groups will have one transition matrix and separate 
 
 Notes:
 
-To attain accurate results, we recommend training at least 100 models, each with at least 1000 iterations by setting `--num-iter 1000`. After all the models are trained, `moseq2-viz get-best-model` can find the best model that matches the PC changepoints.
+To attain accurate results, we recommend training at least 100 models, each with at least 1000 iterations by setting `--num-iter 1000`. After all the models are trained, you can use `moseq2-viz get-best-model` to find the best model that matches the PC changepoints.
 ***
 
 1. Non-Robust (z-distributed) Single Transition Graph ARHMM
