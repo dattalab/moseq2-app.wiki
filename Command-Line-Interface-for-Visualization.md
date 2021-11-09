@@ -1,8 +1,8 @@
 # Overview
-The interactive model results exploration notebook offers a series of interactive widgets for you to explore model results. Besides the Juypter notebook, MoSeq also offers a series of Command Line Interface (CLI) tools to visualize model results. You can access a short description of the tool by running `moseq2-viz --help` in the Terminal. You can use `--help` to access the available options for a specific command, eg. `moseq2-viz make-crowd-movieI
+The MoSeq2 Analysis Visualization Notebook offers a series of interactive widgets for you to explore model results. Besides the Juypter notebook, MoSeq also offers a series of Command Line Interface (CLI) tools to visualize model results. You can access a short description of the tool by running `moseq2-viz --help` in the Terminal. You can use `--help` to access the available options for a specific command, eg. `moseq2-viz make-crowd-movieI
 --help`.
 
-You can use the [Interactive Model Results Exploration Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/Interactive-Model-Results-Exploration.ipynb) to explore model results and generate model results interactively. You can find the documentation for the notebook [here](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions).
+You can use the [MoSeq2 Analysis Visualization Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/Interactive-Model-Results-Exploration.ipynb) to explore model results and generate model results interactively. You can find the documentation for the notebook [here](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions).
 
 # Project Setup
 To run the analysis pipeline, please make sure you are in an environment with all the MoSeq modules installed. If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. You can verify that all MoSeq modules by running

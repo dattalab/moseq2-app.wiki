@@ -29,6 +29,6 @@
 - Visualization
 
   - [Notbook Video](https://youtu.be/1aiuR-T2AtU)
-  - [Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions)
+  - [Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions)
   - [CLI Video](https://youtu.be/DOgtkxY_V1A)
   - [CLI Instructions](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization)

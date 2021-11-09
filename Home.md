@@ -31,7 +31,7 @@ Updated 08/20/2021.
 ### [MoSeq Analysis Pipeline](https://github.com/dattalab/moseq2-app/wiki/Analysis-Pipeline)
 **Extraction and Modeling:** [Jupyter Notebook](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions) | [Command Line Interface](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling)
 
-**Visualization:** [Jupyter Notebook](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions) | [Command Line Interface](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization)
+**Visualization:** [Jupyter Notebook](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions) | [Command Line Interface](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization)
 
 
 

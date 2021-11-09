@@ -3,20 +3,20 @@ There are three ways to run the MoSeq analysis pipeline, which are Jupyter Noteb
 
 
 ## Jupyter Notebooks Instructions
-### [Main MoSeq Notebook](https://github.com/dattalab/moseq2-app/blob/dev/notebooks/Main-MoSeq2-Notebook.ipynb)
-- [Main MoSeq Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions)
+### [MoSeq2 Extract Modeling Notebook](https://github.com/dattalab/moseq2-app/blob/dev/notebooks/Main-MoSeq2-Notebook.ipynb)
+- [MoSeq2 Extract Modeling Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions)
   - [Project Setup](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#project-setup)
   - [Raw Data Extraction](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#raw-data-extraction)
   - [PCA](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#pca)
   - [ARHMM Modeling](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#arhmm-modelling)
 
-### [Interactive Model Results Exploration Notebook](https://github.com/dattalab/moseq2-app/blob/dev/notebooks/Interactive-Model-Results-Exploration.ipynb)
-- [Interactive Model Results Exploration Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions)
-  - [Project Setup](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#project-setup)
-  - [Compute Syllable Statistics](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#syllable-statistics)
-  - [Interactive Syllable Labelling](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#interactive-syllable-labelling)
-  - [Interactive Syllable Statistics Graphing](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#interactive-syllable-statistics-graphing)
-  - [Syllable Transition Analysis](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#syllable-transition-analysis)
+### [MoSeq2 Analysis Visualization Notebook](https://github.com/dattalab/moseq2-app/blob/dev/notebooks/Interactive-Model-Results-Exploration.ipynb)
+- [MoSeq2 Analysis Visualization Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions)
+  - [Project Setup](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions#project-setup)
+  - [Compute Syllable Statistics](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions#syllable-statistics)
+  - [Interactive Syllable Labelling](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions#interactive-syllable-labelling)
+  - [Interactive Syllable Statistics Graphing](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions#interactive-syllable-statistics-graphing)
+  - [Syllable Transition Analysis](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions#syllable-transition-analysis)
 
 ### [Flip Classifier Training Notebook](https://github.com/dattalab/moseq2-app/blob/dev/notebooks/Flip%20Classifier%20Training%20Notebook.ipynb)
 

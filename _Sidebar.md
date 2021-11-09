@@ -42,13 +42,13 @@
 </ul>
 </details>
 <details>
-<summary><a href="https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions">Interactive Model Results Exploration Notebook Instructions</a></summary>
+<summary><a href="https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions">MoSeq2 Analysis Visualization Notebook Instructions</a></summary>
 <ul>
-<li><a href="https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#project-setup">Project Setup</a></li>
-<li><a href="https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#compute-syllable-statistics">Compute Syllable Statistics</a></li>
-<li><a href="https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#interactive-syllable-labelling">Interactive Syllable Labelling</a></li>
-<li><a href="https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#interactive-syllable-statistics-graphing">Interactive Syllable Statistics Graphing</a></li>
-<li><a href="https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions#syllable-transition-analysis">Syllable Transition Analysis</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions#project-setup">Project Setup</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions#compute-syllable-statistics">Compute Syllable Statistics</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions#interactive-syllable-labelling">Interactive Syllable Labelling</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions#interactive-syllable-statistics-graphing">Interactive Syllable Statistics Graphing</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions#syllable-transition-analysis">Syllable Transition Analysis</a></li>
 </ul>
 </details>
 <details>

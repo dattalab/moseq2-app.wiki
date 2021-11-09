@@ -1,5 +1,5 @@
 # Overview
-Interactive Model Results Exploration Notebook consists of interactive tools to analyze MoSeq model results. The notebook has tools for computing Syllable Statistics, Interactive Syllable Labelling, Interactive Syllable Statistics Graphing, and Syllable Transition Analysis. This notebook doesn't have to be run linearly but it is necessary to set up the project correctly and run the `Load Progress` cell before running specific interactive tools in the notebook.
+MoSeq2 Analysis Visualization Notebook consists of interactive tools to analyze MoSeq model results. The notebook has tools for computing Syllable Statistics, Interactive Syllable Labelling, Interactive Syllable Statistics Graphing, and Syllable Transition Analysis. This notebook doesn't have to be run linearly but it is necessary to set up the project correctly and run the `Load Progress` cell before running specific interactive tools in the notebook.
 
 # Project Setup
 To run the analysis pipeline, please make sure you are in an environment with all the MoSeq modules installed. If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. You can verify that all MoSeq modules by running
