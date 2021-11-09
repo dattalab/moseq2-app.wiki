@@ -43,7 +43,7 @@ curl -L https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh -o
 chmod +x $HOME/miniconda3_latest.sh
 $HOME/miniconda3_latest.sh
 ```
-We recommend that you say **yes** when the installation prompt asks if you want to initialize Miniconda3. Or you can manually initialize conda by running `conda init`. **Restart your Terminal for the changes to be effective. **
+We recommend that you say **yes** when the installation prompt asks if you want to initialize Miniconda3. Or you can manually initialize conda by running `conda init`. **Restart your Terminal for the changes to be effective.**
 
 ## Step 5: Check if `gcc-7` and `g++-7` are installed and set necessary environment variables
 To check if you have the correct version of `gcc-7` and `g++-7`, run:
@@ -107,10 +107,10 @@ moseq2-viz --version
 ```
 The version number should be:
 ```
-moseq2-extract == 1.0.0
-moseq2-pca == 1.0.0
+moseq2-extract == 1.0.1
+moseq2-pca == 1.0.1
 moseq2-model == 1.0.0
-moseq2-viz == 1.0.0
+moseq2-viz == 1.0.1
 ```
 ## Try Our Test Data
 Now you should have MoSeq installed in your environment. If you want to explore MoSeq functionalities, check out our [test data](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data). 

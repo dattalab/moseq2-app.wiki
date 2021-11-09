@@ -11,10 +11,10 @@ moseq2-viz --version
 ```
 The version number should be:
 ```
-moseq2-extract == 1.0.0
-moseq2-pca == 1.0.0
+moseq2-extract == 1.0.1
+moseq2-pca == 1.0.1
 moseq2-model == 1.0.0
-moseq2-viz == 1.0.0
+moseq2-viz == 1.0.1
 ```
 
 To run this notebook, you need the following files in your data directory:
