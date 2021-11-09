@@ -29,12 +29,12 @@ Navigate to the directory that your data lives using `cd`. When you are in the r
 To download the MoSeq Container Image and connect your data folder to the container, run
 <!---need to change to latest version everytime-->
 ```bash
-docker run -ti -p 8888:8888 -v <data folder path>:/root/data verseysherry/moseq2:latest
+docker run -ti -p 8888:8888 -v <data folder path>:/root/data verseysherry/moseq2:v1.0.1beta
 ```
 For data folder path, please use `\\` instead of `\ `. For example, if your data folder is called `example_data`, and it lives on your Desktop, the command may look like
 ```bash
 # download and launch container
-docker run -ti -p 8888:8888 -v C:\\Users\\<username>\\Desktop\\example_data:/root/data verseysherry/moseq2:latest
+docker run -ti -p 8888:8888 -v C:\\Users\\<username>\\Desktop\\example_data:/root/data verseysherry/moseq2:v1.0.1beta
 ```
 This command will automatically download the container image if it is not already downloaded and **this is the same command to launch the container for future usage**.
 Once the container is launched, you can run the following code block to verify the versions of MoSeq related packages. 
@@ -72,7 +72,7 @@ jupyter notebook --port=8888 --ip=0.0.0.0 --no-browser --allow-root
 Copy the bottom URL to your browser, and you should see the data and the Jupyter notebooks.
 ![Docker Jupyter notebook](https://github.com/dattalab/moseq2-app/blob/release/media/dockernotebook.png)
 
-**Notes:** Please ensure there are no other instances of Jupyter server running when you use the Jupyter notebooks in the container. The container uses port 8888 and that may clash with the existing Jupyter server instance. Alternatively, you can change `docker run -ti -p <some port that's not in use>:8888 -v <data folder path>:/root/data verseysherry/moseq2:latest`
+**Notes:** Please ensure there are no other instances of Jupyter server running when you use the Jupyter notebooks in the container. The container uses port 8888 and that may clash with the existing Jupyter server instance. Alternatively, you can change `docker run -ti -p <some port that's not in use>:8888 -v <data folder path>:/root/data verseysherry/moseq2:v1.0.1beta`
 
 To terminate the Jupyter server, press [control] +C.
 
