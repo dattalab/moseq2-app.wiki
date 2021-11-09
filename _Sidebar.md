@@ -5,7 +5,7 @@
 <li><b><a href="https://github.com/dattalab/moseq2-app/wiki/Changelog">Changelog</a></b></li>
 
 
-<li><b><a href="https://github.com/dattalab/moseq2-app/wiki#set-up-acquisition-hardware-and-software">Acquisition</a></b></li>
+<li><b><a href="https://github.com/dattalab/moseq2-app/wiki#experiment-setup">Acquisition</a></b></li>
 <ul>
 <li><a href="https://github.com/dattalab/moseq2-app/wiki/Experimental-Setup">Experimental Setup</a></li>
 <li><a href="https://github.com/dattalab/kinect2-nidaq/wiki">Kinect2</a></li>
