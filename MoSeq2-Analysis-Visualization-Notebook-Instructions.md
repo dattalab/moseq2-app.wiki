@@ -2,7 +2,7 @@
 MoSeq2 Analysis Visualization Notebook consists of interactive tools to analyze MoSeq model results. The notebook has tools for computing Syllable Statistics, Interactive Syllable Labelling, Interactive Syllable Statistics Graphing, and Syllable Transition Analysis. This notebook doesn't have to be run linearly but it is necessary to set up the project correctly and run the `Load Progress` cell before running specific interactive tools in the notebook.
 
 # Project Setup
-To run the analysis pipeline, please make sure you are in an environment with all the MoSeq modules installed. If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. You can verify that all MoSeq modules by running
+To run the analysis pipeline, please make sure you are in an environment with all the MoSeq modules installed. If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your Docker is up and running, and you should see `moseq` next to your terminal prompt. You can verify that all MoSeq modules by running
 ```bash
 moseq2-extract --version
 moseq2-pca --version
@@ -46,20 +46,28 @@ To run the notebooks, in Terminal, navigate to the directory with the notebooks,
 **Note: this notebook uses `progress.yaml` to keep track of all the necessary paths.** Please ensure you run the `Load Progress` cell before running any analysis modules. If the PCA and modeling steps are done uing the Command Line Interface, set `init = True` and `overwrite = True` in `progress_paths = restore_progress_vars(progress_file=progress_filepath, init = False, overwrite = False)`.
 
 # Compute Syllable Statistics
-Compute Syllable Statistics section produce 2 dataframes: `scalar_df` and `mean_df`.
+Compute Syllable Statistics section produce 2 dataframes: `scalar_df` and `mean_df`. The two dataframes are used to generate the behavioral summary, which we call the fingerprint.
 
 ## `scalar_df`
 `scalar_df` is a vertically stacked dataframe of scalar values measured during the extraction step, aligned with the model_labels and timestamps. The shape would be (sum_of_session_frames, 31). To view all the measured scalars, print(scalar_df.columns)
-This dataframe can be used to plot the scalar feature values for any session over time.
+This dataframe can be used to plot the scalar feature values for any session over time. The cell output in the notebook shows a preview of the top 5 rows in the dataframe, with `scalar_df.head()`.
 
 **Notes:** The units for `area_mm`,`area_px` are square mm and square px respectively. For `velocity_2d_mm`, `velocity_2d_px`, `velocity_3d_mm` and `velocity_3d_px`, the values represent the difference between consecutive frames. Therefore, to attain velocity, the values in the dataframe need to multiply by the frame rate (eg. 30fps). 
 
 ## `mean_df`
-`mean_df` is a dataframe of the average syllable-scalar values for all the features included in `scalar_df` grouped by the resorted syllable labels, model groups, and uuids. This dataframe will be used to plot mean syllable statistics and perform hypothesis testing. 
+`mean_df` is a dataframe of the average syllable-scalar values for all the features included in `scalar_df` grouped by the resorted syllable labels, model groups, and uuids. This dataframe will be used to plot mean syllable statistics and perform hypothesis testing. The cell output in the notebook shows a preview of the top 5 rows in the dataframe, with `mean_df.head()`.
 
 **Notes:** In `compute_behavioral_statistics` function, `count` parameter can be either `'usage'` or `'frames'`. `'usage'` indicates that the syllables are computed by run length encoding (RLE) and`'frames'` means syllables are counted by the number of frames.
  For example, for `00000 11110 11111`, when `count = 'usage'`, syllable 0 will be 0.5 and syllable 1 will be 0.5 because RLE for the sequence would be `0101`. When `count = 'frames'`, syllable 0 will be 0.4 and syllable 1 will be 0.6. 
- 
+
+## Generate Behavioral Summary (Fingerprints)
+Fingerprints summarize behavior by showing distributions of MoSeq scalar values and MoSeq syllables. The plots are generated using `scalar_df` and `mean_df` above. The `n_bins` variables control the number of bins to bin the scalar values and the MoSeq column shows the values by syllables.
+
+If there is no `sklearn.preprocessing` object passed into the function, the unscaled raw percentage usages within each bin and each MoSeq syllable will be plotted, as shown below.
+
+If an `sklearn.preprocessing` object such as `MinMaxScaler()`, the data will be scaled within a session, as shown below.
+
+
 # Interactive Syllable Labelling
 Interactive Syllable Labelling is for assigning behavioral labels and short descriptions to syllables by observing the crowd movies and the Syllable Info table.
 
