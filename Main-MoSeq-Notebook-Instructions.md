@@ -1,5 +1,5 @@
 # Overview
-Main MoSeq Notebook has 3 parts, extraction, PCA, and ARHMM Modeling. These more detailed instructions are complementary to the instructions in the notebook. This notebook should be run linearly.
+MoSeq2 Extract Modeling Notebook has 3 parts, extraction, PCA, and ARHMM Modeling. These more detailed instructions are complementary to the instructions in the notebook. This notebook should be run linearly.
 
 # Project Setup
 To run the analysis pipeline, please make sure you are in an environment with all the MoSeq modules installed. If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. You can verify that all MoSeq modules by running
@@ -70,7 +70,7 @@ Use this interactive tool to optimize the extraction parameters before extractin
 - Use the `Frame Range to Extract` slider to select the range of frames to include in the preview video segment. Click `Extract Example` to extract the selected frames and display the preview video.
 - **If the parameters for the session's ROI are acceptable, the dot next to the session name will turn green, indicating that the session is ready for extraction**. If the parameters for ROI haven't been examined or are not acceptable, the dot next to the session name will be red.
 - Click `Save ROI` if you want to save the current parameters and mark the session as passing, ignoring the warning.
-- Click `Check All Sessions` to check if the parameters for all the sessions are acceptable. If you have set parameters for specific sessions, those parameters will be checked. Otherwise, the default and autodetect parameters will be checked. A set of filters described [here](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#check-all-session-protocol) will be applied to detect possible poor extractions.
+- Click `Check All Sessions` to check if the parameters for all the sessions are acceptable. If you have set parameters for specific sessions, those parameters will be checked. Otherwise, the default and autodetect parameters will be checked. A set of filters described [here](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#check-all-session-protocol) will be applied to detect possible poor extractions.
 - Click `Save Parameters` to save the parameters for extraction when all sessions pass.
 
 

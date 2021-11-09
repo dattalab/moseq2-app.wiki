@@ -39,7 +39,7 @@ __Note: if your data was acquired using an Azure Kinect, you will not have `dept
 ```
 ### After generating `progress.yaml`, `config.yaml`, and downloading the `Flip Classifier File`
 
-Running the Main MoSeq Notebook on your data the first time, the Notebook will generate necessary yaml files in the analysis pipeline. You can find more information in the [yaml Files in MoSeq Pipeline section](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#yaml-files-in-moseq-pipeline).
+Running the MoSeq2 Extract Modeling Notebook on your data the first time, the Notebook will generate necessary yaml files in the analysis pipeline. You can find more information in the [yaml Files in MoSeq Pipeline section](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#yaml-files-in-moseq-pipeline).
 ```
 .                   ** current working directory
 └── <base_dir>/
@@ -57,7 +57,7 @@ Running the Main MoSeq Notebook on your data the first time, the Notebook will g
     └── └── metadata.json
 ```
 ### After running Interactive ROI Detection Tool
-**Running Interactive ROI Detection Tool in Main MoSeq Notebook is an optional step**. After running the Interactive ROI Detection Tool, the notebook generates a `session_config.yaml` that is later used in the extraction step.
+**Running Interactive ROI Detection Tool in MoSeq2 Extract Modeling Notebook is an optional step**. After running the Interactive ROI Detection Tool, the notebook generates a `session_config.yaml` that is later used in the extraction step.
 
 ```
 .                   ** current working directory
@@ -188,7 +188,7 @@ If your notebook kernel is shut down, you can load the progress file to 'restore
 
 We recommend running the notebooks from the folder where your data is located so the results are better organized. In that case, you can specify the `base_dir` as `./` (or the current folder). 
 
-If you run the Main MoSeq Notebook to initialize or restore a `progress.yaml` file, `progress.yaml` file will be generated if there is not such a file in the base directory. 
+If you run the MoSeq2 Extract Modeling Notebook to initialize or restore a `progress.yaml` file, `progress.yaml` file will be generated if there is not such a file in the base directory. 
 
 - If there is a `progress.yaml` file in the directory, the information will be loaded into the progress_paths dictionary. The `check_progress` function will print progress bars for each pipeline step in the notebook. The extraction progress bar indicates the total number of extracted sessions detected in the provided `base_dir` path.
 - It prints the session names that haven't been extracted. __Note: the progress does not reflect the contents of the aggregate_results/ folder.__

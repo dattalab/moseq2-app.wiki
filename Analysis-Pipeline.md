@@ -4,11 +4,11 @@ There are three ways to run the MoSeq analysis pipeline, which are Jupyter Noteb
 
 ## Jupyter Notebooks Instructions
 ### [Main MoSeq Notebook](https://github.com/dattalab/moseq2-app/blob/dev/notebooks/Main-MoSeq2-Notebook.ipynb)
-- [Main MoSeq Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions)
-  - [Project Setup](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#project-setup)
-  - [Raw Data Extraction](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#raw-data-extraction)
-  - [PCA](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#pca)
-  - [ARHMM Modeling](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#arhmm-modelling)
+- [Main MoSeq Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions)
+  - [Project Setup](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#project-setup)
+  - [Raw Data Extraction](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#raw-data-extraction)
+  - [PCA](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#pca)
+  - [ARHMM Modeling](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#arhmm-modelling)
 
 ### [Interactive Model Results Exploration Notebook](https://github.com/dattalab/moseq2-app/blob/dev/notebooks/Interactive-Model-Results-Exploration.ipynb)
 - [Interactive Model Results Exploration Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions)

@@ -33,12 +33,12 @@
 </ul>
 </details>
 <details>
-<summary><a href="https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions">Main MoSeq Notebook Instructions</a></summary>
+<summary><a href="https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions">MoSeq2 Extract Modeling Notebook Instructions</a></summary>
 <ul>
-<li><a href="https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#project-setup">Project Setup</a></li>
-<li><a href="https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#raw-data-extraction">Raw Data Extraction</a></li>
-<li><a href="https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#pca">PCA</a></li>
-<li><a href="https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#arhmm-modelling">ARHMM Modelling</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#project-setup">Project Setup</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#raw-data-extraction">Raw Data Extraction</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#pca">PCA</a></li>
+<li><a href="https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#arhmm-modelling">ARHMM Modelling</a></li>
 </ul>
 </details>
 <details>

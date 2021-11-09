@@ -83,7 +83,7 @@ If your dataset does not work well with our pre-trained flip classifiers, we pro
 
 
 ## (Optional) Using the Interactive ROI Tool to find Extraction Parameters
-You can use the interactive ROI tool in the [Main MoSeq Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/Main-MoSeq2-Notebook.ipynb) to interactively find extraction parameters such as depth range, dilate iters, and mouse height, previewing the ROI for extraction and extraction samples. Before running the cell for the interactive tool, run the Setup/Restore cell to set up progress variables. 
+You can use the interactive ROI tool in the [MoSeq2 Extract Modeling Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/MoSeq2-Extract-Modeling-Notebook.ipynb) to interactively find extraction parameters such as depth range, dilate iters, and mouse height, previewing the ROI for extraction and extraction samples. Before running the cell for the interactive tool, run the Setup/Restore cell to set up progress variables. 
 
 **Running Interactive ROI Detection Tool is optional.** If the interactive ROI detection tool is not run, the default parameters in `config.yaml` file will be used in the extraction step. Running this tool, the depth of the bucket in each session gets automatically detected and the values are stored in `session-config.yaml`. This tool is useful to diagnose certain extraction anomalies, properly remove any noise or wall reflections, indicate min and max rodent heights to capture, filtering out tails or cables, etc. These manually set parameters for each session are also stored in `session-config.yaml`.
 
@@ -97,7 +97,7 @@ You can use the interactive ROI tool in the [Main MoSeq Notebook](https://github
 - Use the `Frame Range to Extract` slider to select the range of frames to include in the preview video segment. Click `Extract Example` to extract the selected frames and display the preview video.
 - **If the parameters for the session's ROI are acceptable, the dot next to the session name will turn green, indicating that the session is ready for extraction**. If the parameters for ROI haven't been examined or are not acceptable, the dot next to the session name will be red.
 - Click `Save ROI` if you want to save the current parameters and mark the session as passing, ignoring the warning.
-- Click `Check All Sessions` to check if the parameters for all the sessions are acceptable. If you have set parameters for specific sessions, those parameters will be checked. Otherwise, the default and autodetect parameters will be checked. A set of filters described [here](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions#check-all-session-protocol) will be applied to detect possible poor extractions.
+- Click `Check All Sessions` to check if the parameters for all the sessions are acceptable. If you have set parameters for specific sessions, those parameters will be checked. Otherwise, the default and autodetect parameters will be checked. A set of filters described [here](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#check-all-session-protocol) will be applied to detect possible poor extractions.
 - Click `Save Parameters` to save the parameters for extraction when all sessions pass.
 
 ## Extract Data
@@ -201,7 +201,7 @@ moseq2-viz add-group -k SubjectName -v 000069 -v 000077 -v 000086 -g saline mose
 ```
 
 ### (Optional) Interactive Assign Group Tool
-You can use the interactive assign group tool in the [Main MoSeq Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/Main-MoSeq2-Notebook.ipynb) to assign groups to sessions. Before running the cell for the interactive tool, run the Setup/Restore cell to set up progress variables. 
+You can use the interactive assign group tool in the [MoSeq2 Extract Modeling Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/MoSeq2-Extract-Modeling-Notebook.ipynb) to assign groups to sessions. Before running the cell for the interactive tool, run the Setup/Restore cell to set up progress variables. 
 
  The tool is intended for users to specify groups for the sessions interactively. The `group` field in the `moseq2-index.yaml` is used to store group labels, so the sessions can be grouped by experimental design for downstream analysis. Group labels in the `moseq2-index.yaml` can be used analyses comparing different cohorts or experimental conditions. Initially, all sessions are labeled "default" and the Group Setter tool below is used to assigning group labels to sessions. This step requires that all your sessions have a metadata.json file containing a session name.
 ![Specify Groups](https://github.com/dattalab/moseq2-app/blob/release/media/groupsetter.png)

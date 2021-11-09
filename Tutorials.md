@@ -22,7 +22,7 @@
 - Extraction and Modeling
   - [Notbook Video Part 1](https://youtu.be/OtWDxEuWJPo)
   - [Notbook Video Part 2](https://youtu.be/0rGRrGlRRzA)
-  - [Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/Main-MoSeq-Notebook-Instructions)
+  - [Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions)
   - [CLI Video](https://youtu.be/FKYWnQy0Q1c)
   - [CLI Instructions](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling)
 
