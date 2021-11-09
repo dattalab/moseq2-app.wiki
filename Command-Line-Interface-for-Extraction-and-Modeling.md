@@ -27,7 +27,7 @@ The currently accepted depth data extensions are:
 **We recommend recording more than 10 hours of depth video (~1 million frames at 30 frames per second) to ensure quality MoSeq models**
 
 ## Directory Structure
-Each MoSeq project is contained within a base directory, and you should see the base directory using  `ls` in your current working directory and `cd` to change directory when you use the CLI. To better organize the output, you may want to specify `<base_dir>` as your input directory and output directory in the CLI commands, if your working directory is not `<base_dir>`. At this stage, the base directory should contain **separate subfolders** for each depth recording session, as shown below:
+Each MoSeq project is contained within a base directory, and you should see the base directory using  `ls` in your current working directory and `cd` to change the directory when you use the CLI. To better organize the output, you may want to specify `<base_dir>` as your input directory and output directory in the CLI commands, if your working directory is not `<base_dir>`. At this stage, the base directory should contain **separate subfolders** for each depth recording session, as shown below:
 
 ```
 .                   ** current working directory
@@ -92,7 +92,7 @@ If your dataset does not work well with our pre-trained flip classifiers, we pro
 ## (Optional) Using the Interactive ROI Tool to find Extraction Parameters
 You can use the interactive ROI tool in the [MoSeq2 Extract Modeling Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/MoSeq2-Extract-Modeling-Notebook.ipynb) to interactively find extraction parameters such as depth range, dilate iters, and mouse height, previewing the ROI for extraction and extraction samples. Before running the cell for the interactive tool, run the Setup/Restore cell to set up progress variables. 
 
-**Running Interactive ROI Detection Tool is optional.** If the interactive ROI detection tool is not run, the default parameters in `config.yaml` file will be used in the extraction step. Running this tool, the depth of the bucket in each session gets automatically detected and the values are stored in `session-config.yaml`. This tool is useful to diagnose certain extraction anomalies, properly remove any noise or wall reflections, indicate min and max rodent heights to capture, filtering out tails or cables, etc. These manually set parameters for each session are also stored in `session-config.yaml`.
+**Running Interactive ROI Detection Tool is optional.** If the interactive ROI detection tool is not run, the default parameters in `config.yaml` file will be used in the extraction step. Running this tool, the depth of the bucket in each session gets automatically detected and the values are stored in `session-config.yaml`. This tool is useful to diagnose certain extraction anomalies, properly remove any noise or wall reflections, indicate min and max rodent heights to capture, filter out tails or cables, etc. These manually set parameters for each session are also stored in `session-config.yaml`.
 
 ![Interactive ROI Detection](https://github.com/dattalab/moseq2-app/blob/release/media/interactive_extract.png)
 
@@ -101,7 +101,7 @@ You can use the interactive ROI tool in the [MoSeq2 Extract Modeling Notebook](h
 - Click on a session from `Session Select` to load the session for interactive ROI detection.
 - Drag the slider or change the number on the right of the slider to change the parameters. Click away from the slider such that the handle change from blue to white to set the parameters.
 - Use the `Depth Range` slider to change the range of the approximate depth of the bottom of the bucket.
-- Use the `Dilate Iters` slider to change the number dilation iterations to increase bucket floor size.
+- Use the `Dilate Iters` slider to change the number of dilation iterations to increase bucket floor size.
 - - Use the `Current Frame` slider to change the displayed preview session frame in the bottom 2 plots.
 - Use the `Mouse Height Range to Include` to change the range of the approximate height of the mouse.
 - Use the `Frame Range to Extract` slider to select the range of frames to include in the preview video segment. Click `Extract Example` to extract the selected frames and display the preview video.
@@ -179,7 +179,7 @@ bash ./<base_dir>/extract_out.sh
 
 ## Aggregate Results and Generate `moseq2-index.yaml`
 <!---Really? we must consolidate all the extracted files into one directory or this is another thing that the GUI and the CLI are not connected-->
-Once all of your raw data recordings have been extracted and are of good quality, to simply keeping track of all the training data, you should consolidate all the output files from extraction in a single folder called `aggregate_results/`. The command below recursively searches the current working directory for fully extracted recordings, copy the files contained within their respective `proc/` directories into a new folder `aggregate_results`. 
+Once all of your raw data recordings have been extracted and are of good quality, to simply keep track of all the training data, you should consolidate all the output files from extraction in a single folder called `aggregate_results/`. The command below recursively searches the current working directory for fully extracted recordings, copy the files contained within their respective `proc/` directories into a new folder `aggregate_results`. 
 
 To aggregate your extraction results and generate the corresponding Index File, run the following command:
 ```sh
@@ -197,7 +197,7 @@ The copied files in the `aggregate_results/` will be named according to the vari
 ### Assign Groups in `moseq2-index.yaml`
 The session information in `metadata.json` is stored in `metadata` field in `moseq2-index.yaml` for each session, and a unique key (UUID) is given to each session. You can assign group labels to sessions for analyses comparing different cohorts or experimental conditions and the labels will also be stored in `moseq2-index.yaml`. 
  
-`moseq2-viz add-group` is used to specify groups for each session and the current working directory should be the same as `aggregate_results`. For example, if you `aggregate_results` is a folder in the base directory, then your current working directory should also be the base directory.
+`moseq2-viz add-group` is used to specify groups for each session and the current working directory should be the same as `aggregate_results`. For example, if your `aggregate_results` is a folder in the base directory, then your current working directory should also be the base directory.
 
 In this command, `-k` flag is for specifying the keyword field in `metadata` to look into, `-v` flag is for specifying the value to look for, `-g` flag is for specifying the group name. You can find more instructions for the command by running `moseq2-viz add-group --help`.
 
@@ -213,7 +213,7 @@ moseq2-viz add-group -k SubjectName -v 000069 -v 000077 -v 000086 -g saline mose
 ### (Optional) Interactive Assign Group Tool
 You can use the interactive assign group tool in the [MoSeq2 Extract Modeling Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/MoSeq2-Extract-Modeling-Notebook.ipynb) to assign groups to sessions. Before running the cell for the interactive tool, run the Setup/Restore cell to set up progress variables. 
 
- The tool is intended for users to specify groups for the sessions interactively. The `group` field in the `moseq2-index.yaml` is used to store group labels, so the sessions can be grouped by experimental design for downstream analysis. Group labels in the `moseq2-index.yaml` can be used analyses comparing different cohorts or experimental conditions. Initially, all sessions are labeled "default" and the Group Setter tool below is used to assigning group labels to sessions. This step requires that all your sessions have a metadata.json file containing a session name.
+ The tool is intended for users to specify groups for the sessions interactively. The `group` field in the `moseq2-index.yaml` is used to store group labels, so the sessions can be grouped by experimental design for downstream analysis. Group labels in the `moseq2-index.yaml` can be used analyses comparing different cohorts or experimental conditions. Initially, all sessions are labeled "default" and the Group Setter tool below is used to assign group labels to sessions. This step requires that all your sessions have a metadata.json file containing a session name.
 ![Specify Groups](https://github.com/dattalab/moseq2-app/blob/release/media/groupsetter.png)
 
 Instructions:
@@ -296,17 +296,17 @@ The changepoint distribution is typically a left-skewed distribution that has a 
 
 ## Train ARHMM
 MoSeq uses ARHMM on PC scores from the previous step to generate syllables.
-You can fit different variations of ARHMMs to your input data using `moseq2-model` and you can access information about the CLI flags associate with the command by running `moseq2-model learn-model --help`.
+You can fit different variations of ARHMMs to your input data using `moseq2-model` and you can access information about the CLI flags associated with the command by running `moseq2-model learn-model --help`.
 
 Below are examples of how to use each of the listed parameters above to train the different model types. The command specifies the input being `_pca/pca_scores.h5` and the output model is `model_dir/my_model.p`. `--num-iter` specifies the number of times to resample the model, and the default number is 100. 100 iterations are good enough to explore the model parameters but we recommend setting `--num-iter` to 1000 to get a more accurate model once decided on a set of parameters.
 ***
 **Non-Robust VS Robust**
 
-In non-robust models, the noise in autoregressive is z-distributed, whereas in rousts models, the noise is t-distributed. Non-robust models generate fewer syllables than robust models.
+In non-robust models, the noise in autoregressive is z-distributed, whereas, in rousts models, the noise is t-distributed. Non-robust models generate fewer syllables than robust models.
 
 **Single Transition VS Separate Group Transition**
 
-Single transition means all groups will have one transition matrix and separate group transition means different groups will have different transition matrices. If the size of the data is small, we don't recommend modeling your data with separate group transition.
+Single transition means all groups will have one transition matrix and separate group transition means different groups will have different transition matrices. If the size of the data is small, we don't recommend modeling your data with separate group transitions.
 
 Notes:
 
@@ -314,7 +314,7 @@ To attain accurate results, we recommend training at least 100 models, each with
 ***
 
 1. Non-Robust (z-distributed) Single Transition Graph ARHMM
-The noise in autoregressive is Gaussian and all groups are modelled with one single transition matrix.
+The noise in autoregressive is Gaussian and all groups are modeled with one single transition matrix.
 ```bash
 # assuming you are in the same directory as _pca
 moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p 
