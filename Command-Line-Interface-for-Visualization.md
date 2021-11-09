@@ -5,7 +5,7 @@ The MoSeq2 Analysis Visualization Notebook offers a series of interactive widget
 You can use the [MoSeq2 Analysis Visualization Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/Interactive-Model-Results-Exploration.ipynb) to explore model results and generate model results interactively. You can find the documentation for the notebook [here](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions).
 
 # Project Setup
-To run the analysis pipeline, please make sure you are in an environment with all the MoSeq modules installed. If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. You can verify that all MoSeq modules by running
+To run the analysis pipeline, please make sure you are in an environment with all the MoSeq modules installed.  If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your Docker is up and running, and you should see `moseq` next to your terminal prompt. You can verify that all MoSeq modules by running
 ```bash
 moseq2-extract --version
 moseq2-pca --version
