@@ -1,5 +1,5 @@
 [![Build Status](https://app.travis-ci.com/dattalab/moseq2-app.svg?token=ptXpSa3Fp9PKqkxJDkDr&branch=dev)](https://app.travis-ci.com/dattalab/moseq2-app)[![MoSeq Slack Channel](https://img.shields.io/badge/slack-MoSeq-blue.svg?logo=slack)](https://moseqworkspace.slack.com)
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1XPHHifxcxChBFeDGgSmjllFdpQaZ4z9d?usp=sharing)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/15K0NkFdieW0R2G6Vi_X3Ac9ke__NaDEi?usp=sharing)
 [![Documentation](https://img.shields.io/badge/docs-GitHub%20Wiki-blue)](https://github.com/dattalab/moseq2-app/wiki)
 
 <p align="center">
@@ -36,7 +36,7 @@ Updated 08/20/2021.
 
 
 ### Tutorials and Resources
-- [Google Colab](https://colab.research.google.com/drive/1XPHHifxcxChBFeDGgSmjllFdpQaZ4z9d?usp=sharing)
+- [Google Colab](https://colab.research.google.com/drive/15K0NkFdieW0R2G6Vi_X3Ac9ke__NaDEi?usp=sharing)
 - [Download Test Data](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data)
 - [Video Tutorials](https://github.com/dattalab/moseq2-app/wiki/Tutorials#video-tutorials)
 
