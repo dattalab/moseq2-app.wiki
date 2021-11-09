@@ -9,6 +9,13 @@ moseq2-pca --version
 moseq2-model --version
 moseq2-viz --version
 ```
+The version number should be:
+```
+moseq2-extract == 1.0.0
+moseq2-pca == 1.0.0
+moseq2-model == 1.0.0
+moseq2-viz == 1.0.0
+```
 
 To run this notebook, you need the following files in your data directory:
 - `progress.yaml` (the `progress.yaml` file that contains all the required MoSeq paths)
