@@ -64,9 +64,10 @@ This dataframe can be used to plot the scalar feature values for any session ove
 Fingerprints summarize behavior by showing distributions of MoSeq scalar values and MoSeq syllables. The plots are generated using `scalar_df` and `mean_df` above. The `n_bins` variables control the number of bins to bin the scalar values and the MoSeq column shows the values by syllables.
 
 If there is no `sklearn.preprocessing` object passed into the function, the unscaled raw percentage usages within each bin and each MoSeq syllable will be plotted, as shown below.
+![Fingerprint no preprocessor](https://github.com/dattalab/moseq2-app/blob/release/media/fingerprint_noscale.png)
 
 If an `sklearn.preprocessing` object such as `MinMaxScaler()`, the data will be scaled within a session, as shown below.
-
+![fingerprint scaled minmax](https://github.com/dattalab/moseq2-app/blob/release/media/fingerprint_scaled_minmax.png)
 
 # Interactive Syllable Labelling
 Interactive Syllable Labelling is for assigning behavioral labels and short descriptions to syllables by observing the crowd movies and the Syllable Info table.
