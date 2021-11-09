@@ -137,7 +137,10 @@ Fit PCA to your extracted data to determine the principal components (PCs) that 
 ![PCA Parameter](https://github.com/dattalab/moseq2-app/blob/release/media/pca.png)
 
 ## Computing Model-Free Changepoints (Optional)
-This step can be used to determine a target syllable duration for the modeling step. Typically the distribution of change-point durations is smooth, left-skewed, and peak around 0.3 seconds. If that is not the case, check out our
+This step can be used to determine a target syllable duration for the modeling step. **Computing model-free changepoints is an optional step** if you don't plan to use it as a reference to find the model that best matches the changepoints. 
+
+After computing model-free changepoints, `changepoints_dist.png` will be added to `_pca`.
+Typically the distribution of change-point durations is smooth, left-skewed, and peak around 0.3 seconds. If that is not the case, check out our
 [model-free changepoints problem in the Wiki](https://github.com/dattalab/moseq2-app/wiki/Analysis-Troubleshooting#possible-model-free-changepoints-problems)
 for more information.
 
