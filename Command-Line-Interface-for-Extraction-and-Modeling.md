@@ -372,7 +372,9 @@ print(results['labels'])
 
 ## Get Best Fit Model
 
-This command will save a plot `model_pca_changepoints.png/pdf` showing the comparative changepoint distribution curves between the trained model and the PCA scores changepoints. The command supports comparison concerning two objectives: `duration` and `jsd`. `duration` finds the model where **the median syllable duration** best matches that of the principal components' changepoints. `jsd` finds the model where **the distribution of syllable durations** best match that of the principal components' changepoints.
+This command will save a plot `model_pca_changepoints.png/pdf` showing the comparative changepoint distribution curves between the trained model and the PCA scores changepoints. 
+
+The command supports comparison concerning two objectives: `duration` and `jsd`. `duration` finds the model where **the median syllable duration** best matches that of the principal components' changepoints. `jsd` finds the model where **the distribution of syllable durations** best match that of the principal components' changepoints.
  
 If there are multiple models in the inputted folder, then the outputted figure will plot multiple **dashed** distribution curves representing distributions of unselected models and 2 __solid__ distribution curves that show the "Best"/chosen model and the principal compoments' changepoint durations.
   
