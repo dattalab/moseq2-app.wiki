@@ -32,9 +32,9 @@ curl -L https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh -o
 chmod +x $HOME/miniconda3_latest.sh
 $HOME/miniconda3_latest.sh
 ```
-We recommend that you say **yes** when the installation prompt asks if you want to initialize Miniconda3. Or you can manually initialize conda by running `conda init`. **Restart your Terminal for the changes to be effective. **
+We recommend that you say **yes** when the installation prompt asks if you want to initialize Miniconda3. Or you can manually initialize conda by running `conda init`. **Restart your Terminal for the changes to be effective.**
 
-## Step 4: Check if `gcc` and `g++` are installed
+## Step 4: Check if `gcc` and `g++` are installed and set necessary environment variables
 To check if you have `gcc` and `g++`, run:
 ```bash
 which gcc
