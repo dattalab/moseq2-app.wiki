@@ -2,7 +2,7 @@
 MoSeq2 Extract Modeling Notebook has 3 parts, extraction, PCA, and ARHMM Modeling. These more detailed instructions are complementary to the instructions in the notebook. This notebook should be run linearly.
 
 # Project Setup
-To run the analysis pipeline, please make sure you are in an environment with all the MoSeq modules installed. If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. You can verify that all MoSeq modules by running
+To run the analysis pipeline, please make sure you are in an environment with all the MoSeq modules installed. If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your Docker is up and running, and you should see `moseq` next to your terminal prompt. You can verify that all MoSeq modules by running
 ```bash
 moseq2-extract --version
 moseq2-pca --version
@@ -93,7 +93,6 @@ Note: If not all the sessions pass, you can navigate to the failing session(s) a
 If you have flagged sessions, please check out the [ROI troubleshooting part in our Wiki](https://github.com/dattalab/moseq2-app/wiki/Analysis-Troubleshooting#troubleshooting-for-not-passing-sessions-in-interactive-roi-detection-tool).
 
 ### Run Extraction Validation Tests
-<!---I re-ordered this list based on assumed importance-->
 Warning Interpretations:
 - stationary: The session has over 5% of the total frames where the mouse appears to be stationary. MoSeq models mouse pose dynamics so if the mouse stays stationary for a prolonged period, the model may not yield accurate results. You may want to further examine the extracted data and/or exclude the session(s) in the modeling step.
 - missing: The session has over 5% of the total frames where the mouse appears missing. MoSeq may still yield accurate results but we recommend that you examine the extracted data and change the parameters to re-extract the data.
@@ -104,8 +103,8 @@ Warning Interpretations:
 ## Assign Groups
 The tool is intended for users to specify groups for the sessions interactively. The `group` field in the `moseq2-index.yaml` is used to store group labels, so the sessions can be grouped by experimental design for downstream analysis. Group labels in the `moseq2-index.yaml` can be used analyses comparing different cohorts or experimental conditions. Initially, all sessions are labeled "default" and the Group Setter tool below is used to assigning group labels to sessions. This step requires that all your sessions have a metadata.json file containing a session name.
 ![Specify Groups](https://github.com/dattalab/moseq2-app/blob/release/media/groupsetter.png)
-Usage:
-- Run the following cell to launch the Group Setter tool.
+### Instructions
+- Run the cell to launch the Group Setter tool.
 - Click on a column name to sort the table by values in the column.
 - Click the filter button to filter the values in a column.
 - Click on the session to select the session. To select multiple sessions, click the sessions while holding the CTRL/COMMAND key, or click the first and last entry while holding the SHIFT key.
@@ -148,12 +147,12 @@ __Note: the parameters below are configured for C57 mouse data, and have not bee
 
 # ARHMM Modelling
 ## Fitting ARHMM Model
-Fitting the ARHMM typically requires adjusting the `kappa` hyperparameter to achieve a target syllable duration (higher values of `kappa` lead to longer syllable durations). The target duration can be determined using change-points analysis or set heuristically to 0.3-0.4 seconds based on prior literature. In the code below, set `kappa` to `'scan'` to run a family of models with different `kappa` values and use the "Get Best Model Fit" cell to pick a value automatically. We recommend fitting for 100-200 iterations to pick `kappa`. For final model fitting, set `kappa` to the chosen value and fit for ~1000 iterations. You can configure the parameter for the modeling step by modifying these parameters:
+Fitting the ARHMM typically requires adjusting the `kappa` hyperparameter to achieve a target syllable duration (higher values of `kappa` lead to longer syllable durations). The target duration can be determined using change-points analysis or set heuristically to 0.3-0.4 seconds based on prior literature. In the code below, set `kappa` to `'scan'` to run a family of models with different `kappa` values and use the "Get Best Model Fit" cell to pick a value automatically. We recommend fitting for 100-200 iterations to pick `kappa`. For final model fitting, set `kappa` to the chosen value and fit for ~1000 iterations. We recommend that you run ~100 models and use "Get Best Model Fit" cell to pick the model that best fits the PC changepoints. You can configure the parameter for the modeling step by modifying these parameters:
 
 ![ARHMM](https://github.com/dattalab/moseq2-app/blob/release/media/arhmm.png)
 
 __Note: if loading a model checkpoint, ensure the modeling parameters (especially the selected groups) are identical to that of the checkpoint. Otherwise, the model will fail.__
-
+ÅÅ
 ## Finding Best Model Fit
 Find best model fit is used to determine whether the trained model has captured median syllable durations that match the principal components' changepoints. If there are more than one trained models in `progress_paths['main_model_path']`, the feature returns the best model that matches the principal components' changepoints from a list of models.
 
