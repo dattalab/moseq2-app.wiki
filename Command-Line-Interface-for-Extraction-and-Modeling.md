@@ -270,7 +270,7 @@ Upon completion, a `pca_scores.h5` file will be created in the same directory as
 
 ```bash
 # assuming you are in the same directory as _pca and the data aggregate_result
-moseq2-pca apply-pca -i aggregate_results/ --config-file config.yaml 
+moseq2-pca apply-pca -i aggregate_results/ -o _pca/ --config-file config.yaml 
 ```
 
 ## Compute Model-free Syllable Changepoints
