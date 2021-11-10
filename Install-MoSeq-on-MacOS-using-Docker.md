@@ -79,7 +79,9 @@ jupyter notebook --port=8888 --ip=0.0.0.0 --no-browser --allow-root
 Copy the bottom URL to your browser, and you should see the data and the Jupyter notebooks.
 ![Docker Jupyter notebook](https://github.com/dattalab/moseq2-app/blob/release/media/dockernotebook.png)
 
-Please ensure there are no other instances of Jupyter server running when you use the Jupyter notebooks in the container. The container uses port 8888 and that may clash with the existing Jupyter server instance. Alternatively, you can change `docker run -ti -p <some port that's not in use>:8888 -v <data folder path>:/root/data verseysherry/moseq2:v1.0.1beta`
+**Notes:** Please ensure there are no other instances of Jupyter server running when you use the Jupyter notebooks in the container. The container uses port 8888 and that may clash with the existing Jupyter server instance. Alternatively, you can change `docker run -ti -p <some port that's not in use>:8888 -v <data folder path>:/root/data verseysherry/moseq2:v1.0.1beta`. eg. `docker run -ti -p 8889:8888 -v <data folder path>:/root/data verseysherry/moseq2:v1.0.1beta`
+
+Use the same command as above to navigate the data folder. After copying the bottom URL to the browser, changed the `http://127.0.0.1:8888/?token=xxxxx` to `http://127.0.0.1:<some port that's not in use>/?token=xxxxx`. eg. `http://127.0.0.1:8889/?token=xxxxx`.
 
 To terminate the Jupyter server, press [control] +C.
 
