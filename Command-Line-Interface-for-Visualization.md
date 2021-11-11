@@ -1,6 +1,5 @@
 # Overview
-The MoSeq2 Analysis Visualization Notebook offers a series of interactive widgets for you to explore model results. Besides the Juypter notebook, MoSeq also offers a series of Command Line Interface (CLI) tools to visualize model results. You can access a short description of the tool by running `moseq2-viz --help` in the Terminal. You can use `--help` to access the available options for a specific command, eg. `moseq2-viz make-crowd-movieI
---help`.
+The MoSeq2 Analysis Visualization Notebook offers a series of interactive widgets for you to explore model results. Besides the Juypter notebook, MoSeq also offers a series of Command Line Interface (CLI) tools to visualize model results. You can access a short description of the tool by running `moseq2-viz --help` in the Terminal. You can use `--help` to access the available options for a specific command, eg. `moseq2-viz make-crowd-movie --help`.
 
 You can use the [MoSeq2 Analysis Visualization Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/Interactive-Model-Results-Exploration.ipynb) to explore model results and generate model results interactively. You can find the documentation for the notebook [here](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions).
 
