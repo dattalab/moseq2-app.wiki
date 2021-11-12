@@ -308,16 +308,14 @@ In non-robust models, the noise in autoregressive is z-distributed, whereas, in 
 
 Single transition means all groups will have one transition matrix and separate group transition means different groups will have different transition matrices. If the size of the data is small, we don't recommend modeling your data with separate group transitions.
 
-Notes:
-
-To attain accurate results, we recommend training at least 100 models, each with at least 1000 iterations by setting `--num-iter 1000`. After all the models are trained, you can use `moseq2-viz get-best-model` to find the best model that matches the PC changepoints.
+**Notes: **To attain accurate results, we recommend training at least 100 models, each with at least 1000 iterations by setting `--num-iter 1000`. After all the models are trained, you can use `moseq2-viz get-best-model` to find the best model that matches the PC changepoints.
 ***
 
 1. Non-Robust (z-distributed) Single Transition Graph ARHMM
 The noise in autoregressive is Gaussian and all groups are modeled with one single transition matrix.
 ```bash
 # assuming you are in the same directory as _pca
-moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p 
+moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p --index ./moseq2-index.yaml
 ```
 
 2. Non-Robust (z-distributed) Separate Group Transition Graph ARHMM
@@ -329,13 +327,13 @@ moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p --index ./moseq
 3. Robust (t-distributed) Single Transition Graph ARHMM
 ```bash
 # assuming you are in the same directory as _pca
-moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p --robust
+moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p --index ./moseq2-index.yaml --robust
 ```
 
 4. Robust (t-distributed) Separate Group Transition Graph ARHMM
 ```bash
 # assuming you are in the same directory as _pca
-moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p --robust --separate-trans
+moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p --index ./moseq2-index.yaml --robust --separate-trans
 ```
 
 The most important free parameter is `kappa`, which corresponds to the model's prior probability distribution for outputted syllable durations. By default, kappa is set to the total number of frames in the dataset**. Increasing the value of kappa will increase the outputted syllable durations by the model, and vice versa. To find the best kappa value that matches the PC score changepoints, you can use `moseq2-model kappa-scan` to run models with a series of kappa values. You can find more information about the CLI options by running `moseq2-model kappa-scan --help`.
