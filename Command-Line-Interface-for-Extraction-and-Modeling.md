@@ -323,7 +323,7 @@ moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p
 2. Non-Robust (z-distributed) Separate Group Transition Graph ARHMM
 ```bash
 # assuming you are in the same directory as _pca
-moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p --separate-trans
+moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p --index ./moseq2-index.yaml --separate-trans
 ```
 
 3. Robust (t-distributed) Single Transition Graph ARHMM
