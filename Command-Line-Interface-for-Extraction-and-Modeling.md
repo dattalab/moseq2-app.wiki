@@ -308,7 +308,7 @@ In non-robust models, the noise in autoregressive is z-distributed, whereas, in 
 
 Single transition means all groups will have one transition matrix and separate group transition means different groups will have different transition matrices. If the size of the data is small, we don't recommend modeling your data with separate group transitions.
 
-**Notes: **To attain accurate results, we recommend training at least 100 models, each with at least 1000 iterations by setting `--num-iter 1000`. After all the models are trained, you can use `moseq2-viz get-best-model` to find the best model that matches the PC changepoints.
+**Note:** To attain accurate results, we recommend training at least 100 models, each with at least 1000 iterations by setting `--num-iter 1000`. After all the models are trained, you can use `moseq2-viz get-best-model` to find the best model that matches the PC changepoints.
 ***
 
 1. Non-Robust (z-distributed) Single Transition Graph ARHMM
