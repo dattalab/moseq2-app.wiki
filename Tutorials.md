@@ -5,13 +5,13 @@
 ## Video Tutorials
 **Installation**
 - Installing MoSeq on MacOS using Docker
-  - [Video](https://www.youtube.com/watch?v=RxXmvOIxRTk)
+  - [Video](https://www.youtube.com/watch?v=WJpnvL6n0Zk)
   - [Instructions](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Docker)
 - Installing MoSeq on MacOS using Conda
   - [Video](https://www.youtube.com/watch?v=g745HbpqayA)
   - [Instructions](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Conda)
 - Installing MoSeq on Windows using Docker
-  - [Video](https://www.youtube.com/watch?v=RxXmvOIxRTk)
+  - [Video](https://www.youtube.com/watch?v=WJpnvL6n0Zk)
   - [Instructions](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Windows-using-Docker)
 - Installing MoSeq on Linux using Conda
   - [Video](https://www.youtube.com/watch?v=-lOLqQL7liA)
