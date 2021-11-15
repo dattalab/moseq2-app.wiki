@@ -8,27 +8,26 @@
   - [Video](https://www.youtube.com/watch?v=WJpnvL6n0Zk)
   - [Instructions](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Docker)
 - Installing MoSeq on MacOS using Conda
-  - [Video](https://www.youtube.com/watch?v=g745HbpqayA)
+  - [Video](https://www.youtube.com/watch?v=S5M7u1ia69c)
   - [Instructions](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Conda)
 - Installing MoSeq on Windows using Docker
   - [Video](https://www.youtube.com/watch?v=WJpnvL6n0Zk)
   - [Instructions](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Windows-using-Docker)
 - Installing MoSeq on Linux using Conda
-  - [Video](https://www.youtube.com/watch?v=-lOLqQL7liA)
+  - [Video](https://www.youtube.com/watch?v=_Pt4k6SEjq0)
   - [Instructions](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Linux-using-Conda)
 
 
 **Analysis Pipeline**
 - Extraction and Modeling
-  - [Notbook Video Part 1](https://youtu.be/OtWDxEuWJPo)
-  - [Notbook Video Part 2](https://youtu.be/0rGRrGlRRzA)
+  - [Notbook Video](https://www.youtube.com/watch?v=nfYjAjaZu-s)
   - [Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions)
-  - [CLI Video](https://youtu.be/FKYWnQy0Q1c)
+  - [CLI Video](https://www.youtube.com/watch?v=ztKdF6Asnm0)
   - [CLI Instructions](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling)
 
 - Visualization
 
-  - [Notbook Video](https://youtu.be/1aiuR-T2AtU)
+  - [Notbook Video](https://www.youtube.com/watch?v=rjcGjZeINz4)
   - [Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions)
-  - [CLI Video](https://youtu.be/DOgtkxY_V1A)
+  - [CLI Video](https://www.youtube.com/watch?v=zHNERPpid_g)
   - [CLI Instructions](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization)
