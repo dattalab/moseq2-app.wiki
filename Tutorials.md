@@ -29,5 +29,5 @@
 
   - [Notebook Video](https://drive.google.com/file/d/18bExsaoMF93TGx6BJ8NaJilpSSmFCXnp/view?usp=sharing)
   - [Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions)
-  - [CLI Video](hhttps://drive.google.com/file/d/1oCwu6A5HiJ1HFbtKS6I-HyGVL_QWyv2u/view?usp=sharing)
+  - [CLI Video](https://drive.google.com/file/d/1oCwu6A5HiJ1HFbtKS6I-HyGVL_QWyv2u/view?usp=sharing)
   - [CLI Instructions](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization)
