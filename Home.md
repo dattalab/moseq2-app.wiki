@@ -50,9 +50,9 @@ Updated 08/20/2021.
 # Latest versions
  - `moseq2-extract==1.0.1beta`
  - `moseq2-pca==1.0.1beta`
- - `moseq2-model==1.0.0beta`
- - `moseq2-viz==1.0.1beta`
- - `moseq2-app==1.0.1beta`
+ - `moseq2-model==1.0.1beta`
+ - `moseq2-viz==1.0.2beta`
+ - `moseq2-app==1.0.2beta`
 
 
 
