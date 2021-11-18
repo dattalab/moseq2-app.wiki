@@ -1,4 +1,8 @@
-## 1.0.1beta / 08-20-2021
+## 1.0.2beta / 11-18-2021
+- Update to moseq2-app == 1.0.2beta
+- Update to moseq2-model == 1.0.1beta
+- Update to moseq2-viz == 1.0.2beta
+## 1.0.1beta / 11-08-2021
 - Update to moseq2-extract == 1.0.1beta
 - Update to moseq2-pca == 1.0.1beta
 - Update to moseq2-viz == 1.0.1beta
