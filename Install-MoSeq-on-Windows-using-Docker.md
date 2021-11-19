@@ -23,7 +23,7 @@ For example, you can create a folder on your Desktop called `example_data` and s
 
 ## Step 4: Download the MoSeq Container Image to Install MoSeq and Launch the Container
 In your Start menu, search for `cmd` to launch CMD, the Windows default command-line interpreter.
-Navigate to the directory that your data lives using `cd`. When you are in the right directory, you should see your data in the directory when you run `dir`. The absolute path to your data folder is on the left side of the prompt.
+Navigate to the directory that your data lives using `cd`. When you are in the right directory, you should see your data in the directory when you run `dir`. The absolute path to your data folder is on the left side of the prompt. If your data folder name is `example_data`, when you run `dir` in the right directory, you should see `example_data`.
 
 To download the MoSeq Container Image and connect your data folder to the container, run
 <!---need to change to latest version everytime-->
