@@ -25,6 +25,7 @@ For example, you can create a folder on your Desktop called `example_data` and s
 ## Step 4: Download the MoSeq Container Image to Install MoSeq and Launch the Container
 In your terminal, navigate to the directory that has your data folder using `cd`. When you are in the right directory, you should see your data folder in the directory when you run `ls`. If your data folder name is `example_data`, when you run `ls` in the right directory, you should see `example_data`.
 
+Email <dattalab@hms.harvard.edu> to get access to the MoSeq Docker container image before running the following command if you haven't already done so.
 To download the MoSeq Container Image and connect your data folder to the container, run
 <!---need to change to latest version everytime-->
 ```bash
