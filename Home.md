@@ -12,7 +12,7 @@ Welcome to MoSeq2 Wiki!
 
 This wiki contains documentation for how to set up hardware, how to acquire data, and how to install and run the full MoSeq2 pipeline.  Note that the documentation reflects the latest release versions of the codebase.
 
-Updated 08/20/2021.
+Updated 11/08/2021.
 
 # Useful Links
 ### [Experiment Setup](https://github.com/dattalab/moseq2-app/wiki/Experimental-Setup)
