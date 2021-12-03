@@ -99,5 +99,23 @@ moseq2-pca == 1.0.1beta
 moseq2-model == 1.0.1beta
 moseq2-viz == 1.0.2beta
 ```
+
+## Common failure modes
+**GitHub authentication errors**
+_I input my GitHub password but I run into authentication errors_
+You may need to follow the [official documentation](https://docs.github.com/en/github/authenticating-to-github/securing-your-account-with-two-factor-authentication-2fa/accessing-github-using-two-factor-authentication#using-two-factor-authentication-with-the-command-line) to generate a personal token as your password and input the token whenever you are prompted to input your password. You may want to save the personal token somehow because you will be prompted to input the token in both step 5 and step 7.
+
+_I am not able to install `autoregressive` and `pyshmm`_
+Repeat step 4 and make sure you have `gcc-7` and `g++-7` in your environment and the paths should be exported using the following command:
+```bash
+export CC="$(which gcc-7)"
+export CXX="$(which g++-7)"
+```
+Run the following commands to check if the environment variables are correctly set:
+```bash
+echo $CC
+echo $CXX
+```
+
 ## Try Our Test Data
 Now you should have MoSeq installed in your environment. If you want to explore MoSeq functionalities, check out our [test data](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data). 
