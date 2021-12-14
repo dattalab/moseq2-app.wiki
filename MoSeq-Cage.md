@@ -10,7 +10,7 @@ Note: the orientation of the nut is crucial! Please be sure the lip of the nut i
 
 ### Step 2
 
-Make 4 right angles with one short 19.5" beam and one long beam, like this:
+Make 4 right angles with one short 19.5" (49.5cm) beam and one long beam, like this:
 
 ![](https://github.com/dattalab/moseq2-docs/blob/master/media/images/cage/right_angle.JPG)
 
@@ -34,7 +34,7 @@ Then, make the bottom:
 ### Step 4: The Top
 Now assemble the top portion of the cage, which will slide right into the bottom portion from Step 3 and eventually hold the Kinect.
 
-First, make two of these with 19.5" beams:
+First, make two of these with 19.5" (49.5cm) beams:
 
 ![](https://github.com/dattalab/moseq2-docs/blob/master/media/images/cage/top_bracket_beams.JPG)
 
@@ -42,13 +42,13 @@ Then, slide four inside corner brackets into those beams (these tighten with a 1
 
 ![](https://github.com/dattalab/moseq2-docs/blob/master/media/images/cage/inside_corner_bracket_install.JPG)
 
-Next, assemble the tube bracket -- this will hold a tube that the Kinect will be secured to. Slide two nuts (80/20 part #3202) into an 18.5" 80/20 beam, then secure the bracket to the beam:
+Next, assemble the tube bracket -- this will hold a tube that the Kinect will be secured to. Slide two nuts (80/20 part #3202) into an 18.5" (47cm) 80/20 beam, then secure the bracket to the beam:
 
 ![](https://github.com/dattalab/moseq2-docs/blob/master/media/images/cage/tube_holder.jpg)
 
 Finally, assemble the top...ON THE FLOOR!  You will be sliding the inside corner brackets around in multiple directions; floor assembly makes things much easier:
 
-__NOTE: Make sure to adjust the inside-corner brackets to leave a 0.5" gap on both sides of the 18.5" bars.__ The top will not fit on the rig otherwise.
+__NOTE: Make sure to adjust the inside-corner brackets to leave a 0.5" gap on both sides of the 18.5" (47cm) bars.__ The top will not fit on the rig otherwise.
 
 ![](https://github.com/dattalab/moseq2-docs/blob/master/media/images/cage/top_full.JPG)
 
@@ -56,7 +56,7 @@ __NOTE: Make sure to adjust the inside-corner brackets to leave a 0.5" gap on bo
 After securing bolts so that no beams are sliding around, slide the top into the bottom (now a good time to phone a friend for assistance):
 
 ![](https://github.com/dattalab/moseq2-docs/blob/master/media/images/cage/top_plus_bottom.JPG)
-Note: The recommended height for Kinect video acquisition is 26.5" from the Kinect sensor to the bottom of the apparatus.  
+# [CRITICAL] Note: The recommended height for Kinect video acquisition is 26.5" (67.3cm) from the Kinect sensor to the bottom of the apparatus.  
 
 Attach the tube to another tube bracket:
 ![](https://github.com/dattalab/moseq2-docs/blob/master/media/images/cage/tube_bracket.jpg)
