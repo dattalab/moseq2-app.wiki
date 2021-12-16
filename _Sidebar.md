@@ -84,7 +84,7 @@
 
 <li><b><a href="https://github.com/dattalab/moseq2-app/wiki/Tutorials">Tutorials</a></b></li>
 <ul>
-<li><a href="https://colab.research.google.com/drive/15K0NkFdieW0R2G6Vi_X3Ac9ke__NaDEi?usp=sharing">Google Colab</a></li>
+<li><a href="https://colab.research.google.com/drive/1WV97_Ko7qu6-l8sE03DCG6SRxcua_3eX?usp=sharing">Google Colab</a></li>
 <li><a href="https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data">Download Test Data</a></li>
 <li><a href="https://github.com/dattalab/moseq2-app/wiki/Tutorials#video-tutorials">Video Tutorials</a></li>
 </ul>
