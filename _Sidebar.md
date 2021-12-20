@@ -3,8 +3,7 @@
 - [**Home**](https://github.com/dattalab/moseq2-app/wiki)
 - [**Acquisition**](https://github.com/dattalab/moseq2-app/wiki#experiment-setup)
     - [Experimental setup](https://github.com/dattalab/moseq2-app/wiki/Experimental-Setup)
-    - [Kinect2 GUI](https://github.com/dattalab/kinect2-nidaq/wiki)
-    - [Azure (beta)](https://github.com/dattalab/moseq-azure/wiki)
+    - [Acquisition user interface](https://github.com/dattalab/kinect2-nidaq/wiki)
 
 - [**MoSeq2 installation**](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Installation)
     - Local installation with conda
