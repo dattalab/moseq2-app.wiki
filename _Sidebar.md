@@ -1,37 +1,32 @@
 
+<!-- TODO: change the links and structure for acquisition -->
+- [**Home**](https://github.com/dattalab/moseq2-app/wiki)
+- [**Acquisition**](https://github.com/dattalab/moseq2-app/wiki#experiment-setup)
+    - [Experimental setup](https://github.com/dattalab/moseq2-app/wiki/Experimental-Setup)
+    - [Kinect2 GUI](https://github.com/dattalab/kinect2-nidaq/wiki)
+    - [Azure (beta)](https://github.com/dattalab/moseq-azure/wiki)
 
-<ul>
-<li><b><a href="https://github.com/dattalab/moseq2-app/wiki">Home</a></b></li>
-<li><b><a href="https://github.com/dattalab/moseq2-app/wiki/Changelog">Changelog</a></b></li>
+- [**MoSeq2 installation**](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Installation)
+    - Local installation with conda
+        - [MacOS](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Conda)
+        - [Linux](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Linux-using-Conda)
+        - [Windows (WSL2)](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq2-on-Windows-using-Conda)
+    - Docker installation
+        - [MacOS](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Docker)
+        - [Windows](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Windows-using-Docker)
 
+- [**Extraction and modeling**]()
+    <details>
+    <summary><a href="https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline">File organization</a></summary>
 
-<li><b><a href="https://github.com/dattalab/moseq2-app/wiki#experiment-setup">Acquisition</a></b></li>
-<ul>
-<li><a href="https://github.com/dattalab/moseq2-app/wiki/Experimental-Setup">Experimental Setup</a></li>
-<li><a href="https://github.com/dattalab/kinect2-nidaq/wiki">Kinect2</a></li>
-<li><a href="https://github.com/dattalab/moseq-azure/wiki">Azure (beta)</a></li>
-</ul>
-
-
-
-<li><b><a href="https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Installation">MoSeq2 Installation</a></b></li>
-<ul>
-<li><a href="https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Windows-using-Docker">Install MoSeq2 on Windows using Docker</a></li>
-<li><a href="https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq2-on-Windows-using-Conda">Install MoSeq2 on Windows using Conda</a></li>
-<li><a href="https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Docker">Install MoSeq2 on MacOS using Docker</a></li>
-<li><a href="https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Conda">Install MoSeq2 on MacOS using Conda</a></li>
-<li><a href="https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Linux-using-Conda">Install MoSeq2 on Linux using Conda</a></li>
-</ul>
-
+        - [Organizing depth recordings](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#directory-structures)
+        - [Intermediate files in the MoSeq pipeline](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#yaml-files-in-moseq-pipeline)
+    </details>
+    <details>
+    
+    </details>
 <li><b><a href="https://github.com/dattalab/moseq2-app/wiki/Analysis-Pipeline">Analysis Pipeline</a></b></li>
 <ul>
-<details>
-<summary><a href="https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline">Directory Structures and Intermediate Files</a></summary>
-<ul>
-<li><a href="https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#directory-structures">Directory Structures</a></li>
-<li><a href="https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#yaml-files-in-moseq-pipeline">yaml Files in MoSeq Pipeline</a></li>
-</ul>
-</details>
 <details>
 <summary><a href="https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions">MoSeq2 Extract Modeling Notebook Instructions</a></summary>
 <ul>
@@ -74,6 +69,8 @@
 </details>
 </ul>
 
+- [Analysis]()
+
 <li><b><a href="https://github.com/dattalab/moseq2-app/wiki/Troubleshooting-and-Tips">Troubleshooting and Tips</a></b></li>
 <ul>
 <li><a href="https://github.com/dattalab/kinect2-nidaq/wiki/Troubleshooting">Acquisition Troubleshooting</a></li>
@@ -98,4 +95,5 @@
 <li><a href="https://forms.gle/FbtEN8E382y8jF3p6">User Survey</a></li>
 </ul>
 
+<li><b><a href="https://github.com/dattalab/moseq2-app/wiki/Changelog">Changelog</a></b></li>
 </ul>

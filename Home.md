@@ -6,7 +6,7 @@
   <img src="https://drive.google.com/uc?export=view&id=1oc0_0mlN0VTZEPMQTg_hnYAC87Lb58MI" />
 </p>
 
-
+<!-- TODO: describe what the wiki is for, what is contained in it, and where to start -->
 <!---We need a better summary than this-->
 Welcome to MoSeq2 Wiki!
 
@@ -21,6 +21,7 @@ Updated 11/08/2021.
 ### [Depth Data Acquisition](https://github.com/dattalab/moseq2-app/wiki/Experimental-Setup#acquisition-software)
 [Kinect2](https://github.com/dattalab/kinect2-nidaq/wiki) | [Azure](https://github.com/dattalab/moseq-azure/wiki)
 
+<!-- TODO: break down installation into the types of people who are using MoSeq: recommend docker for people who don't know how to code at all -->
 ###  [MoSeq Installation](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Installation)
 **MacOS:** [Conda](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Conda) | [Docker](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Docker)
 
