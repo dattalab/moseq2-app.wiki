@@ -1,33 +1,37 @@
 Follow this step-by-step guide to install MoSeq via [Anaconda](https://www.anaconda.com/products/individual) on a Linux computer (i.e., Ubuntu, Debian, or CentOS).
-At the end of this tutorial, you will have a working version of MoSeq2 installed in a virtual environment managed by Anaconda.
+At the end of this tutorial, you will have a working version of MoSeq2 installed in a virtual environment managed by Conda.
 
 ## Step 0: Open your terminal application
 The following steps all take place within the terminal.
-Most Linux distributions support pressing the shorcut `ctrl+alt+T` to open a terminal. Otherwise, open up the dashboard and search for the terminal application. If you can't figure out how to open up terminal, a quick google search will have the information you're looking for.
+Most Linux distributions support pressing the shorcut `ctrl+alt+T` to open a terminal. Otherwise, open up the dashboard and search for the terminal application. If you can't figure out how to open up terminal, a quick Google search will have the information you're looking for.
 
 ## Step 1: Install `curl`
 `curl` is used to download Anaconda and (optionally) the test data. You can skip this step if `curl` is already installed.
-Check if you have `curl` by running the following in the terminal:
+
+Check if you have `curl` installed in the environment by running the following commands:
 ```bash
 which curl
 ```
-If you have `curl`, it should print out a path like `/usr/bin/curl`. Otherwise, you will see `curl not found`, and will need to install the curl package:
+If you have `curl`, it should print out a path like `/usr/bin/curl`. Otherwise, you will see `curl not found`, and will need to install `curl` by running the following commands:
 ```bash
 sudo apt update
+sudo apt upgrade
 sudo apt install curl
 ```
 
 ## Step 2: Install and configure `git`
-`git` is used to download and install the MoSeq2 app from github.
-To check if you have `git` in your environment, run:
+`git` is used to download the `moseq2-app` repository and the other MoSeq related repositories from GitHub.
+
+Check if you have `git` installed in the environment by running the following commands:
 ```bash
 which git
 ```
-Like in [step 1](#step-1-install-curl), if you have `git`, it should print out a path (i.e., `/usr/bin/git`).
-Otherwise, you will see `git not found`.
+If you have `git`, it should print out a path like `/usr/bin/git`.
+Otherwise, you will see `git not found` and will need to install `git`
 You can install it by running
 ```bash
 sudo apt update
+sudo apt upgrade
 sudo apt install git
 ```
 
@@ -49,7 +53,8 @@ Anaconda is a python environment manager that sees standard use among python dev
 It allows users to install python packages more reproducibly.
 Miniconda is a stripped down version of Anaconda that takes up less storage space.
 We're going to install Miniconda because we don't need all the extra packages Anaconda provides.
-To check if you have conda (the Ana/Miniconda program) installed in your environment, run:
+
+Check if you have `conda` (the package manage in Anaconda/Miniconda program) installed in the environment by running the following commands:
 ```bash
 which conda
 ```
@@ -68,7 +73,8 @@ We recommend that you say **yes** when the installation prompt asks if you want 
 ## Step 4: Check if `gcc` and `g++` are installed and set necessary environment variables
 One of the MoSeq2 packages (`moseq2-model`) uses compiled code to fit the AR-HMM models quickly.
 To compile the code, you need to have `gcc` and `g++` compilers installed.
-To check if you have `gcc` and `g++`, run:
+
+Check if you have `gcc` and `g++` installed in the environment by running the following commands:
 ```bash
 which gcc
 # or
@@ -77,10 +83,11 @@ which g++
 **If either command is not found**, there will be a message that says `gcc/g++ not found`, you can run the following to install `gcc` and `g++`:
 ```bash
 sudo apt update
+sudo apt upgrade
 sudo apt install build-essential
 ```
 
-Run the following to verify `gcc` and `g++` were installed:
+To ensure that you have `gcc` and `g++` installed in the environment by running the following commands:
 ```bash
 which gcc
 which g++
