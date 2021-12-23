@@ -4,12 +4,12 @@ At the end of this tutorial, you will have a working version of MoSeq2 installed
 
 ## Step 0: Install WSL2
 WSL2 with the Ubuntu distribution allows users to use Linux within the Windows
-operating system and this is necessary for intalling and using the MoSeq package suite. Please follow the [Microsoft official documentation](https://docs.microsoft.com/en-us/windows/wsl/install) to install WSL2.
+operating system and this is necessary for installing and using the MoSeq package suite. Please follow the [Microsoft official documentation](https://docs.microsoft.com/en-us/windows/wsl/install) to install WSL2.
 
 ## Step 1: Open your WSL2 Ubuntu terminal
 **The following steps all take place within the Unbuntu terminal.** 
 
-After installing WSL2 with the Ubuntu distribution, you can find the Ubuntu termial by searching for "Ubuntu" in the Start menu. If you can't figure out how to open up a terminal, a quick Google search will have the information you're looking for.
+After installing WSL2 with the Ubuntu distribution, you can find the Ubuntu terminal by searching for "Ubuntu" in the Start menu. If you can't figure out how to open up a terminal, a quick Google search will have the information you're looking for.
 
 ## Step 2: Install `curl`
 `curl` is used to download Anaconda and (optionally) the test data. You can skip this step if `curl` is already installed.
@@ -111,7 +111,7 @@ Clone `moseq2-app` repository from GitHub by running:
 ```bash
 git clone -b release https://github.com/dattalab/moseq2-app.git
 ```
-Navigate to `moseq2-app` directory by running:
+Navigate to the `moseq2-app` directory by running:
 ```bash
 cd moseq2-app
 ```
