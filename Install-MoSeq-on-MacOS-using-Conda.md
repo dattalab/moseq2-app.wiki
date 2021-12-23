@@ -2,7 +2,7 @@ Follow this step-by-step guide to install MoSeq via [Anaconda](https://www.anaco
 At the end of this tutorial, you will have a working version of MoSeq2 installed in a virtual environment managed by Conda.
 
 ## Step 0: Open your Terminal application
-The following steps all take place within the terminal. MacOS comes with Terminal app and you can find it by searching for "Terminal" in the search box in your Launchpad. If you can't figure out how to open up Terminal, you can check out [this documentation](https://support.apple.com/guide/terminal/open-or-quit-terminal-apd5265185d-f365-44cb-8b09-71a064a42125/mac) or a quick Google search will have the information you're looking for.
+The following steps all take place within the terminal. macOS comes with the Terminal app and you can find it by searching for "Terminal" in the search box in your Launchpad. If you can't figure out how to open up Terminal, you can check out [this documentation](https://support.apple.com/guide/terminal/open-or-quit-terminal-apd5265185d-f365-44cb-8b09-71a064a42125/mac) or a quick Google search will have the information you're looking for.
 
 ## Step 1: Install `curl`
 `curl` is used to download Anaconda and (optionally) the test data. You can skip this step if `curl` is already installed.
@@ -11,7 +11,7 @@ Check if you have `curl` installed in the environment by running the following c
 ```bash
 which curl
 ```
-If you have `curl`, it should print out a path like `/usr/bin/curl` and you can go to the next step. Otherwise, you will see `curl not found`, and will need to install `curl`. MacOS should come with `curl` so if the command is not found, you may need additional resources such as Google search, IT support and Apple Support etc.
+If you have `curl`, it should print out a path like `/usr/bin/curl` and you can go to the next step. Otherwise, you will see `curl not found`, and will need to install `curl`. macOS should come with `curl` so if the command is not found, you may need additional resources such as Google search, IT support, and Apple Support, etc.
 
 ## Step 2: Install and configure `git`
 `git` is used to download the `moseq2-app` repository and the other MoSeq related repositories from GitHub. You can skip to the ["remember" username and password step](#exclamation-important-exclamation-you-must-run-the-following-git-command-to-remember-the-username-and-password-to-avoid-installation-failure-due-to-github-authentication) if `git` is already installed.
@@ -20,15 +20,15 @@ Check if you have `git` installed in the environment by running the following co
 ```bash
 which git
 ```
-If you have `git`, it should print out a path like `/usr/bin/git` and you can go to the next step. Otherwise, you will see `git not found` and please follow the Installing on macOS section in the [official documentation](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git/) to install git.
+If you have `git`, it should print out a path like `/usr/bin/git` and you can go to the next step. Otherwise, you will see `git not found`, and please follow the Installing on macOS section in the [official documentation](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git/) to install git.
 
 ### :exclamation: **Important** :exclamation:: you must run the following `git` command to "remember" the username and password to avoid installation failure due to GitHub authentication. 
 
 Later in the installation, you will be asked to provide your GitHub username and password to download all the packages in the MoSeq2 package suite.
 
-Since each package is private, they all require username and password for authentication. Many beta testers have reported issues when installing MoSeq2 this way because it is easy to mistype passwords.
+Since each package is private, they all require a username and password for authentication. Many beta testers have reported issues when installing MoSeq2 this way because it is easy to mistype passwords.
 
-To avoid this failure mode, run following command to make sure you only have to type in your github username and password once during the installation process.
+To avoid this failure mode, run the following command to make sure you only have to type in your GitHub username and password once during the installation process.
 ```bash
 git config --global credentials.helper osxkeychain
 ```
@@ -37,9 +37,9 @@ Find more information [here](https://git-scm.com/book/en/v2/Git-Tools-Credential
 ## Step 3: Install Anaconda/Miniconda
 Anaconda is a distribution of python and Miniconda is a minimal version of Anaconda. Conda is the package and virtual environment management component of Anaconda/Miniconda. It allows users to install python packages and set up virtual environments more reproducibly.
 
-Miniconda is sufficient for MoSeq2 package suite because we don't need all the extra packages Anaconda provides. You can skip this step if Anaconda/Miniconda is already installed.
+Miniconda is sufficient for the MoSeq2 package suite because we don't need all the extra packages Anaconda provides. You can skip this step if Anaconda/Miniconda is already installed.
 
-Check if you have `conda` (the package manage in Anaconda/Miniconda program) installed in the environment by running the following commands:
+Check if you have `conda` (the package manager in Anaconda/Miniconda program) installed in the environment by running the following commands:
 ```bash
 conda info
 ```
@@ -55,7 +55,7 @@ We recommend that you say **yes** when the installation prompt asks if you want 
 :exclamation: :grey_exclamation: **STOP!** :exclamation: :grey_exclamation: You must restart the terminal before continuing. Close the window, open a new one and move on to step 4. Restarting the terminal allows the new conda and python packages to be accessible by the terminal. This is important for [step 6](#step-6-create-a-conda-environment-using-moseq2-envyaml) and beyond. 
 
 ## Step 4: Check if `gcc-7` and `g++-7` are installed and set necessary environment variables
-One of the MoSeq2 packages (`moseq2-model`) uses compiled code to fit the AR-HMM models quickly. To compile the code, you need to have `gcc-7` and `g++-7` compilers installed. You can skip this step if `gcc-7` and `g++-7` are already installed and the enviroment variables are set.
+One of the MoSeq2 packages (`moseq2-model`) uses compiled code to fit the AR-HMM models quickly. To compile the code, you need to have `gcc-7` and `g++-7` compilers installed. You can skip this step if `gcc-7` and `g++-7` are already installed and the environment variables are set.
 
 Check if you have `gcc-7` and `g++-7` installed in the environment by running the following commands:
 ```bash
@@ -63,7 +63,7 @@ which gcc-7
 which g++-7
 ```
 
-If you have `gcc-7` and `g++-7`, it should print out paths like `/usr/bin/gcc-7` and `/usr/bin/g++-7`, and you can go to the next step. Otherwise, you will see `gcc/g++ not found` or no command output, and we recommend using [homebrew](https://brew.sh/) to install the `gcc-7` and `g++-7`. Please check out [the official documentation for homebrew](https://brew.sh/) if you don't have `homebrew` in your environment.
+If you have `gcc-7` and `g++-7`, it should print out paths like `/usr/bin/gcc-7` and `/usr/bin/g++-7`, and you can go to the [setting environment variable step](#exclamation-important-exclamation-you-must-run-the-following-commands-to-set-the-environment-variables-to-point-to-gcc-7-and-g-7-to-ensure-the-code-is-compiled-correctly). Otherwise, you will see `gcc/g++ not found` or no command output, and we recommend using [homebrew](https://brew.sh/) to install the `gcc-7` and `g++-7`. Please check out [the official documentation for homebrew](https://brew.sh/) if you don't have `homebrew` in your environment.
 
 After you install `homebrew`, you can run the following to install `gcc-7` and `g++-7`:
 ```bash
