@@ -112,20 +112,20 @@ cd moseq2-app
 ### :exclamation: STOP: :exclamation: read this section carefully to avoid authentication failure
 
 `moseq2-app` is a private repository so you will be prompted to input your username and password running the code block above.
+
 Importantly, if you have 2-Factor Authentication (2FA) enabled, **you must generate a personal token and use that as your password in place of your log-in password**.
 Learn more about generating this password [here](https://docs.github.com/en/github/authenticating-to-github/securing-your-account-with-two-factor-authentication-2fa/accessing-github-using-two-factor-authentication#using-two-factor-authentication-with-the-command-line).
 
 To determine of you have 2FA enabled, go to your profile and navigate to the [account security tab in settings](https://github.com/settings/security). Next to the "Two-factor authentication" header, you should see a button that says "Enabled" or "Disabled". We recommend that you enable 2FA as it provides more security.
 
 ## Step 6: Create a conda Environment using `moseq2-env.yaml`
-Create a conda environment to install MoSeq2 package suite.
+Create a conda environment to install MoSeq2 package suite. This creates a new conda environment with the name `moseq2-app` where all MoSeq2 related packages will be installed.
+
 Navigate to the `moseq2-app` folder (if you have followed [step 5](#step-5-clone-download-the-moseq2-app-repository) exactly, you should already be in the folder) and run:
 ```bash
 # assuming you're in the moseq2-app directory
 conda env create -n moseq2-app --file scripts/moseq2-env.yaml
 ```
-
-This creates a new conda environment with the name `moseq2-app` where all MoSeq2 related packages will be installed.
 
 ## Step 7: Activate the Conda Environment and install `moseq2-app` and the Related Packages
 This is the actual installation step that installs `moseq2-app` and all the python packages that it depends on.
