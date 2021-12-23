@@ -109,7 +109,7 @@ Clone `moseq2-app` repository from GitHub by running:
 ```bash
 git clone -b release https://github.com/dattalab/moseq2-app.git
 ```
-Navigate to `moseq2-app` directory by running:
+Navigate to the `moseq2-app` directory by running:
 ```bash
 cd moseq2-app
 ```
