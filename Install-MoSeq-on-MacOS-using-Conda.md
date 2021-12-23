@@ -99,7 +99,7 @@ Learn more about generating this password [here](https://docs.github.com/en/gith
 To determine of you have 2FA enabled, go to your profile and navigate to the [account security tab in settings](https://github.com/settings/security). Next to the "Two-factor authentication" header, you should see a button that says "Enabled" or "Disabled". We recommend that you enable 2FA as it provides more security.
 
 ## Step 6: Create a conda Environment using `moseq2-env.yaml`
-Create a conda environment to install MoSeq2 package suite. This creates a new conda environment with the name `moseq2-app` where all MoSeq2 related packages will be installed.
+Create a conda environment to install the MoSeq2 package suite. This creates a new conda environment with the name `moseq2-app` where all MoSeq2 related packages will be installed.
 
 Navigate to the `moseq2-app` folder (if you have followed [step 5](#step-5-clone-download-the-moseq2-app-repository) exactly, you should already be in the folder) and run:
 ```bash
@@ -117,7 +117,7 @@ conda activate moseq2-app
 **Notes:** If you get any errors running that script, open the script in a text file and run each line of the script independently. This will help you (and us) figure out where the error is occurring.
 
 ## Step 8: Check If All the Related Packages are Successfully Installed
-Finally, verify that all the MoSeq2 related packages are installed by checking version number of each package. You can print the version number of each package by runing the following commands:
+Finally, verify that all the MoSeq2 related packages are installed by checking the version number of each package. You can print the version number of each package by running the following commands:
 ```bash
 moseq2-extract --version
 # moseq2-extract, version 1.0.1b0
