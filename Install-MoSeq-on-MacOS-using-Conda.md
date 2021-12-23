@@ -63,7 +63,7 @@ which gcc-7
 which g++-7
 ```
 
-If you have `gcc-7` and `g++-7`, it should print out paths like `/usr/bin/gcc-7` and `/usr/bin/g++-7`, and you can go to the [setting environment variable step](#exclamation-important-exclamation-you-must-run-the-following-commands-to-set-the-environment-variables-to-point-to-gcc-7-and-g-7-to-ensure-the-code-is-compiled-correctly). Otherwise, you will see `gcc/g++ not found` or no command output, and we recommend using [homebrew](https://brew.sh/) to install the `gcc-7` and `g++-7`. Please check out [the official documentation for homebrew](https://brew.sh/) if you don't have `homebrew` in your environment.
+If you have `gcc-7` and `g++-7`, it should print out paths like `/usr/bin/gcc-7` and `/usr/bin/g++-7`, and you can go to the [set environment variable step](#exclamation-important-exclamation-you-must-run-the-following-commands-to-set-the-environment-variables-to-point-to-gcc-7-and-g-7-to-ensure-the-code-is-compiled-correctly). Otherwise, you will see `gcc/g++ not found` or no command output, and we recommend using [homebrew](https://brew.sh/) to install the `gcc-7` and `g++-7`. Please check out [the official documentation for homebrew](https://brew.sh/) if you don't have `homebrew` in your environment.
 
 After you install `homebrew`, you can run the following to install `gcc-7` and `g++-7`:
 ```bash
