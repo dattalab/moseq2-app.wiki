@@ -3,7 +3,7 @@ At the end of this tutorial, you will have a working version of MoSeq2 installed
 
 ## Step 0: Open your terminal application
 The following steps all take place within the terminal.
-Most Linux distributions support pressing the shorcut `ctrl+alt+T` to open a terminal. Otherwise, open up the dashboard and search for the terminal application. If you can't figure out how to open up terminal, a quick Google search will have the information you're looking for.
+Most Linux distributions support pressing the shortcut `ctrl+alt+T` to open a terminal. Otherwise, open up the dashboard and search for the terminal application. If you can't figure out how to open up a terminal, a quick Google search will have the information you're looking for.
 
 ## Step 1: Install `curl`
 `curl` is used to download Anaconda and (optionally) the test data. You can skip this step if `curl` is already installed.
@@ -26,7 +26,7 @@ Check if you have `git` installed in the environment by running the following co
 ```bash
 which git
 ```
-If you have `git`, it should print out a path like `/usr/bin/git` and you can go to the next step. Otherwise, you will see `git not found` and will need to install `git` by running command :
+If you have `git`, it should print out a path like `/usr/bin/git` and you can go to the next step. Otherwise, you will see `git not found` and will need to install `git` by running the following commands:
 ```bash
 sudo apt update
 sudo apt upgrade
@@ -39,9 +39,9 @@ If the installation code block above fails, visit the [official documentation](h
 
 Later in the installation, you will be asked to provide your GitHub username and password to download all the packages in the MoSeq2 package suite.
 
-Since each package is private, they all require username and password for authentication. Many beta testers have reported issues when installing MoSeq2 this way because it is easy to mistype passwords.
+Since each package is private, they all require a username and password for authentication. Many beta testers have reported issues when installing MoSeq2 this way because it is easy to mistype passwords.
 
-To avoid this failure mode, run following command to make sure you only have to type in your github username and password once during the installation process.
+To avoid this failure mode, run the following command to make sure you only have to type in your GitHub username and password once during the installation process.
 ```bash
 git config --global credential.helper cache
 ```
@@ -50,9 +50,9 @@ Find more information [here](https://git-scm.com/book/en/v2/Git-Tools-Credential
 ## Step 3: Install Anaconda/Miniconda
 Anaconda is a distribution of python and Miniconda is a minimal version of Anaconda. Conda is the package and virtual environment management component of Anaconda/Miniconda. It allows users to install python packages and set up virtual environments more reproducibly.
 
-Miniconda is sufficient for MoSeq2 package suite because we don't need all the extra packages Anaconda provides. You can skip this step if Anaconda/Miniconda is already installed.
+Miniconda is sufficient for the MoSeq2 package suite because we don't need all the extra packages Anaconda provides. You can skip this step if Anaconda/Miniconda is already installed.
 
-Check if you have `conda` (the package manage in Anaconda/Miniconda program) installed in the environment by running the following commands:
+Check if you have `conda` (the package manager in Anaconda/Miniconda program) installed in the environment by running the following commands:
 ```bash
 conda info
 ```
@@ -94,7 +94,7 @@ Make sure your `gcc` version is at least 6 or higher and you can check the versi
 ```bash
 gcc --version
 ```
-In following example output, `gcc` is version `10.2.1`. If your `gcc` version is lower than 6, proceed with the following installation steps at your own risk.
+In the following example output, `gcc` is version `10.2.1`. If your `gcc` version is lower than 6, proceed with the following installation steps at your own risk.
 ```bash
 # gcc (Debian 10.2.1-6) 10.2.1 20210110
 # Copyright (C) 2020 Free Software Foundation, Inc.
@@ -116,10 +116,10 @@ cd moseq2-app
 Importantly, if you have 2-Factor Authentication (2FA) enabled, **you must generate a personal token and use that as your password in place of your log-in password**.
 Learn more about generating this password [here](https://docs.github.com/en/github/authenticating-to-github/securing-your-account-with-two-factor-authentication-2fa/accessing-github-using-two-factor-authentication#using-two-factor-authentication-with-the-command-line).
 
-To determine of you have 2FA enabled, go to your profile and navigate to the [account security tab in settings](https://github.com/settings/security). Next to the "Two-factor authentication" header, you should see a button that says "Enabled" or "Disabled". We recommend that you enable 2FA as it provides more security.
+To determine if you have 2FA enabled, go to your profile and navigate to the [account security tab in settings](https://github.com/settings/security). Next to the "Two-factor authentication" header, you should see a button that says "Enabled" or "Disabled". We recommend that you enable 2FA as it provides more security.
 
 ## Step 6: Create a conda Environment using `moseq2-env.yaml`
-Create a conda environment to install MoSeq2 package suite. This creates a new conda environment with the name `moseq2-app` where all MoSeq2 related packages will be installed.
+Create a conda environment to install the MoSeq2 package suite. This creates a new conda environment with the name `moseq2-app` where all MoSeq2 related packages will be installed.
 
 Navigate to the `moseq2-app` folder (if you have followed [step 5](#step-5-clone-download-the-moseq2-app-repository) exactly, you should already be in the folder) and run:
 ```bash
@@ -138,7 +138,7 @@ conda activate moseq2-app
 **Notes:** If you get any errors running that script, open the script in a text file and run each line of the script independently. This will help you (and us) figure out where the error is occurring.
 
 ## Step 8: Check If All the Related Packages are Successfully Installed
-Finally, verify that all the MoSeq2 related packages are installed by checking version number of each package. You can print the version number of each package by runing the following commands:
+Finally, verify that all the MoSeq2 related packages are installed by checking the version number of each package. You can print the version number of each package by running the following commands:
 ```bash
 moseq2-extract --version
 # moseq2-extract, version 1.0.1b0
