@@ -20,7 +20,7 @@ sudo apt install curl
 ```
 
 ## Step 2: Install and configure `git`
-`git` is used to download the `moseq2-app` repository and the other MoSeq related repositories from GitHub.
+`git` is used to download the `moseq2-app` repository and the other MoSeq related repositories from GitHub. You can skip to the ["remember" username and password step](#exclamation-important-exclamation-you-must-run-the-following-git-command-to-remember-the-username-and-password-to-avoid-installation-failure-due-to-github-authentication) if `git` is already installed.
 
 Check if you have `git` installed in the environment by running the following commands:
 ```bash
@@ -50,7 +50,7 @@ Find more information [here](https://git-scm.com/book/en/v2/Git-Tools-Credential
 ## Step 3: Install Anaconda/Miniconda
 Anaconda is a distribution of python and Miniconda is a minimal version of Anaconda. Conda is the package and virtual environment management component of Anaconda/Miniconda. It allows users to install python packages and set up virtual environments more reproducibly.
 
-We're going to install Miniconda because we don't need all the extra packages Anaconda provides.
+Miniconda is sufficient for MoSeq2 package suite because we don't need all the extra packages Anaconda provides. You can skip this step if Anaconda/Miniconda is already installed.
 
 Check if you have `conda` (the package manage in Anaconda/Miniconda program) installed in the environment by running the following commands:
 ```bash
@@ -68,7 +68,7 @@ We recommend that you say **yes** when the installation prompt asks if you want 
 :exclamation: :grey_exclamation: **STOP!** :exclamation: :grey_exclamation: You must restart the terminal before continuing. Close the window, open a new one and move on to step 4. Restarting the terminal allows the new conda and python packages to be accessible by the terminal. This is important for [step 6](#step-6-create-a-conda-environment-using-moseq2-envyaml) and beyond. 
 
 ## Step 4: Check if `gcc` and `g++` are installed and set necessary environment variables
-One of the MoSeq2 packages (`moseq2-model`) uses compiled code to fit the AR-HMM models quickly. To compile the code, you need to have `gcc` and `g++` compilers installed.
+One of the MoSeq2 packages (`moseq2-model`) uses compiled code to fit the AR-HMM models quickly. To compile the code, you need to have `gcc` and `g++` compilers installed. You can skip this step if `gcc` and `g++` (version at least 6) are already installed.
 
 Check if you have `gcc` and `g++` installed in the environment by running the following commands:
 ```bash
@@ -81,7 +81,6 @@ If you have `gcc` and `g++`, it should print out paths like `/usr/bin/gcc` and `
 sudo apt update
 sudo apt upgrade
 sudo apt install build-essential
-sudo apt install g++ -y
 ```
 
 Run the following commands again to ensure that you have installed `gcc` and `g++` correctly in the environment:
@@ -101,18 +100,6 @@ In following example output, `gcc` is version `10.2.1`. If your `gcc` version is
 # Copyright (C) 2020 Free Software Foundation, Inc.
 # This is free software; see the source for copying conditions.  There is NO
 # warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
-```
-
-
-To ensure the right compiler is used in the installation, you need to set the environment variables to point to the `gcc` and `g++` paths. Run the following command to set the environment variables:
-```bash
-export CC="$(which gcc)"
-export CXX="$(which g++)"
-```
-The two `export` commands have no outputs. If you like to see if the environment variables are correctly set, run the following command and you should see the same paths as `which gcc` and `which g++`:
-```
-echo $CC
-echo $CXX
 ```
 
 ## Step 5: Clone (download) the `moseq2-app` repository
