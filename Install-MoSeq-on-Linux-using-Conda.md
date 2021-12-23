@@ -1,8 +1,10 @@
 Follow this step-by-step guide to install MoSeq via [Anaconda](https://www.anaconda.com/products/individual) on a Linux computer (i.e., Ubuntu, Debian, or CentOS).
+
 At the end of this tutorial, you will have a working version of MoSeq2 installed in a virtual environment managed by Conda.
 
 ## Step 0: Open your terminal application
-The following steps all take place within the terminal.
+**The following steps all take place within the terminal.**
+
 Most Linux distributions support pressing the shortcut `ctrl+alt+T` to open a terminal. Otherwise, open up the dashboard and search for the terminal application. If you can't figure out how to open up a terminal, a quick Google search will have the information you're looking for.
 
 ## Step 1: Install `curl`
@@ -103,9 +105,12 @@ In the following example output, `gcc` is version `10.2.1`. If your `gcc` versio
 ```
 
 ## Step 5: Clone (download) the `moseq2-app` repository
-Clone `moseq2-app` repository from GitHub:
+Clone `moseq2-app` repository from GitHub by running:
 ```bash
 git clone -b release https://github.com/dattalab/moseq2-app.git
+```
+Navigate to `moseq2-app` directory by running:
+```bash
 cd moseq2-app
 ```
 
@@ -118,8 +123,8 @@ Learn more about generating this password [here](https://docs.github.com/en/gith
 
 To determine if you have 2FA enabled, go to your profile and navigate to the [account security tab in settings](https://github.com/settings/security). Next to the "Two-factor authentication" header, you should see a button that says "Enabled" or "Disabled". We recommend that you enable 2FA as it provides more security.
 
-## Step 6: Create a conda Environment using `moseq2-env.yaml`
-Create a conda environment to install the MoSeq2 package suite. This creates a new conda environment with the name `moseq2-app` where all MoSeq2 related packages will be installed.
+## Step 6: Create a Conda environment using `moseq2-env.yaml`
+Create a Conda environment to install the MoSeq2 package suite. This creates a new conda environment with the name `moseq2-app` where all MoSeq2 related packages will be installed.
 
 Navigate to the `moseq2-app` folder (if you have followed [step 5](#step-5-clone-download-the-moseq2-app-repository) exactly, you should already be in the folder) and run:
 ```bash
@@ -127,7 +132,7 @@ Navigate to the `moseq2-app` folder (if you have followed [step 5](#step-5-clone
 conda env create -n moseq2-app --file scripts/moseq2-env.yaml
 ```
 
-## Step 7: Activate the Conda Environment and install `moseq2-app` and the Related Packages
+## Step 7: Activate the Conda environment and install `moseq2-app` and the related packages
 This is the actual installation step that installs `moseq2-app` and all the python packages that it depends on.
 ```bash
 # activate the new conda environment
