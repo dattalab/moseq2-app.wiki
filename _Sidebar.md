@@ -6,7 +6,7 @@
     - [Acquisition user interface](https://github.com/dattalab/kinect2-nidaq/wiki)
 
 - [**MoSeq2 installation**](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Installation)
-    - Local installation with conda
+    - Conda isntallation
         - [MacOS](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Conda)
         - [Linux](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Linux-using-Conda)
         - [Windows (WSL2)](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq2-on-Windows-using-Conda)
