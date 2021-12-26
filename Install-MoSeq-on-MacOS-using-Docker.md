@@ -27,16 +27,18 @@ The data folder is mounted to the Docker container that has the MoSeq2 package s
 
 For example, you can create a folder on your Desktop called `example_data` and store the data there.
 
-**Step 4 - 6 are in your terminal**
+## Step 4: Open your Terminal application
+**Step 5 - 7 take place within your terminal**
+MacOS comes with the Terminal app and you can find it by searching for "Terminal" in the search box in your Launchpad. If you can't figure out how to open up Terminal, you can check out [this documentation](https://support.apple.com/guide/terminal/open-or-quit-terminal-apd5265185d-f365-44cb-8b09-71a064a42125/mac) or a quick Google search will have the information you're looking for.
 
-## Step 4: Pull (download) the MoSeq2 Docker image and Launch the Container
+## Step 5: Pull (download) the MoSeq2 Docker image and Launch the Container
 This is the actual step that pulls (downloads) the Docker image with the MoSeq2 package suite and launches the container. If the image has not been downloaded, the command will download the image and launch the container. Otherwise, the command will launch the container.
 
 In your terminal, navigate to the directory that has your data folder using `cd`. When you are in the right directory, you should see your data folder in the directory when you run `ls`. If your data folder name is `example_data`, when you run `ls` in the right directory, you should see `example_data`.
 
 Email <dattalab@hms.harvard.edu> to get access to the MoSeq Docker container image and sign in to Docker Desktop before running the following command if you haven't already done so.
 
-To download the MoSeq Container Image and connect your data folder to the container, run
+To download the doker image, and/or launch the container, and mount your data folder to the container, run
 <!---need to change to latest version everytime-->
 ```bash
 docker run -ti -p 8888:8888 -v $(pwd)/example_data:/root/data dattalab/moseq2:v1.0.2beta
@@ -74,7 +76,7 @@ moseq2-model --help
 moseq2-viz --help
 ```
 
-## Step 5: Run Jupyter Notebooks
+## Step 6: Run Jupyter Notebooks
 The MoSeq2 package suite comes with a series of Jupyter notebooks for the MoSeq analysis pipeline. You can use the notebooks to run the MoSeq analysis pipeline that includes extraction, PCA, modeling, analysis, and visualization.
 
 To use the Jupyter notebooks, run
@@ -89,19 +91,19 @@ jupyter notebook --port=8888 --ip=0.0.0.0 --no-browser --allow-root
 Copy the bottom URL to your browser, and you should see the data and the Jupyter notebooks.
 ![Docker Jupyter notebook](https://github.com/dattalab/moseq2-app/blob/release/media/dockernotebook.png)
 
-**Notes:** Please ensure there are no other instances of Jupyter server running when you use the Jupyter notebooks in the container. The container uses port 8888 and that may clash with the existing Jupyter server instance. Alternatively, you can change `docker run -ti -p <some port that's not in use>:8888 -v <data folder path>:/root/data dattalab/moseq2:v1.0.2beta`. eg. `docker run -ti -p 8889:8888 -v <data folder path>:/root/data dattalab/moseq2:v1.0.2beta`
+**Notes:** Please ensure there are no other instances of the Jupyter server running when you use the Jupyter notebooks in the container. The container uses port 8888 and that may clash with the existing Jupyter server instance. Alternatively, you can change `docker run -ti -p <some port that's not in use>:8888 -v <data folder path>:/root/data dattalab/moseq2:v1.0.2beta`. eg. `docker run -ti -p 8889:8888 -v <data folder path>:/root/data dattalab/moseq2:v1.0.2beta`
 
 Use the same command as above to navigate the data folder. After copying the bottom URL to the browser, change the `http://127.0.0.1:8888/?token=xxxxx` to `http://127.0.0.1:<some port that's not in use>/?token=xxxxx`. eg. `http://127.0.0.1:8889/?token=xxxxx`.
 
 To terminate the Jupyter server, press [control] +C.
 
-## Step 6: Exiting the container
+## Step 7: Exiting the container
 To exit the container after you are done with CLI and/or terminated the Jupyter server, run
 ```bash
 exit
 ```
 
-## Step 7: Finishing Up and Cleaning Up the Containers and Images
+## Step 8: Finishing Up and Cleaning Up the Containers and Images
 You can see all the running containers and container images in Docker Desktop Dashboard.
 
 ![Docker Dashboard Drop down](https://github.com/dattalab/moseq2-app/blob/release/media/dockerdashboard.png)
