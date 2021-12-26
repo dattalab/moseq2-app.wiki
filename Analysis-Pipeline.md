@@ -30,7 +30,22 @@ There are three ways to run the MoSeq analysis pipeline, which are Jupyter Noteb
   - [Further Extraction Diagnostics](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#further-extraction-diagnostics)
   - [Plot Syllable Statistics](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#plot-syllable-statistics)
   - [Plot Syllable Transition Graphs](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#plot-syllable-transition-graphs)
+## Which one do I use?
+**Jupyter Notebook**
+|Pros                                                   |Cons                                          |
+|-------------------------------------------------------|----------------------------------------------|
+|Easy to use                                            |Extract all sessions sequentially (slow)      |
+|Shows both the code blocks and the output              |Doesn't support automation and parallelization|
+|Comes with interactive widgets to analyze model results|Less tunable parameters than the CLI          |
 
+**Command Line Interface (CLI)**
+|Pros                                                                     |Cons                                                         |
+|-------------------------------------------------------------------------|-------------------------------------------------------------|
+|Supports extracting sessions parallelly (fast)                           |Could be confusing for users that have never used a CLI      |
+|Faster, more efficient, and more tunable parameters                        |Limited visualization capabilities and no interactive widgets|
+|Could be used in bash scripts flexibly for automation and parallelization|                                                             |
+
+If you are interested in using the CLI for extraction and modeling, but using the interactive widgets in the Jupyter notebooks to find parameters and analyze results interactively, you can find more information in [CLI extraction and modeling documentation](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling) and [Interactive Model Results Exploration Notebook documentation](https://github.com/dattalab/moseq2-app/wiki/Interactive-Model-Results-Exploration-Notebook-Instructions).
 ## Useful Resources
 - [Directory Structures and yaml Files in MoSeq Pipeline](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline)
   - [Directory Structures](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#directory-structures)
