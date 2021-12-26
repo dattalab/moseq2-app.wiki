@@ -1,5 +1,3 @@
-
-
 Follow this step-by-step guide to install MoSeq via a [Docker Image](https://hub.docker.com/repository/docker/dattalab/moseq2). You can learn more about Docker and containers in the [Docker Overview](https://docs.docker.com/get-started/overview/). 
 
 To install the MoSeq2 package suite with Docker, you need to have Docker Desktop installed on your machine, create an account on [Docker Hub](https://hub.docker.com/) and sign in to Docker Desktop. Email your Docker Hub username to <dattalab@hms.harvard.edu> to get access to the MoSeq2 Docker container image. 
