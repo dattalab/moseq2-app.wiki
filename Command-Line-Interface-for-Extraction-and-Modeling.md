@@ -2,54 +2,46 @@
 Besides the Juypter notebooks, MoSeq also offers a series of Command Line Interface (CLI) tools. You can access a short description of the tool by running `moseq2-extract --help`, `moseq2-pca --help`, `moseq2-model --help`, and `moseq2-model --help` in the Terminal. You can use `--help` to access the available options for a specific command, eg. `moseq2-extract extract --help`.
 
 # Project Setup
-To run the analysis pipeline, please make sure you are in an environment with all the MoSeq modules installed. If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your Docker is up and running, and you should see `moseq` next to your terminal prompt. You can verify that all MoSeq modules by running
+If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your Docker is up and running, and you should see `moseq` next to your terminal prompt. 
+
+You can verify that all MoSeq modules by running
 ```bash
 moseq2-extract --version
+# moseq2-extract, version 1.0.1b0
 moseq2-pca --version
+# moseq2-pca, version 1.0.1b0
 moseq2-model --version
+# moseq2-model, version 1.0.1b0
 moseq2-viz --version
-```
-The version number should be:
-```
-moseq2-extract == 1.0.1beta
-moseq2-pca == 1.0.1beta
-moseq2-model == 1.0.1beta
-moseq2-viz == 1.0.2beta
+# moseq2-viz, version 1.0.2b0
 ```
 
 ## Currently Supported Depth File Extensions
-The currently accepted depth data extensions are:
-- `.dat` (raw depth files from our kinect2 data acquisition software)
-- `.tar.gz` (compressed depth files from our kinect2 data acquisition software)
-- `.avi` (compressed depth files from the `moseq2-extract` CLI)
-- `.mkv` (generated from Microsoft's recording software for the Azure Kinect)
-
-**We recommend recording more than 10 hours of depth video (~1 million frames at 30 frames per second) to ensure quality MoSeq models**
+We currently support `.dat`, `.tar.gz`, `.avi` and `.mkv`. You can read more about these depth data extensions [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#currently-supported-depth-file-extensions).
 
 ## Directory Structure
-Each MoSeq project is contained within a base directory, and you should see the base directory using  `ls` in your current working directory and `cd` to change the directory when you use the CLI. To better organize the output, you may want to specify `<base_dir>` as your input directory and output directory in the CLI commands, if your working directory is not `<base_dir>`. At this stage, the base directory should contain **separate subfolders** for each depth recording session, as shown below:
+Each MoSeq project is contained within a base directory, and you should see the base directory using  `ls` in your current working directory and `cd` to change the directory when you use the CLI. To better organize the output, you may want to specify `<base_dir>` as your input directory and output directory in the CLI commands, if your working directory is not `<base_dir>`. At this stage, the base directory should contain **separate subfolders** for each depth recording session, as shown below and you can read more about it [here](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#directory-structure):
 
 ```
-.                   ** current working directory
-└── <base_dir>/     ** base directory with all depth recordings
-    ├── session_1/  ** the folder containing all of a single session's data
-    ├   ├── depth.dat        ** depth data
-    ├   ├── depth_ts.txt     ** timestamps csv/txt file of the frame timestamps
-    ├   └── metadata.json    ** metadata json file that contains the rodent's info (group, subjectName, etc.)
+.
+└── <base_dir>/
+    ├── session_1/
+    ├   ├── depth.dat
+    ├   ├── depth_ts.txt
+    ├   └── metadata.json
     ...
     ├── session_n/
     ├   ├── depth.dat
     ├   ├── depth_ts.txt
     └── └── metadata.json
-
 ```
 
 __Note: if your data was acquired using an Azure Kinect, you will not have `depth_ts.txt` or `metadata.json` in your session subfolders. MoSeq will automatically generate the necessary files.__ The directory structure would be the following:
 ```
-.                   ** current working directory
+.
 └── <base_dir>/
-    ├── session_1/  ** the folder containing all of a single session's data
-    ├   └── session_1.mkv    ** depth data
+    ├── session_1/
+    ├   └── session_1.mkv
     ...
     ├── session_n/
     └── └── session_n.mkv
@@ -63,7 +55,7 @@ To generate the initial default `config.yaml` file in the **current working dire
 ```sh
 moseq2-extract generate-config # generates a config.yaml file in the current directory
 ```
-Alternatively to generate the `config.yaml` in a specified location pass the `-o` flag. If you are in the 
+Alternatively to generate the `config.yaml` in a specified location pass the `-o` flag.
 ```sh
 moseq2-extract generate-config -o <specific path>/config.yaml # generates a config.yaml file in provided subfolder (if it exists)
 ```
@@ -116,49 +108,17 @@ To extract data, pass path to any `depth.dat` file in a session subfolder and sp
 ```sh
 moseq2-extract extract ./<base_dir>/session_1/depth.dat --config-file ./<base_dir>/config.yaml 
 ```
-
-The command automatically selects an ROI and extracts data to the `proc` folder where `depth.dat` is located. When the extraction is completed, the results are stored in `proc/results.h5`, 
-and a movie of the extraction is stored in `proc/results.mp4`.  
-
-When the extraction completes, your recording folder should look like this,
-
-```
-.                   ** current working directory
-└── <base_dir>/.
-    ...
-    ├── session_1/
-    ├   ...
-    ├   └── proc/
-    ├   ├   ├── roi.tiff
-    ├   ├   ├── first_frame.tiff
-    ├   ├   ├── bground.tiff    
-    ├   ├   ├── results_00.yaml   ** .yaml file storing extraction parameters
-    ├   ├   ├── results_00.h5     ** .h5 file storing extraction
-    ├   └   └── results_00.mp4    ** extracted video
-  
-        
-```
-
 If everything worked, you should see an extraction movie that looks like the following video (within reason).
 
 [[https://github.com/dattalab/moseq2-docs/blob/master/media/videos/good_recording.gif]]
-
-If you have multiple sessions to extract, and the directory is structured as the directory structure below:
-```
-.                   ** current working directory
-└── <base_dir>/     ** base directory with all depth recordings
-    ├── session_1/  ** - the folder containing all of a single session's data
-    ...
-    ├── session_n/ **
-    ├   ├── depth.dat
-    ├   ├── depth_ts.txt
-    └── └── metadata.json
 
 ```
 You can run the following command to extract the sessions sequentially. If your depth file extension is not `.dat`, you can specify your file extension using `--extensions` flag, eg `--extensions .avi`.
 ```
 moseq2-extract batch-extract <base_dir> --config-file ./<base_dir>/config.yaml
 ```
+You can find the file structure after data extraction [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-extracting-the-data).
+
 ***
 **Slurm**
 
@@ -179,7 +139,7 @@ bash ./<base_dir>/extract_out.sh
 
 ## Aggregate Results and Generate `moseq2-index.yaml`
 <!---Really? we must consolidate all the extracted files into one directory or this is another thing that the GUI and the CLI are not connected-->
-Once all of your raw data recordings have been extracted and are of good quality, to simply keep track of all the training data, you should consolidate all the output files from extraction in a single folder called `aggregate_results/`. The command below recursively searches the current working directory for fully extracted recordings, copy the files contained within their respective `proc/` directories into a new folder `aggregate_results`. 
+Once all of your raw data recordings have been extracted and are of good quality, to simply keep track of all the training data, you should consolidate all the output files from extraction in a single folder called `aggregate_results/`. The command below recursively searches the current working directory for fully extracted recordings, copy the files contained within their respective `proc/` directories into a new folder `aggregate_results` and generate `moseq2-index.yaml` ([more information](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#moseq2-indexyaml-file)).
 
 To aggregate your extraction results and generate the corresponding Index File, run the following command:
 ```sh
@@ -191,7 +151,7 @@ moseq2-extract aggregate-results --input-dir <base_dir> --output-dir <base_dir>
 moseq2-extract aggregate-results
 ```
 
-The copied files in the `aggregate_results/` will be named according to the variables in the recording's `metadata.json` file with the following naming scheme: `{start_time}_{session_name}_{subject_name}`.
+The copied files in the `aggregate_results/` will be named according to the variables in the recording's `metadata.json` file with the following naming scheme: `{start_time}_{session_name}_{subject_name}`. 
 
 ## Assign Groups
 ### Assign Groups in `moseq2-index.yaml`
@@ -273,18 +233,18 @@ Upon completion, a `pca_scores.h5` file will be created in the same directory as
 moseq2-pca apply-pca -i aggregate_results/ -o _pca/ --config-file config.yaml 
 ```
 
+You can find the file structure afte the PCA steps [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-running-pca-steps).
+
 ## Compute Model-free Syllable Changepoints
 Computing the distribution of block durations of the behaviors as captured by the PC Scores. The Model-Free Changepoints is used to compare with your ARHMM model fits.
 
 Computing the Model-Free Changepoints of your dataset requires both the `pca.h5` and `pca_scores.h5`. Run the following command to compute the Model-Free Changepoints captured by your Principal Components.
-
-Upon completion, you should have a few additional files in the `_pca/` folder that all begin with "changepoints_":
- - `changepoints.h5`: HDF5 file that contains the computed changepoints for each session used to produce the block duration distribution plot.
- - `changepoints_dist.pdf/png`: Images that contain the distribution of behavior block durations captured by the PCs.
  
 ```sh
 moseq2-pca compute-changepoints --config-file config.yaml 
 ```
+
+You can find the file structure after running Computer model-free changpoints [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-computing-model-free-changepoints).
 
 The changepoint distribution is typically a left-skewed distribution that has a median block duration of ~0.3 seconds.
 
@@ -337,6 +297,8 @@ moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p --index ./moseq
 ```
 
 The most important free parameter is `kappa`, which corresponds to the model's prior probability distribution for outputted syllable durations. By default, kappa is set to the total number of frames in the dataset**. Increasing the value of kappa will increase the outputted syllable durations by the model, and vice versa. To find the best kappa value that matches the PC score changepoints, you can use `moseq2-model kappa-scan` to run models with a series of kappa values. You can find more information about the CLI options by running `moseq2-model kappa-scan --help`.
+
+You can find the file structure after fitting ARHMM model [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-training-the-arhmm-model).
 
 ***
 **`kappa-scan` Using Slurm**
