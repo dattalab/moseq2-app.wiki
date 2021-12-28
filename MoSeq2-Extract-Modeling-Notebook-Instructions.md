@@ -2,55 +2,47 @@
 MoSeq2 Extract Modeling Notebook has 3 parts, extraction, PCA, and ARHMM Modeling. These more detailed instructions are complementary to the instructions in the notebook. This notebook should be run linearly.
 
 # Project Setup
-To run the analysis pipeline, please make sure you are in an environment with all the MoSeq modules installed. If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your Docker is up and running, and you should see `moseq` next to your terminal prompt. You can verify that all MoSeq modules by running
+If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your Docker is up and running, and you should see `moseq` next to your terminal prompt. 
+
+You can verify that all MoSeq modules by running
 ```bash
 moseq2-extract --version
+# moseq2-extract, version 1.0.1b0
 moseq2-pca --version
+# moseq2-pca, version 1.0.1b0
 moseq2-model --version
+# moseq2-model, version 1.0.1b0
 moseq2-viz --version
-```
-The version number should be:
-```
-moseq2-extract == 1.0.1beta
-moseq2-pca == 1.0.1beta
-moseq2-model == 1.0.1beta
-moseq2-viz == 1.0.2beta
+# moseq2-viz, version 1.0.2b0
 ```
 
 ## Files and Directory Structure
 ### Currently Supported Depth File Extensions
-The currently accepted depth data extensions are:
-- `.dat` (raw depth files from our kinect2 data acquisition software)
-- `.tar.gz` (compressed depth files from our kinect2 data acquisition software)
-- `.avi` (compressed depth files from the `moseq2-extract` CLI)
-- `.mkv` (generated from Microsoft's recording software for the Azure Kinect)
-
-**We recommend recording more than 10 hours of depth video (~1 million frames at 30 frames per second) to ensure quality MoSeq models**
+We currently support `.dat`, `.tar.gz`, `.avi` and `.mkv`. You can read more about these depth data extensions [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#currently-supported-depth-file-extensions).
 
 ### Directory Structure
-Each MoSeq project is contained within a base directory. To better organize the extraction, modeling and analysis results, you can copy the MoSeq notebooks to the base directory and navigate to the base directory using `cd`. At this stage, the base directory should contain **separate subfolders** for each depth recording session, as shown below:
+Each MoSeq project is contained within a base directory and you can copy the MoSeq notebooks to the base directory and navigate to better organize the extraction, modeling and analysis results. At this stage, the base directory should contain **separate subfolders** for each depth recording session, as shown below and you can read more about it [here](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#directory-structure):
 
 ```
-.                   ** current working directory
-└── <base_dir>/     ** base directory with all depth recordings
-    ├── session_1/  ** - the folder containing all of a single session's data
-    ├   ├── depth.dat        ** depth data - the recording itself
-    ├   ├── depth_ts.txt     ** timestamps - csv/txt file of the frame timestamps
-    ├   └── metadata.json    ** metadata - json file that contains the rodent's info (group, subjectName, etc.)
+.                   
+└── <base_dir>/
+    ├── session_1/
+    ├   ├── depth.dat
+    ├   ├── depth_ts.txt
+    ├   └── metadata.json
     ...
     ├── session_n/
     ├   ├── depth.dat
     ├   ├── depth_ts.txt
     └── └── metadata.json
-
 ```
 
 __Note: if your data was acquired using an Azure Kinect, you will not have `depth_ts.txt` or `metadata.json` in your session subfolders. MoSeq will automatically generate the necessary files.__ The directory structure would be the following:
 ```
 .
 └── <base_dir>/
-    ├── session_1/ ** - the folder containing all of a single session's data
-    ├   └── session_1.mkv    ** depth data - the recording itself
+    ├── session_1/
+    ├   └── session_1.mkv
     ...
     ├── session_n/
     └── └── session_n.mkv
@@ -59,11 +51,13 @@ __Note: if your data was acquired using an Azure Kinect, you will not have `dept
 
 To run the notebooks, in Terminal, navigate to the directory with the notebooks, run `jpyter notebook` to start the Jupyter server. You can read more about how to run code in Juypter Notebooks in [the official documentation](https://jupyter-notebook.readthedocs.io/en/stable/examples/Notebook/Running%20Code.html).
 
-During project setup, the notebook generates or restores variables from `progress.yaml` and `config.yaml`, and downloads the pre-trained flip classifier model file for extraction if the file doesn't exist yet. You can read more about directory structures and the yaml files [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline).
+During project setup, the notebook generates or restores variables from `progress.yaml` ([more information(https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#progressyaml-file)]) and `config.yaml` ([more information](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#configyaml-file)), and downloads the pre-trained flip classifier model file for extraction if the file doesn't exist yet.
 
 # Raw Data Extraction
 ## Interactive ROI Detection Tool
-**Running Interactive ROI Detection Tool is optional.** If the interactive ROI detection tool is not run, the default parameters in `config.yaml` file will be used in the extraction step. Running this tool, the depth of the bucket in each session gets automatically detected and the values are stored in `session-config.yaml`. This tool is useful to diagnose certain extraction anomalies, properly remove any noise or wall reflections, indicate min and max rodent heights to capture, filter out tails or cables, etc. These manually set parameters for each session are also stored in `session-config.yaml`.
+**Running Interactive ROI Detection Tool is optional.** If the interactive ROI detection tool is not run, the default parameters in `config.yaml` file will be used in the extraction step. You can find the file structure after running this tool [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-running-interactive-roi-detection-tool).
+
+Running this tool, the depth of the bucket in each session gets automatically detected and the values are stored in `session-config.yaml` ([more information](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#session-configyaml-file)). This tool is useful to diagnose certain extraction anomalies, properly remove any noise or wall reflections, indicate min and max rodent heights to capture, filter out tails or cables, etc. These manually set parameters for each session are also stored in `session-config.yaml`.
 
 Use this interactive tool to optimize the extraction parameters before extracting all of your data. Most of the parameters are related to detecting the Region of Interest (ROI), which is the region occupied by the mouse. This tool can also be used to catch possibly corrupted or inconsistent sessions, and to diagnose ROI detection/extraction errors.
 
@@ -83,7 +77,6 @@ Use this interactive tool to optimize the extraction parameters before extractin
 - Click `Check All Sessions` to check if the parameters for all the sessions are acceptable. If you have set parameters for specific sessions, those parameters will be checked. Otherwise, the default and autodetect parameters will be checked. A set of filters described [here](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#check-all-session-protocol) will be applied to detect possible poor extractions.
 - Click `Save Parameters` to save the parameters for extraction when all sessions pass.
 
-
 ### Check All Session Protocol
 Upon running `Check All Sessions`, the following checks will occur:
  - The ROI for each session will be computed (if it wasn't already) using the set of configuration parameters. I.e. the current values of all the displayed widgets.
@@ -100,9 +93,20 @@ Warning Interpretations:
 - dropped_frames: The session has over 5% of the total frames dropped. We recommend going through the extracted data to see if all the dropped frames are clustered together or scattered throughout the session. If all the dropped frames are clustered together, you may want to split the session into two to exclude the dropped frames.
 - corrupted: The session has over 5% of the total frames that have no extracted values. We recommend going through the extracted data to see if all the corrupted frames are clustered together or scattered throughout the session. If all the corrupted frames are clustered together, you may want to split the session into two to exclude the corrupted frames.
 - scalar_anomaly: Average scalar outliers are detected using [Elliptic Envelope alogirithm](https://scikit-learn.org/stable/modules/generated/sklearn.covariance.EllipticEnvelope.html) with 10% contamination. Sessions flagged with scalar_anomaly flag means that the average scalar values such as velocity, height, etc are not within the fitted elliptical envelop that contains 90% of the data. <!---I tried my best-->
+
+You can find the file structure after data extraction [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-extracting-the-data).
+
+If everything worked, you should see an extraction movie that looks like the following video (within reason).
+
+[[https://github.com/dattalab/moseq2-docs/blob/master/media/videos/good_recording.gif]]
+
+Once all of your raw data recordings have been extracted and are of good quality, to simply keep track of all the training data, you should consolidate all the output files from extraction in a single folder called `aggregate_results/` and generate `moseq2-index.yaml` ([more information](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#moseq2-indexyaml-file)). You can find the file structure after aggregating results [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-aggregating-the-extraction-results).
+
+
 ## Assign Groups
 The tool is intended for users to specify groups for the sessions interactively. The `group` field in the `moseq2-index.yaml` is used to store group labels, so the sessions can be grouped by experimental design for downstream analysis. Group labels in the `moseq2-index.yaml` can be used analyses comparing different cohorts or experimental conditions. Initially, all sessions are labeled "default" and the Group Setter tool below is used to assign group labels to sessions. This step requires that all your sessions have a metadata.json file containing a session name.
 ![Specify Groups](https://github.com/dattalab/moseq2-app/blob/release/media/groupsetter.png)
+
 ### Instructions
 - Run the cell to launch the Group Setter tool.
 - Click on a column name to sort the table by values in the column.
@@ -112,7 +116,6 @@ The tool is intended for users to specify groups for the sessions interactively.
 - Click the `Update Index File` button to save current group assignments.
 
 ## Scalar Summary for Further Extraction Diagnostics
-
 ### Scalar Summary
 **Running Further Extraction Diagnostics tool is optional.** Running this tool, scalar values such as mouse sizes and speeds are plotted and you can interactively identify sessions that may be outliers.
 
@@ -135,11 +138,16 @@ If you want to look up the file paths, session name, and subject name for a part
 Fit PCA to your extracted data to determine the principal components (PCs) that explain the largest possible variance in your dataset. The PCs should look smooth and well-defined. The PCs should explain >90% of the variance in the dataset using around 10 PCs. If this isn't the case, check out our [PCA troubleshooting part in the Wiki](https://github.com/dattalab/moseq2-app/wiki/Analysis-Troubleshooting#possible-pca-problems) for more information. You can configure the parameter for the PCA step by modifying these parameters:
 ![PCA Parameter](https://github.com/dattalab/moseq2-app/blob/release/media/pca.png)
 
+You can find the file structure afte the PCA step [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-running-pca-steps).
+
 ## Computing Model-Free Changepoints (Optional)
 This step can be used to determine a target syllable duration for the modeling step. **Computing model-free changepoints is an optional step** if you don't plan to use it as a reference to find the model that best matches the changepoints. 
 
 After computing model-free changepoints, `changepoints_dist.png` will be added to `_pca`.
-Typically the distribution of change-point durations is smooth, left-skewed, and peak around 0.3 seconds. If that is not the case, check out our
+
+You can find the file structure after running Computer model-free changpoints [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-computing-model-free-changepoints).
+
+Typically the distribution of changepoint durations is smooth, left-skewed, and peak around 0.3 seconds. If that is not the case, check out our
 [model-free changepoints problem in the Wiki](https://github.com/dattalab/moseq2-app/wiki/Analysis-Troubleshooting#possible-model-free-changepoints-problems)
 for more information.
 
@@ -152,7 +160,8 @@ Fitting the ARHMM typically requires adjusting the `kappa` hyperparameter to ach
 ![ARHMM](https://github.com/dattalab/moseq2-app/blob/release/media/arhmm.png)
 
 __Note: if loading a model checkpoint, ensure the modeling parameters (especially the selected groups) are identical to that of the checkpoint. Otherwise, the model will fail.__
-ÅÅ
+
+You can find the file structure after fitting ARHMM model [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-training-the-arhmm-model).
 ## Finding Best Model Fit
 Get best model fit is used to determine whether the trained model has captured median syllable durations that match the principal components' changepoints. If there are more than one trained models in `progress_paths['main_model_path']`, the feature returns the best model that matches the principal components' changepoints from a list of models.
 
