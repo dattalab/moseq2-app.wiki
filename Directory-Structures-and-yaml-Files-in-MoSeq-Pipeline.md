@@ -187,9 +187,6 @@ Results from the PCA step will be stored in the newly generated directory  `_pca
     └── session_n/
 ```
 
- - `changepoints.h5`: 
- - `changepoints_dist.pdf/png`: 
-
 ### After training the ARHMM model
 Trained model(s) will be stored in the newly generated directory `modeling_session`.
 ```
