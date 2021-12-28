@@ -177,8 +177,8 @@ Results from the PCA step will be stored in the newly generated directory  `_pca
     ├   ├── pca.h5
     ├   ├── pca_scores.h5
     ├   ...
-    ├   ├── changepoints.h5
-    ├   └── changepoints_dist.png
+    ├   ├── changepoints.h5  ** HDF5 file that contains the computed changepoints for each session used to produce the block duration distribution plot.
+    ├   └── changepoints_dist.pdf/png ** Images that contain the distribution of behavior block durations captured by the PCs.
     ├── aggregate_results/ 
     ├── config.yaml
     ├── moseq2-index.yaml
