@@ -3,9 +3,9 @@ If you are new to MoSeq and interested to know if it suits your needs, you can t
 
 If you like MoSeq and you are interested in installing it in your environment, you can install the MoSeq2 pakage suite with either **Conda** or **Docker**. MoSeq2 is compatible with Windows, MacOS and many flavors of Linux. We've tested Debian, CentOS, and Ubuntu. Use other Linux distributions at your own risk. 
 
-- **If you are familiar with Conda/terminal, and you enjoy more control over the packages and virtual environment, we recommend installing the MoSeq2 package suite with Conda.** We recommend conda installation you are using High Performance Computing Clusters such as SLRUM clusters. In the installation, you would go through steps to check if all the system requirements are met, download and install the MoSeq2 package suite.
+- **If you are familiar with Conda/terminal, and you enjoy more control over the packages and virtual environment, we recommend installing the MoSeq2 package suite with Conda.** We recommend conda installation if you use high performance computing clusters like SLRUM clusters. See below for conda installation instructions.
 
-- **If you are interested in using a standardized/containerized version of the MoSeq2 package suite with simple installation steps and minimum local environment setup, we recommend installing the MoSeq2 package suite with Docker.** In the installtion, you would go through steps to install Docker Desktop, and run a command to pull the MoSeq2 Docker image and start the container.
+- **If you are interested in using a standardized/containerized version of the MoSeq2 package suite with simple installation steps and minimum local environment setup, we recommend installing the MoSeq2 package suite with Docker.** We also recommend users with little experience with Python or programming in general to install MoSeq2 via Docker. See below for Docker installation instructions.
 
 <!---
 We need some kind of summary paragraph here to summarize all the platforms we claim to support.
