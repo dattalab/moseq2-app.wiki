@@ -1,8 +1,8 @@
 ## Overview
-There are three ways to run the MoSeq analysis pipeline, which are Jupyter Notebooks, CLI, and [Google Colab](https://colab.research.google.com/drive/1WV97_Ko7qu6-l8sE03DCG6SRxcua_3eX?usp=sharing). The Jupyter Notebooks and CLI can be accessed through installation using Conda or the MoSeq Docker Container. The following sections contain instructions for Jupyter notebooks and CLI. Instructions for the Colab notebook are in the notebook. You can find more information about the directory structure and intermediate yaml files in the analysis pipeline [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline).
+There are three ways to run the MoSeq analysis pipeline, which are Jupyter notebooks, CLI, and [Google Colab](https://colab.research.google.com/drive/1WV97_Ko7qu6-l8sE03DCG6SRxcua_3eX?usp=sharing). The Jupyter notebooks and CLI can be accessed through installation using Conda or the MoSeq2 Docker Image. The following sections contain instructions for Jupyter notebooks and CLI. Instructions for the Colab notebook are in the notebook. You can find more information about the directory structure and intermediate yaml files in the analysis pipeline [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline).
 
 
-## Jupyter Notebooks Instructions
+## Jupyter notebooks Instructions
 ### [MoSeq2 Extract Modeling Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/MoSeq2-Extract-Modeling-Notebook.ipynb)
 - [MoSeq2 Extract Modeling Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions)
   - [Project Setup](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#project-setup)
