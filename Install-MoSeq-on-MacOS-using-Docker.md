@@ -16,7 +16,7 @@ After installing Docker, launch Docker Desktop. It takes a while for it to start
 MoSeq2 Docker image is in a private repository so you will need to sign in to Docker Desktop to pull the image. Email <dattalab@hms.harvard.edu> to get access to the MoSeq image and sign in to Docker Desktop before running the following command if you haven't already done so.
 
 Sign in to Docker Desktop as show in the image below.
-<!---docker sign in-->
+![docker sign in](https://github.com/dattalab/moseq2-app/blob/release/media/docker/docker_signin.png)
 
 ## Step 2: [Optional] Configure Docker Resource
 <!---TODO: figure out minimum resource setting-->
@@ -37,15 +37,19 @@ For example, you can create a folder on your Desktop called `example_data` and s
 This is the actual step that pulls (downloads) the Docker image with the MoSeq2 package suite.
 
 Click on the `Images` tab on the left, click on the `REMOTE REPOSITORIES` tab, and select `dattalab` from the dropdown menu.
-<!--dockerremote-->
+
+![dockerremote](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerremote.png)
+
 Hover over the latest MoSeq2 Docker image and click PULL to pull (download) the MoSeq2 Docker image from `dattalab` moseq2 repository.
-<!---dockerremotepull-->
+
+![dockerremotepull](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerremoteimage.png)
 
 ## Step 5: Run the container from the MoSeq2 Docker image
 The MoSeq2 package suite is used within a container run from the MoSeq2 Docker image and the container is the environment you interact with.
 
 Click on the `LOCAL` tab and you should see the `dattalab/moseq2` image downloaded to your local environment. Hover over the Docker image and click RUN to start running a container from the image.
-<!--dockerrunimage-->
+
+![dockerrunimage](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerrun.png)
 
 A popup window will open after you click RUN and you MUST configure the container settting to use all the MoSeq2 package suite functionalities. 
 
@@ -57,19 +61,23 @@ A popup window will open after you click RUN and you MUST configure the containe
 
 - `Container Path` in `Volumes` specify the folder in the container that the data folder connects to. You MOST set the path to be "\data" like the example below.
 
-<!---dockercontainerconfig-->
+
+![dockercontainerconfig](https://github.com/dattalab/moseq2-app/blob/release/media/docker/containerrunsetting.png)
 
 ## Step 6: Open the Jupyter notebooks
 This step opens a browser to interact with the Jupyter notebooks to use MoSeq2 package suite on your data.
 
 Click on the `Containers/Apps` tab and you should find the the running container. Hover over the running container and click the `OPEN IN BROWSWER` button to open a browserr for the Jupyter notebooks. 
-<!---containerrunning-->
+
+![containerrunning](https://github.com/dattalab/moseq2-app/blob/release/media/docker/containerrunning.png)
 
 Input "moseq" as the password when Jupyter prompts your to input a password.
-<!---jupyterpassword-->
+
+![jupyterpassword](https://github.com/dattalab/moseq2-app/blob/release/media/docker/jupyterpassword.png)
 
 After inputting the password "moseq", you should see your data and the MoSeq Jupter Notebooks.
-<!---jupyterhome-->
+
+![jupyterhome](https://github.com/dattalab/moseq2-app/blob/release/media/docker/jupyterhome.png)
 
 ## Step 7: [Optional] Use the CLI in the container
 The cantainer includes the CLI in the MoSeq2 package suite if you want to use the CLI tools. Open a Terminal and run the following command to start a `bash` shell from the a running container:
@@ -80,9 +88,11 @@ If you have named your container the same as the example, you can run the follow
 ```bash
 docker exec -it moseq /bin/bash
 ```
-<!---cliterminal-->
+
+![cliterminal](https://github.com/dattalab/moseq2-app/blob/release/media/docker/cliterminal.png)
 Alternatively, you can hover over the running container and click the `CLI` button to open a `sh` shell.
-<!---cli-->
+
+![cli](https://github.com/dattalab/moseq2-app/blob/release/media/docker/cli_button.png)
 
 You can verify that all the MoSeq2 related packages are in the container by checking the version number of each package. You can print the version number of each package by running the following commands:
 ```bash
@@ -98,9 +108,13 @@ moseq2-viz --version
 
 ## Step 8: Exit/stop the container
 Exit/stop the container when you are done by clicking the STOP button.
-<!---dockerstop-->
+
+![dockerstop](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerstop.png)
+
 You can restart the container by clicking the START button.
 <!---dockerstart-->
+![dockerstart](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerstart.png)
+
 ## Step 9: Finishing Up and Cleaning Up the Containers and Images
 You can see all the running containers and image on Docker Dashboard.
 
@@ -108,7 +122,8 @@ You can see all the running containers and image on Docker Dashboard.
 
 
 You can see all the containers in `Containers/Apps` tab and delete the container when you are done.
-<!---clidelete-->
+<!---delete-->
+![delete](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerdelete.png)
 
 You can pull the latest version of the MoSeq container image or delete the image when you are done.
 ![Docker Image Overview](https://github.com/dattalab/moseq2-app/blob/release/media/dockerimagelist.png)
