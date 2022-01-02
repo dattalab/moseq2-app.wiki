@@ -80,7 +80,7 @@ After inputting the password "moseq", you should see your data and the MoSeq Jup
 ![jupyterhome](https://github.com/dattalab/moseq2-app/blob/release/media/docker/jupyterhome.png)
 
 ## Step 7: [Optional] Use the CLI in the container
-The cantainer includes the CLI in the MoSeq2 package suite if you want to use the CLI tools. Open a Terminal and run the following command to start a `bash` shell from the a running container:
+The container includes the CLI in the MoSeq2 package suite if you want to use the CLI tools. Open a Terminal and run the following command to start a `bash` shell from the a running container:
 ```bash
 docker exec -it <container name> /bin/bash
 ```
