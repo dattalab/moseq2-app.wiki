@@ -1,25 +1,31 @@
-Follow this step-by-step guide to install MoSeq via a [Docker Image](https://hub.docker.com/repository/docker/dattalab/moseq2). You can learn more about Docker and containers in the [Docker Overview](https://docs.docker.com/get-started/overview/). 
+Follow this step-by-step guide to install and run MoSeq in a Docker container from a [Docker image](https://hub.docker.com/repository/docker/dattalab/moseq2). You can learn more about Docker images and containers in the [Docker Overview](https://docs.docker.com/get-started/overview/). 
 
-To install the MoSeq2 package suite with Docker, you need to have Docker Desktop installed on your machine, create an account on [Docker Hub](https://hub.docker.com/) and sign in to Docker Desktop. Email your Docker Hub username to <dattalab@hms.harvard.edu> to get access to the MoSeq2 Docker container image. 
+To install the MoSeq2 package suite with Docker, you need to have Docker Desktop installed on your machine, create an account on [Docker Hub](https://hub.docker.com/) and sign in to Docker Desktop. Email your Docker Hub username to <dattalab@hms.harvard.edu> to get access to the MoSeq2 Docker image. 
 
-At the end of this tutorial, you will have a working version of the MoSeq2 package suite running in a Docker container.
+At the end of this tutorial, you will have a MoSeq2 Docker image, from which you can run containers to use the MoSeq2 package suite.
 
-## Step 1: Install and Launch Docker
-
-Docker Desktop provides a GUI and other necessary functionalities to interact with Docker images and containers. You can launch Docker Desktop and go to the next step if it is already installed. 
+## Step 1: Install and Launch Docker Desktop
+Docker Desktop provides a GUI and other necessary functionalities to interact with Docker images and containers. You can launch Docker Desktop and go to the next step if it is already installed.
 
 If you don't already have Docker Desktop installed on your machine, please follow the [official documentation](https://docs.docker.com/desktop/windows/install/) to install Docker Desktop with WSL2 backend. Reboot the computer as instructed.
 
 After installing Docker, launch Docker Desktop. It takes a while for Docker to start, and you can tell that Docker is running when the bottom left turns green, as shown in the image below.
 ![Docker Dashboard](https://github.com/dattalab/moseq2-app/blob/release/media/dockerimg1.png)
 
-## Step 2: Configure Docker Resource
+## Step 2: Sign in to Docker Desktop
+MoSeq2 Docker image is in a private repository so you will need to sign in to Docker Desktop to pull the image. Email <dattalab@hms.harvard.edu> to get access to the MoSeq image and sign in to Docker Desktop before running the following command if you haven't already done so.
+
+Sign in to Docker Desktop as show in the image below.
+![docker sign in](https://github.com/dattalab/moseq2-app/blob/release/media/docker/docker_signin.png)
+
+## Step 2: [Optional] Configure Docker Resource
 <!---TODO: figure out minimum resource setting-->
 Extraction and modeling steps in the MoSeq analysis pipeline could be resource-intensive. We recommend you configure the resources available to the container to maximize performance. This step is optional and you can go to the next step if you don't want to configure the resources.
 
 Click on the setting button and then click on the "Resources" tab to configure Docker resources to achieve good MoSeq Performance.
 ![Docker Setting](https://github.com/dattalab/moseq2-app/blob/release/media/dockersetting.png)
 We recommend the following resource setting:
+
 ![Docker Resource](https://github.com/dattalab/moseq2-app/blob/release/media/dockerresource.png)
 
 ## Step 3: Set Up Your Data Folder
@@ -27,30 +33,68 @@ The data folder is mounted to the Docker container that has the MoSeq2 package s
 
 For example, you can create a folder on your Desktop called `example_data` and store the data there.
 
-## Step 4: Open the command prompt
-**Step 5 - 7 take place within the command prompt**
-You can find the command prompt by searching for "cmd" in the Start menu. If you can't figure out how to find the command prompt, a quick Google search will have the information you're looking for.
+## Step 4: Pull (download) the MoSeq2 Docker image from `dattalab` moseq2 repository
+This is the actual step that pulls (downloads) the Docker image with the MoSeq2 package suite.
 
-## Step 5: Pull (download) the MoSeq2 Docker image and Launch the Container
-This is the actual step that pulls (downloads) the Docker image with the MoSeq2 package suite and launches the container. If the image has not been downloaded, the command will download the image and launch the container. Otherwise, the command will launch the container.
+Click on the `Images` tab on the left, click on the `REMOTE REPOSITORIES` tab, and select `dattalab` from the dropdown menu.
 
-In your command prompt, navigate to the directory where your data lives using `cd`. When you are in the right directory, you should see your data in the directory when you run `dir`. The absolute path to your data folder is on the left side of the prompt. If your data folder name is `example_data`, when you run `dir` in the right directory, you should see `example_data`.
+![dockerremote](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerremote.png)
 
-Email <dattalab@hms.harvard.edu> to get access to the MoSeq Docker container image and sign in to Docker Desktop before running the following command if you haven't already done so.
+Hover over the latest MoSeq2 Docker image and click PULL to pull (download) the MoSeq2 Docker image from `dattalab` moseq2 repository.
 
-To download the Docker image, and/or launch the container, and mount your data folder to the container, run
+![dockerremotepull](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerremoteimage.png)
 
+## Step 5: Run the container from the MoSeq2 Docker image
+The MoSeq2 package suite is used within a container run from the MoSeq2 Docker image and the container is the environment you interact with.
+
+Click on the `LOCAL` tab and you should see the `dattalab/moseq2` image downloaded to your local environment. Hover over the Docker image and click RUN to start running a container from the image.
+
+![dockerrunimage](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerrun.png)
+
+A popup window will open after you click RUN and you MUST configure the container settting to use all the MoSeq2 package suite functionalities. 
+
+- `Container Name` sets the name of the container. You can name the container with whatever name of your choice and in the example blew, the name of the container is "moseq".
+
+- `Local Host` in `Ports` adds the port Jupyter notebooks talk to. You can set it to whatever port that's not ins used and we recommend choosing "8888" or "12345". In the example below, we set it to be "12345".
+
+- `Host Path` in `Volumes` mounts (connects) the data folder to the container. You can click the `...` in the text field to select the folder that contains your data. In the exmple below, the path points to `example_data` on Desktop.
+
+- `Container Path` in `Volumes` specify the folder in the container that the data folder connects to. You MOST set the path to be "\data" like the example below.
+
+
+![dockercontainerconfig](https://github.com/dattalab/moseq2-app/blob/release/media/docker/containerrunsetting.png)
+
+## Step 6: Open the Jupyter notebooks
+This step opens a browser to interact with the Jupyter notebooks to use MoSeq2 package suite on your data.
+
+Click on the `Containers/Apps` tab and you should find the the running container. Hover over the running container and click the `OPEN IN BROWSWER` button to open a browserr for the Jupyter notebooks. 
+
+![containerrunning](https://github.com/dattalab/moseq2-app/blob/release/media/docker/containerrunning.png)
+
+Input "moseq" as the password when Jupyter prompts your to input a password.
+
+![jupyterpassword](https://github.com/dattalab/moseq2-app/blob/release/media/docker/jupyterpassword.png)
+
+After inputting the password "moseq", you should see your data and the MoSeq Jupter Notebooks.
+
+![jupyterhome](https://github.com/dattalab/moseq2-app/blob/release/media/docker/jupyterhome.png)
+
+## Step 7: [Optional] Use the CLI in the container
+The container includes the CLI in the MoSeq2 package suite if you want to use the CLI tools. Open a Command Prompt or a PowerShell and run the following command to start a `bash` shell from the a running container:
 ```bash
-docker run -ti -p 8888:8888 -v <data folder path>:/root/data dattalab/moseq2:v1.0.2beta
+docker exec -it <container name> /bin/bash
 ```
-For data folder path, please use `\\` instead of `\ `. For example, if your data folder is called `example_data`, and it lives on your Desktop, the command may look like
+If you have named your container the same as the example, you can run the following command to start a `bash` shell:
 ```bash
-# download and launch container
-docker run -ti -p 8888:8888 -v C:\\Users\\<username>\\Desktop\\example_data:/root/data dattalab/moseq2:v1.0.2beta
+docker exec -it moseq /bin/bash
 ```
-This command will automatically download the container image if it is not already downloaded and **this is the same command to launch the container for future usage**.
 
-Once the container is launched, you can verify that all the MoSeq2 related packages are in the container by checking the version number of each package. You can print the version number of each package by running the following commands:
+![cliterminal](https://github.com/dattalab/moseq2-app/blob/release/media/docker/cliterminal.png)
+Alternatively, you can hover over the running container and click the `CLI` button to open a `sh` shell.
+
+![cli](https://github.com/dattalab/moseq2-app/blob/release/media/docker/cli_button.png)
+
+You can verify that all the MoSeq2 related packages are in the container by checking the version number of each package. You can print the version number of each package by running the following commands:
 ```bash
 moseq2-extract --version
 # moseq2-extract, version 1.0.1b0
@@ -62,49 +106,24 @@ moseq2-viz --version
 # moseq2-viz, version 1.0.2b0
 ```
 
-At this stage, you are ready to use our Command Line Interface (CLI) in the MoSeq package suite. You can find the instructions by running:
-```bash
-moseq2-extract --help
-moseq2-pca --help
-moseq2-model --help
-moseq2-viz --help
-```
+## Step 8: Exit/stop the container
+Exit/stop the container when you are done by clicking the STOP button.
 
-## Step 6: Run Jupyter Notebooks
-The MoSeq2 package suite comes with a series of Jupyter notebooks for the MoSeq analysis pipeline. You can use the notebooks to run the MoSeq analysis pipeline that includes extraction, PCA, modeling, analysis, and visualization.
+![dockerstop](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerstop.png)
 
-To use the Jupyter notebooks, run
-```bash
-# copy the notebooks to your data folder
-cp *ipynb ./data
-# navigate to the data folder
-cd data
-# start Jupyter Notebook server
-jupyter notebook --port=8888 --ip=0.0.0.0 --no-browser --allow-root
-```
-Copy the bottom URL to your browser, and you should see the data and the Jupyter notebooks.
-![Docker Jupyter notebook](https://github.com/dattalab/moseq2-app/blob/release/media/dockernotebook.png)
+You can restart the container by clicking the START button.
+<!---dockerstart-->
+![dockerstart](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerstart.png)
 
-**Notes:** Please ensure there are no other instances of the Jupyter server running when you use the Jupyter notebooks in the container. The container uses port 8888 and that may clash with the existing Jupyter server instance. Alternatively, you can change `docker run -ti -p <some port that's not in use>:8888 -v <data folder path>:/root/data dattalab/moseq2:v1.0.2beta`. eg. `docker run -ti -p 8889:8888 -v <data folder path>:/root/data dattalab/moseq2:v1.0.2beta`
-
-Use the same command as above to navigate the data folder. After copying the bottom URL to the browser, change the `http://127.0.0.1:8888/?token=xxxxx` to `http://127.0.0.1:<some port that's not in use>/?token=xxxxx`. eg. `http://127.0.0.1:8889/?token=xxxxx`.
-
-To terminate the Jupyter server, press [control] +C.
-
-## Step 7: Exiting the container
-To exit the container after you are done with CLI and/or terminated the Jupyter server, run
-```bash
-exit
-```
-
-## Step 8: Finishing Up and Cleaning Up the Containers and Images
-You can see all the running containers and container images in Docker Desktop Dashboard.
+## Step 9: Finishing Up and Cleaning Up the Containers and Images
+You can see all the running containers and image on Docker Dashboard.
 
 ![Docker Dashboard Drop down](https://github.com/dattalab/moseq2-app/blob/release/media/dockerdashboard.png)
 
 
-You can delete the container when you are done.
-![Docker Container Overview](https://github.com/dattalab/moseq2-app/blob/release/media/dockercontainerlist.png)
+You can see all the containers in `Containers/Apps` tab and delete the container when you are done.
+<!---delete-->
+![delete](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerdelete.png)
 
 You can pull the latest version of the MoSeq container image or delete the image when you are done.
 ![Docker Image Overview](https://github.com/dattalab/moseq2-app/blob/release/media/dockerimagelist.png)
