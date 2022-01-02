@@ -15,7 +15,7 @@ After installing Docker, launch Docker Desktop. It takes a while for it to start
 ## Step 2: Sign in to Docker Desktop
 MoSeq2 Docker image is in a private repository so you will need to sign in to Docker Desktop to pull the image. Email <dattalab@hms.harvard.edu> to get access to the MoSeq image and sign in to Docker Desktop before running the following command if you haven't already done so.
 
-Sign in to Docker Desktop as show in the image below.
+Sign in to Docker Desktop as shown in the image below.
 ![docker sign in](https://github.com/dattalab/moseq2-app/blob/release/media/docker/docker_signin.png)
 
 ## Step 2: [Optional] Configure Docker Resource
@@ -51,13 +51,13 @@ Click on the `LOCAL` tab and you should see the `dattalab/moseq2` image download
 
 ![dockerrunimage](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerrun.png)
 
-A popup window will open after you click RUN and you MUST configure the container settting to use all the MoSeq2 package suite functionalities. 
+A popup window will open after you click RUN and you MUST configure the container setting to use all the MoSeq2 package suite functionalities. 
 
-- `Container Name` sets the name of the container. You can name the container with whatever name of your choice and in the example blew, the name of the container is "moseq".
+- `Container Name` sets the name of the container. You can name the container with whatever name of your choice and in the example below, the name of the container is "moseq".
 
 - `Local Host` in `Ports` adds the port Jupyter notebooks talk to. You can set it to whatever port that's not ins used and we recommend choosing "8888" or "12345". In the example below, we set it to be "12345".
 
-- `Host Path` in `Volumes` mounts (connects) the data folder to the container. You can click the `...` in the text field to select the folder that contains your data. In the exmple below, the path points to `example_data` on Desktop.
+- `Host Path` in `Volumes` mounts (connects) the data folder to the container. You can click the `...` in the text field to select the folder that contains your data. In the example below, the path points to `example_data` on the Desktop.
 
 - `Container Path` in `Volumes` specify the folder in the container that the data folder connects to. You MOST set the path to be "\data" like the example below.
 
@@ -67,20 +67,21 @@ A popup window will open after you click RUN and you MUST configure the containe
 ## Step 6: Open the Jupyter notebooks
 This step opens a browser to interact with the Jupyter notebooks to use MoSeq2 package suite on your data.
 
-Click on the `Containers/Apps` tab and you should find the the running container. Hover over the running container and click the `OPEN IN BROWSWER` button to open a browserr for the Jupyter notebooks. 
+Click on the `Containers/Apps` tab and you should find the running container. Hover over the running container and click the `OPEN IN BROWSWER` button to open a browser for the Jupyter notebooks. 
 
 ![containerrunning](https://github.com/dattalab/moseq2-app/blob/release/media/docker/containerrunning.png)
 
-Input "moseq" as the password when Jupyter prompts your to input a password.
+Input "moseq" as the password when Jupyter prompts you to input a password.
 
 ![jupyterpassword](https://github.com/dattalab/moseq2-app/blob/release/media/docker/jupyterpassword.png)
 
-After inputting the password "moseq", you should see your data and the MoSeq Jupter Notebooks.
+After inputting the password "moseq", you should see your data and the MoSeq 
+ Notebooks.
 
 ![jupyterhome](https://github.com/dattalab/moseq2-app/blob/release/media/docker/jupyterhome.png)
 
 ## Step 7: [Optional] Use the CLI in the container
-The container includes the CLI in the MoSeq2 package suite if you want to use the CLI tools. Open a Terminal and run the following command to start a `bash` shell from the a running container:
+The container includes the CLI in the MoSeq2 package suite if you want to use the CLI tools. Open a Terminal and run the following command to start a `bash` shell from a running container:
 ```bash
 docker exec -it <container name> /bin/bash
 ```
@@ -116,7 +117,7 @@ You can restart the container by clicking the START button.
 ![dockerstart](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerstart.png)
 
 ## Step 9: Finishing Up and Cleaning Up the Containers and Images
-You can see all the running containers and image on Docker Dashboard.
+You can see all the running containers and images on Docker Dashboard.
 
 ![Docker Dashboard Drop down](https://github.com/dattalab/moseq2-app/blob/release/media/dockerdashboard.png)
 
