@@ -12,21 +12,21 @@
     - Docker installation
         - [[MacOS|Install MoSeq on MacOS using Docker]]
         - [[Windows|Install MoSeq on Windows using Docker]]
+- **[[Depth data and intermediate file organization|Directory Structures and yaml Files in MoSeq Pipeline]]**
+- **[[Extraction and modeling notebook|MoSeq2 Extract Modeling Notebook Instructions]]**
 
-- **[[Extraction and modeling|MoSeq2 Extract Modeling Notebook Instructions]]**
-    - [[Depth data and intermediate file organization|Directory Structures and yaml Files in MoSeq Pipeline]]
     - [Raw data extraction](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#raw-data-extraction)
     - [Dimensionality reduction - PCA](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#pca)
     - [Data modeling - AR-HMM](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#arhmm-modelling)
 
-- **[[Analysis and visualization|MoSeq2-Analysis-Visualization-Notebook-Instructions]]**
+- **[[Analysis and visualization notebook|MoSeq2-Analysis-Visualization-Notebook-Instructions]]**
     - [Computing syllable statistics](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions#compute-syllable-statistics)
     - [Interactively label syllables](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions#interactive-syllable-labelling)
     - [Plotting syllable statistics](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions#interactive-syllable-statistics-graphing)
     - [Syllable transition analysis](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions#syllable-transition-analysis)
 
-- Command line alternatives
-    - [[Extraction|Command-Line-Interface-for-Extraction-and-Modeling]]
+- Command-line alternatives
+    - [[Extraction and modeling|Command-Line-Interface-for-Extraction-and-Modeling]]
     - [[Analysis and visualization|Command-Line-Interface-for-Visualization]]
 
 - Troubleshooting and tips
