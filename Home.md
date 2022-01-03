@@ -17,8 +17,9 @@ The documentation should reflect the latest version of MoSeq2.
 If it does not, please [**submit an issue**](https://github.com/dattalab/moseq2-app/issues/new?assignees=&labels=bug&template=bug_report.md) describing where the documentation needs updating.
 
 Start here to learn more about how to use MoSeq for your experiments.
-Please read through these guides before setting up MoSeq to gain familiarity with the pipeline. 
-You can find a nice high-level overview of what MoSeq is in our [**README**](https://github.com/dattalab/moseq2-app/blob/release/README.md).
+Please read through these guides before setting up MoSeq to gain familiarity with the pipeline.
+Use the sidebar to navigate through the different topics related to MoSeq.
+You can find a nice high-level overview of MoSeq in our [**README**](https://github.com/dattalab/moseq2-app/blob/release/README.md).
 This wiki contains guides for:
 - [Hardware setup for data acquisition](#hardware-setup-for-data-acquisition)
 - [Documentation for data acquisition](#documentation-for-data-acquisition)
