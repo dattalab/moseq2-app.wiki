@@ -137,4 +137,4 @@ You can pull the latest version of the MoSeq container image or delete the image
 ![Docker Image Overview](https://github.com/dattalab/moseq2-app/blob/release/media/dockerimagelist.png)
 
 ## Try out MoSeq with some test data
-Now you should have MoSeq installed in your environment. If you want to explore MoSeq functionalities, check out the guide for [downloading test data](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data). 
+Now you should have MoSeq installed in your environment. If you want to explore MoSeq functionalities, check out the guide for [[downloading test data|Download Test Data]]. 
