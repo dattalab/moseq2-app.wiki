@@ -12,7 +12,7 @@ Docker Desktop provides a graphical user interface (GUI) and more to interact wi
 If you don't already have Docker Desktop installed on your machine, follow the [official documentation](https://docs.docker.com/desktop/windows/install/) to install Docker Desktop with WSL2 backend. Reboot the computer as instructed.
 
 After installing, launch Docker Desktop. It takes a while for it to finish launching - wait for the bottom left area of the GUI to turn green, as shown in the image below.
-![Docker Dashboard](https://github.com/dattalab/moseq2-app/blob/release/media/dockerimg1.jpg)
+![Docker Dashboard](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerimg1.jpg)
 
 ## Step 2: Sign in to Docker Desktop
 MoSeq2 Docker image is in a private repository so you will need to sign in to Docker Desktop to pull the image. Email <dattalab@hms.harvard.edu> to get access to the MoSeq image and sign in to Docker Desktop if you haven't already done so.
@@ -27,10 +27,10 @@ We recommend you configure the resources available to the container to maximize 
 It is possible to go to the next step if you don't want to configure resources, but we highly recommend it.
 
 Click on the setting button and then click on the "Resources" tab to configure Docker resources to achieve good MoSeq Performance.
-![Docker Setting](https://github.com/dattalab/moseq2-app/blob/release/media/dockersetting.jpg)
+![Docker Setting](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockersetting.jpg)
 If you have the available resources, we recommend the following setting:
 
-![Docker Resource](https://github.com/dattalab/moseq2-app/blob/release/media/dockerresource.jpg)
+![Docker Resource](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerresource.jpg)
 However, if you don't have the available resources, use the maximum amount of RAM and CPU cores available to you.
 Changing the disk image size is unnecessary as the MoSeq2 docker image is a fixed size and doesn't need extra disk space.
 
@@ -120,21 +120,21 @@ Exit/stop the container when you are done with your extraction or analysis sessi
 ![dockerstop](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerstop.jpg)
 
 You can restart the container and pick up where you left off by clicking the START button.
-<!---dockerstart-->
+
 ![dockerstart](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerstart.jpg)
 
 ## Removing containers and images
 You can see all the running containers and images on Docker Dashboard.
 
-![Docker Dashboard Drop down](https://github.com/dattalab/moseq2-app/blob/release/media/dockerdashboard.jpg)
+![Docker Dashboard Drop down](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerdashboard.jpg)
 
 
 If you need to delete your containers, go to the `Containers/Apps` tab and click the trash can to delete the container.
-<!---delete-->
+
 ![delete](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerdelete.jpg)
 
 You can pull the latest version of the MoSeq container image or delete the image in the following window.
-![Docker Image Overview](https://github.com/dattalab/moseq2-app/blob/release/media/dockerimagelist.jpg)
+![Docker Image Overview](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerimagelist.jpg)
 
 ## Try out MoSeq with some test data
 Now you should have MoSeq installed in your environment. If you want to explore MoSeq functionalities, check out the guide for [[downloading test data|Download Test Data]]. 
