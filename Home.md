@@ -50,7 +50,12 @@ Follow updates on the documentation here:
 - [Azure Kinect acquisition documentation](https://github.com/dattalab/moseq-azure/wiki)
 
 # Steps for MoSeq2 installation
-There are 3 options for using MoSeq. Pick out the option that is most suitible for your needs.
+There are 3 options for using MoSeq:
+- Google Colab (for trying out and exploring MoSeq)
+- Docker (recommended installation route)
+- Anaconda (recommended for experienced python users or HPC/SLURM users)
+
+Pick out the option that is most suitible for your needs.
 You can also find this information on the [**MoSeq2 installation**](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Installation) page.
 
 ## Colab notebooks
