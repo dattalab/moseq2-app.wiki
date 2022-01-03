@@ -4,7 +4,7 @@
     - [[Experimental setup|Experimental Setup]]
     - [Acquisition user interface](https://github.com/dattalab/kinect2-nidaq/wiki)
 
-- [[**MoSeq2 installation**|MoSeq2 Installation]]
+- **[[MoSeq2 installation|MoSeq2 Installation]]**
     - Conda isntallation
         - [MacOS](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Conda)
         - [Linux](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Linux-using-Conda)
