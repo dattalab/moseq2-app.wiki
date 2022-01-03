@@ -1,62 +1,109 @@
-[![Build Status](https://app.travis-ci.com/dattalab/moseq2-app.svg?token=ptXpSa3Fp9PKqkxJDkDr&branch=dev)](https://app.travis-ci.com/dattalab/moseq2-app)[![MoSeq Slack Channel](https://img.shields.io/badge/slack-MoSeq-blue.svg?logo=slack)](https://moseqworkspace.slack.com)
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1WV97_Ko7qu6-l8sE03DCG6SRxcua_3eX?usp=sharing)
-[![Documentation](https://img.shields.io/badge/docs-GitHub%20Wiki-blue)](https://github.com/dattalab/moseq2-app/wiki)
-
 <p align="center">
   <img src="https://drive.google.com/uc?export=view&id=1oc0_0mlN0VTZEPMQTg_hnYAC87Lb58MI" />
 </p>
 
+[![Build Status](https://app.travis-ci.com/dattalab/moseq2-app.svg?token=ptXpSa3Fp9PKqkxJDkDr&branch=dev)](https://app.travis-ci.com/dattalab/moseq2-app)
+[![MoSeq Slack Channel](https://img.shields.io/badge/slack-MoSeq-blue.svg?logo=slack)](https://moseqworkspace.slack.com)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1WV97_Ko7qu6-l8sE03DCG6SRxcua_3eX?usp=sharing)
+[![Documentation](https://img.shields.io/badge/docs-GitHub%20Wiki-blue)](https://github.com/dattalab/moseq2-app/wiki)
+
+
 <!-- TODO: describe what the wiki is for, what is contained in it, and where to start -->
 <!---We need a better summary than this-->
-Welcome to MoSeq2 Wiki!
+## Overview
 
-This wiki contains documentation for how to set up hardware, how to acquire data, and how to install and run the full MoSeq2 pipeline.  Note that the documentation reflects the latest release versions of the codebase.
+Welcome to the MoSeq2 Wiki!
+The documentation should reflect the latest version of MoSeq2.
+If it does not, please [**submit an issue**](https://github.com/dattalab/moseq2-app/issues/new?assignees=&labels=bug&template=bug_report.md) describing where the documentation needs updating.
 
-Updated 11/08/2021.
+Start here to learn more about how to use MoSeq for your experiments.
+Please read through these guides before setting up MoSeq to gain familiarity with the pipeline.
+Use the sidebar to navigate through the different topics related to MoSeq.
+You can find a nice high-level overview of MoSeq in our [**README**](https://github.com/dattalab/moseq2-app/blob/release/README.md).
+This wiki contains guides for:
+- [Hardware setup for data acquisition](#hardware-setup-for-data-acquisition)
+- [Documentation for data acquisition](#documentation-for-data-acquisition)
+- [Steps for MoSeq2 installation](#steps-for-moseq2-installation)
+  - [Colab notebooks](#colab-notebooks)
+  - [Installation via Docker](#installation-via-docker)
+  - [Installation via Anaconda](#installation-via-anaconda)
+- [Guides for running the MoSeq2 pipeline](#guides-for-running-the-moseq2-pipeline)
+  - [Other tutorials and Resources](#other-tutorials-and-resources)
 
-# Useful Links
-### [Experiment Setup](https://github.com/dattalab/moseq2-app/wiki/Experimental-Setup)
-[Bill of Materials](https://github.com/dattalab/moseq2-app/wiki/Bill-of-Materials) | [MoSeq Cage Installation](https://github.com/dattalab/moseq2-app/wiki/MoSeq-Cage) | [MoSeq Bucket Preparation](https://github.com/dattalab/moseq2-app/wiki/Moseq2-Bucket-Preparation) 
+Read below for an overview of MoSeq2's documentation.
+You can the following links in the sidebar too.
 
-### [Depth Data Acquisition](https://github.com/dattalab/moseq2-app/wiki/Experimental-Setup#acquisition-software)
-[Kinect2](https://github.com/dattalab/kinect2-nidaq/wiki) | [Azure](https://github.com/dattalab/moseq-azure/wiki)
+# Hardware setup for data acquisition 
 
-<!-- TODO: break down installation into the types of people who are using MoSeq: recommend docker for people who don't know how to code at all -->
-###  [MoSeq Installation](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Installation)
-**MacOS:** [Conda](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Conda) | [Docker](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Docker)
+Head to the [experiment setup](https://github.com/dattalab/moseq2-app/wiki/Experimental-Setup) page for links to
+- [the bill of materials](https://github.com/dattalab/moseq2-app/wiki/Bill-of-Materials) for the acquisition cage
+- [installation instructions](https://github.com/dattalab/moseq2-app/wiki/MoSeq-Cage)
+- [recording bucket preparation](https://github.com/dattalab/moseq2-app/wiki/Moseq2-Bucket-Preparation)
 
-**Linux:** [Conda](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Linux-using-Conda)
+# Documentation for data acquisition
 
-**Windows:** 
-[Conda](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq2-on-Windows-using-Conda) | [Docker](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Windows-using-Docker)
-### [MoSeq Analysis Pipeline](https://github.com/dattalab/moseq2-app/wiki/Analysis-Pipeline)
-**Extraction and Modeling:** [Jupyter Notebook](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions) | [Command Line Interface](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling)
+Click the following link for instructions on how to use the acquisition software with the Kinect v2.
+- [acquisition software documenation](https://github.com/dattalab/kinect2-nidaq/wiki)
 
-**Visualization:** [Jupyter Notebook](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions) | [Command Line Interface](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization)
+Although we don't currently support the newest Microsoft depth sensor, the Azure Kinect, we plan to support it in the future.
+Follow updates on the documentation here:
+- [Azure Kinect acquisition documentation](https://github.com/dattalab/moseq-azure/wiki)
+
+# Steps for MoSeq2 installation
+There are 3 options for using MoSeq. Pick out the option that is most suitible for your needs.
+You can also find this information on the [**MoSeq2 installation**](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Installation) page.
+
+## Colab notebooks
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1WV97_Ko7qu6-l8sE03DCG6SRxcua_3eX?usp=sharing)
+
+This option is preferrable for people just looking to play with MoSeq and get a feel for the pipeline. The colab notebooks are set up with some test data so that you can explore how data extraction and processing work.
+Click the button above or follow [**this link**](https://colab.research.google.com/drive/1WV97_Ko7qu6-l8sE03DCG6SRxcua_3eX?usp=sharing) to get started.
+
+## Installation via Docker
+We strongly suggest this option for people new to using the terminal or new to programming.
+Docker runs virtual containers with MoSeq2 pre-installed.
+This means that once Docker is installed and you download the MoSeq2 Docker image, you'll be able to start using MoSeq2 immediately. Use the following links for platform-specific installation steps:
+- [MacOS](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Docker)
+- [Windows](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Windows-using-Docker)
+
+## Installation via Anaconda
+<!-- TODO: paragraph format for anaconda installation recommendations -->
+We recommend the Anaconda installation route for users who have more experience with the command line, python, and virtual environments or users using a high-performance computing cluster.
+This installation route uses the Anaconda environment and package manager to install a MoSeq2 environment.
+Users have more flexibility with this method. Links for platform-specific installation steps found here:
+- [MacOS](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Conda)
+- [Windows (via WSL2)](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq2-on-Windows-using-Conda)
+- [Linux](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Linux-using-Conda)
+
+# Guides for running the MoSeq2 pipeline
+After successfully installing MoSeq2, head on over to the [**pipeline documentation**](https://github.com/dattalab/moseq2-app/wiki/Analysis-Pipeline) to get familiar with the two main components of the MoSeq2 pipeline:
+- extraction and modeling: via [**Jupyter notebooks**](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions) or the [**command line interface**](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling)
+- analysis: via [**Jupyter notebooks**](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions) or the [**command line interface**](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling)
 
 
+## Other tutorials and Resources
 
-### Tutorials and Resources
-- [Google Colab](https://colab.research.google.com/drive/1WV97_Ko7qu6-l8sE03DCG6SRxcua_3eX?usp=sharing)
-- [Download Test Data](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data)
-- [Video Tutorials](https://github.com/dattalab/moseq2-app/wiki/Tutorials#video-tutorials)
+Other tutorials:
+- [Download test data](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data)
+- [Video tutorials](https://github.com/dattalab/moseq2-app/wiki/Tutorials#video-tutorials)
+
+Resources:
+- [Troubleshooting and rips](https://github.com/dattalab/moseq2-app/wiki/Troubleshooting-and-Tips) 
+- [Developer guidelines](https://github.com/dattalab/moseq2-app/wiki/MoSeq-Developer-Guidelines)
+- [Review existing issues](https://github.com/dattalab/moseq2-app/issues)
+- [Submit a bug report](https://github.com/dattalab/moseq2-app/issues/new/choose)
 
 
-- [Troubleshooting and Tips](https://github.com/dattalab/moseq2-app/wiki/Troubleshooting-and-Tips) 
-- [Developer Guidelines](https://github.com/dattalab/moseq2-app/wiki/MoSeq-Developer-Guidelines)
-- [Existing Issues](https://github.com/dattalab/moseq2-app/issues)
-- [Submit a Bug Report](https://github.com/dattalab/moseq2-app/issues/new/choose)
-
-
-# Latest versions
+---
+**Latest versions**
  - `moseq2-extract==1.0.1beta`
  - `moseq2-pca==1.0.1beta`
  - `moseq2-model==1.0.1beta`
  - `moseq2-viz==1.0.2beta`
  - `moseq2-app==1.0.2beta`
 
-
-
 ***
 
 *MoSeq2 logo by Sigrid Knemeyer*
+
+Updated 12/23/2021.
