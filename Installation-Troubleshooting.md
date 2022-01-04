@@ -71,7 +71,7 @@ pip install .
 **Q: While trying to install moseq2-model I get an error about no option `--process-dependency-links`, what's the deal?**   
 *A: We're aware of this issue, pip version 19 broke dependency links, and we've issued a patch to fix this. In the meantime you can simply downgrade pip by issues, `pip install "pip<19"` and trying to reinstall moseq2-model with `--process-dependency-links`.* 
 
-<br><br>
+***
 
 **Q: Why do I get an OpenMP error when trying to install MoSeq2-model on a Mac?**  
 *A: This is an issue with the Mac-supplied version of gcc.  Install the latest gcc using [homebrew](https://brew.sh/) then set your gcc and gxx to use the homebrew version.* . Note that this command is relevant for gcc-7, this may change at any point to, e.g. gcc-8. Run `ls /usr/local/bin/gcc*` to determine the gcc version you have.
@@ -104,4 +104,26 @@ If you installed it via `pip install git+https://github.com/dattalab/moseq2-mode
 **Q: Why I do get an error about logsumexp not being imported correctly when running moseq2-model?**  
 *A: SciPy changed the import path for the function `logsumexp` in v1.0.  You can install the latest version before 1.0 via `pip install scipy<1.0` (pass the force option if necessary).*
 
+***
+**Q: I am using Windows 10 with WSL but I am not able to install MoSeq?**
+
+A: Make sure you have WSL VERSION 2. You can check your version in Command Prompt by running
+```bash
+wsl --list --verbose
+```
+***
+**Q: I have WSL VERSION 1 and I have trouble upgrading to WSL2. What do I do?**
+A: This solution is provided by our user. Thanks, Inis!
+
+Step 1: Enable the Virtual Machine Platform Windows feature and ensure virtualization is enabled in the BIOS. Check out [this link](https://www.configserverfirewall.com/windows-10/please-enable-the-virtual-machine-platform-windows-feature-and-ensure-virtualization-is-enabled-in-the-bios/) for more information.
+
+Step 2: In Command Prompt run 
+
+```bash
+wsl --set-default-version 2 #set the default wsl to version 2
+wsl --set-version Ubuntu 2 #ensure ubuntu is using it...no need to 
+specify which ubuntu is currently had 
+wsl --list --verbose # check if Ubuntu is indeed running on wsl 2
+```
+Check out [this link](https://winaero.com/set-linux-distro-version-to-wsl-1-or-wsl-2-in-windows-10/#:~:text=1%20Open%20PowerShell%20as%20Administrator.%202%20To%20set,e.g.%20for%20Ubuntu%20run%3A%20wsl%20--set-version%20Ubuntu%201.) for more infomation.
 ***
