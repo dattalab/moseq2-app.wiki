@@ -62,7 +62,7 @@ The MoSeq2 package suite is used within a container run from the MoSeq2 Docker i
 
 Click on the `LOCAL` tab and you should see the `dattalab/moseq2` image downloaded to your local environment. Hover over the Docker image and click RUN to start running a container from the image.
 
-![dockerrunimage](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_dockerrun.jpg)
+![dockerrunimage](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_dockerrun.png)
 
 A popup window will open after you click RUN and you MUST configure the container setting to use all the MoSeq2 package suite functionalities. 
 
@@ -102,7 +102,7 @@ In our example, we named our container "moseq", so we run the following command 
 docker exec -it moseq /bin/bash
 ```
 
-![cliterminal](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_cliterminal.jpg)
+![cliterminal](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_cliterminal.png)
 Alternatively, you can hover over the running container and click the `CLI` button to open a `sh` shell.
 
 ![cli](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_cli_button.jpg)
