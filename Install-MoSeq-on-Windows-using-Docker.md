@@ -55,7 +55,7 @@ Click on the `Images` tab on the left, click on the `REMOTE REPOSITORIES` tab, a
 
 Hover over the latest MoSeq2 Docker image and click PULL to pull (download) the MoSeq2 Docker image from `dattalab` moseq2 repository.
 
-![dockerremotepull](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_dockerremoteimage.jpg)
+![dockerremotepull](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_dockerremoteimg.jpg)
 
 ## Step 6: Create a container using the MoSeq2 Docker image
 The MoSeq2 package suite is used within a container run from the MoSeq2 Docker image and the container is the environment you interact with.
@@ -75,7 +75,7 @@ A popup window will open after you click RUN and you MUST configure the containe
 - `Container Path` in `Volumes` specify the folder in the container that the data folder connects to. You **MUST** set the path to be "/data" like the example below, or the Docker container won't function correctly.
 
 
-![dockercontainerconfig](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_containerrunsetting.jpg)
+![dockercontainerconfig](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_dockerrunsetting.jpg)
 
 ## Step 7: Open the Jupyter notebooks
 This step opens a browser to interact with the Jupyter notebooks to use the MoSeq2 package suite on your data.
@@ -133,10 +133,10 @@ You can see all the running containers and images on Docker Dashboard.
 
 If you need to delete your containers, go to the `Containers/Apps` tab and click the trash can to delete the container.
 
-![delete](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_dockerdelete.jpg)
+![delete](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_dockerdashboard.jpg)
 
 You can pull the latest version of the MoSeq container image or delete the image in the following window.
-![Docker Image Overview](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_dockerimagelist.jpg)
+![Docker Image Overview](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_dockerimglist.jpg)
 
 ## Try out MoSeq with some test data
 Now you should have MoSeq installed in your environment. If you want to explore MoSeq functionalities, check out the guide for [[downloading test data|Download Test Data]]. 
