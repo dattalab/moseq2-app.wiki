@@ -96,7 +96,7 @@ Warning Interpretations:
 
 You can find the file structure after data extraction [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-extracting-the-data).
 
-### Examples of a good extraction and a bad extraction.
+### Examples of a good extraction and a bad extraction
 
 The video below is an example of a good extraction. If everything worked, you should see an extraction movie that looks like the following video (within reason). In the example of a good extraction, the mouse is located in the center of the frame, and the head is always pointing left. The noise from the bucket wall is reasonable and it doesn't create a reflection of the mouse.
 
@@ -105,8 +105,6 @@ The video below is an example of a good extraction. If everything worked, you sh
 The video below is an example of a bad extraction. 
 
 [[https://github.com/dattalab/moseq2-app/blob/release/media/bad_extraction.gif]]
-
-
 
 ## Aggregate extracted results
 Once all of your raw data recordings have been extracted and are of good quality, to simply keep track of all the training data, you should consolidate all the output files from extraction in a single folder called `aggregate_results/` and generate `moseq2-index.yaml` ([more information](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#moseq2-indexyaml-file)). You can find the file structure after aggregating results [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-aggregating-the-extraction-results).
