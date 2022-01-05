@@ -135,7 +135,7 @@ MoSeq models pose dynamics so the model results may be inaccurate if the mice ar
 If outlier sessions do exist, you can review the extraction video using the Preview Extractions tool and check for any irregularities that could indicate the session either need to be re-extracted or discarded (due to different forms of corruption).
 
 ### UUID Lookup
-If you want to look up the file paths, session name, and subject name for a particular data point in the Scalar Summary, you can use the uuid look up cell.
+If you want to re-extract or exclude the outlier sessions and you are not able to located the session with the information provided in the tool above, you can use the `UUID Lookup` tool to look up additional information, such as file paths, session name, and subject name for a particular data point in the Scalar Summary.
 
 ![UUID Look Up](https://github.com/dattalab/moseq2-app/blob/release/media/notebook/uuid_lookup.png)
 

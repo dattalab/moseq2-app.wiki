@@ -212,7 +212,9 @@ If your notebook kernel is shut down, you can load the progress file to 'restore
 
 We recommend running the notebooks from the folder where your data is located so the results are better organized. In that case, you can specify the `base_dir` as `./` (or the current folder). 
 
-If you run the MoSeq2 Extract Modeling Notebook to initialize or restore a `progress.yaml` file, `progress.yaml` file will be generated if there is not such a file in the base directory. 
+If you run the MoSeq2 Extract Modeling Notebook to initialize or restore a `progress.yaml` file, `progress.yaml` file will be generated if there is not such a file in the base directory. When generating the `progress.yaml` file, the program will scan through the folder that stores all the depth recordings, the base directory, and determine the progress of the analysis pipeline. Otherwise, the program will try to find the `progress.yaml` file or the last saved checkpoint to determine the progress of the analysis pipeline.
+
+
 
 - If there is a `progress.yaml` file in the directory, the information will be loaded into the progress_paths dictionary. The `check_progress` function will print progress bars for each pipeline step in the notebook. The extraction progress bar indicates the total number of extracted sessions detected in the provided `base_dir` path.
 - It prints the session names that haven't been extracted. __Note: the progress does not reflect the contents of the aggregate_results/ folder.__
