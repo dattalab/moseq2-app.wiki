@@ -1,6 +1,8 @@
 # Overview
 MoSeq2 Analysis Visualization Notebook consists of interactive tools to analyze MoSeq model results. The notebook has tools for computing Syllable Statistics, Interactive Syllable Labelling, Interactive Syllable Statistics Graphing, and Syllable Transition Analysis. This notebook doesn't have to be run linearly but it is necessary to set up the project correctly and run the `Load Progress` cell before running specific interactive tools in the notebook.
 
+**Note: Please use Chrome or Firefox to interactive with the Jupyter notebooks. Some of the interactive widgets are not supported in Safari.**
+
 # Project Setup
 If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your Docker is up and running, and you should see `moseq` next to your terminal prompt. 
 
