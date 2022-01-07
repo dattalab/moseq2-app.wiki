@@ -170,7 +170,7 @@ __Note: if loading a model checkpoint, ensure the modeling parameters (especiall
 
 You can find the file structure after fitting ARHMM model [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-training-the-arhmm-model).
 ## Finding Best Model Fit
-Get best model fit is used to determine whether the trained model has captured median syllable durations that match the principal components' changepoints. If there are more than one trained models in `progress_paths['main_model_path']`, the feature returns the best model that matches the principal components' changepoints from a list of models.
+Get best model fit is used to determine whether the trained model has captured median syllable durations that match the principal components' changepoints. If there are more than one trained models in `progress_paths['base_model_path']`, the feature returns the best model that matches the principal components' changepoints from a list of models.
 
 The command supports comparison concerning two objectives: `duration` and `jsd`. `duration` finds the model where **the median syllable duration** best matches that of the principal components' changepoints. `jsd` finds the model where **the distribution of syllable durations** best match that of the principal components' changepoints.
 
