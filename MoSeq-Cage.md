@@ -66,3 +66,10 @@ Now, connect the Kinect with a single 1/4-20 screw:
 
 Done!
 ![](https://github.com/dattalab/moseq2-docs/blob/master/media/images/cage/done.JPG)
+
+***
+It is critical that the Kinect2 depth camera is 67.3±1 cm to the bucket floor to ensure the acquisition quality. The mouse would be too small when the depth camera is too high and part of the mouse will be cropped out because the part exceed the minimum depth threshold of the camera.
+
+You can verify the camera height after installing [the acquisition software](https://github.com/dattalab/kinect2-nidaq/wiki).
+<!---todo: steps to check camera height using the preview in the acquisition software-->
+<!---todo: steps to record a sample depth video and run extraction-->
