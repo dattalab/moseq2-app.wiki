@@ -17,3 +17,6 @@ Below are examples of some comparative distributions that you can expect when us
 <img height=400 width=400 src="https://drive.google.com/uc?export=view&id=1B6R4AGsQHaddwJj-48Pbd_5ZHOZvpttp">
 
 <img height=400 width=400 src="https://drive.google.com/uc?export=view&id=1poLAAhNlAdM8T_1Ps6OMs6vNz03NGbgr">
+
+## Timing in Jupyter notebooks and CLI
+Extraction, PCA and modeling steps are slower in Jupyter notebook than CLI. Extraction in Jupyter notebooks are run serially and the extraction for multiple sessions can't be run in parallel. Similarly, PCA and modeling steps uses parallel computation that is on accessible in the CLI through high performance computing.
