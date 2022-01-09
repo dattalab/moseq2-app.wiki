@@ -70,7 +70,7 @@ A popup window will open after you click RUN and you MUST configure the containe
 
 - `Container Name` sets the name of the container. You can name the container with whatever name of your choice. In the example below, we named the container "moseq".
 
-- `Local Host` in `Ports` adds the port Jupyter notebooks talk to. You can use any port that's typically not used. For simplicity, we recommend choosing "8888" or "12345". In the example below, we set it to be "12345".
+- `Local Host` in `Ports` specifies the port used to connect to the Jupyter notebook. You can use any port that's not already in use. For simplicity, we recommend choosing "8888" or "12345". In the example below, we set it to be "12345".
 
 - `Host Path` in `Volumes` mounts (connects) the data folder to the container. You can click the `...` in the text field to select the folder that contains your data. In the example below, the path points to `example_data` on the Desktop.
 
