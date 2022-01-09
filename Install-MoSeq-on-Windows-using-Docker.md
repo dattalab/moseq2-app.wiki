@@ -15,7 +15,7 @@ After installing, launch Docker Desktop. It takes a while for it to finish launc
 ![Docker Dashboard](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_dockerimg1.jpg)
 
 ## Step 2: Sign in to Docker Desktop
-MoSeq2 Docker image is in a private repository so you will need to sign in to Docker Desktop to pull the image. Email <dattalab@hms.harvard.edu> to get access to the MoSeq image and sign in to Docker Desktop if you haven't already done so.
+The MoSeq2 Docker image is in a private repository so you will need to sign in to Docker Desktop to pull the image. Email <dattalab@hms.harvard.edu> to get access to the MoSeq image and sign in to Docker Desktop if you haven't already done so.
 
 Sign in to Docker Desktop as shown in the image below.
 ![docker sign in](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_docker_signin.jpg)
@@ -39,14 +39,14 @@ Check out to [official Microsoft documention](https://docs.microsoft.com/en-us/w
 However, if you don't have the available resources, use the maximum amount of RAM and CPU cores available to you.
 Changing the disk image size is unnecessary as the MoSeq2 docker image is a fixed size and doesn't need extra disk space.
 
-## Step 4: Set up your base dirctory/data folder
-Your base dirctory/data folder is a folder on your local computer that contains all the depth data you want to analyze for a given experiment and will contain results from the analysis pipeline.
+## Step 4: Set up your base directory/data folder
+Your base directory/data folder is a folder on your local computer that contains all the depth data you want to analyze for a given experiment and will contain results from the analysis pipeline.
 
-In a future step, the base dirctory/data folder will be mounted to the MoSeq2 Docker container.
+In a future step, the base directory/data folder will be mounted to the MoSeq2 Docker container.
 
 See the link on setting up [[directory structures|Directory Structures and yaml Files in MoSeq Pipeline]] to learn more about how to prepare your data for MoSeq2 analysis.
 
-If you are new to MoSeq and don't have any data, you can download our example test data using the Data Download Notebook. You can find more information about the test data in the wiki [here](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data). Copy the notebooks into the new folder created by downloading the test data or copy all the content in the folder created by downloading the test data to your base dirctory/data folder.
+If you are new to MoSeq and don't have any data, you can download our example test data using the Data Download Notebook. You can find more information about the test data in the wiki [here](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data). Copy the notebooks into the new folder created by downloading the test data or copy all the content in the folder created by downloading the test data to your base directory/data folder.
 
 ## Step 5: Pull (download) the MoSeq2 Docker image from the `dattalab` MoSeq2 repository
 This is the actual step that pulls (downloads) the Docker image with the MoSeq2 package suite.
@@ -94,7 +94,7 @@ After inputting the password "moseq", you should see the contents of your local 
 
 ![jupyterhome](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_jupyterhome.jpg)
 
-## Step 8: [Optional] Use the command line interface (CLI) from the container
+## Step 8: [Optional] Use the command-line interface (CLI) from the container
 The container includes the CLI in the MoSeq2 package suite if you also want to use the CLI tools. Open a Command Prompt or a PowerShell and run the following command to start a `bash` shell from a running container:
 ```bash
 docker exec -it <container name> /bin/bash
