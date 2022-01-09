@@ -34,10 +34,14 @@ If you have the available resources, we recommend the following setting:
 However, if you don't have the available resources, use the maximum amount of RAM and CPU cores available to you.
 Changing the disk image size is unnecessary as the MoSeq2 docker image is a fixed size and doesn't need extra disk space.
 
-## Step 4: Set Up Your Data Folder
-Your data folder is a folder on your local computer that contains all the depth data you want to analyze for a given experiment and will contain results from the analysis pipeline.
-In a future step, we will set it up to be mounted to the MoSeq2 Docker container.
+## Step 4: Set up your base dirctory/data folder
+Your base dirctory/data folder is a folder on your local computer that contains all the depth data you want to analyze for a given experiment and will contain results from the analysis pipeline.
+
+In a future step, the base dirctory/data folder will be mounted to the MoSeq2 Docker container.
+
 See the link on setting up [[directory structures|Directory Structures and yaml Files in MoSeq Pipeline]] to learn more about how to prepare your data for MoSeq2 analysis.
+
+If you are new to MoSeq and don't have any data, you can download our example test data using the Data Download Notebook. You can find more information about the test data in the wiki [here](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data). Copy the notebooks into the new folder created by downloading the test data or copy all the content in the folder created by downloading the test data to your base dirctory/data folder.
 
 For example, you can create a folder on your Desktop called `example_data` and store your data there.
 
