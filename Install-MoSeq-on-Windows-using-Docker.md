@@ -66,7 +66,7 @@ Click on the `LOCAL` tab and you should see the `dattalab/moseq2` image download
 
 ![dockerrunimage](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_dockerrun.png)
 
-A popup window will open after you click RUN and you MUST configure the container setting to use all the MoSeq2 package suite functionalities. 
+A popup window will open after you click RUN and you MUST configure the container settings in order to be able to use all of the MoSeq2 package suite functionality.
 
 - `Container Name` sets the name of the container. You can name the container with whatever name of your choice. In the example below, we named the container "moseq".
 
