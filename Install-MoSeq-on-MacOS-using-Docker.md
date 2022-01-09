@@ -71,7 +71,7 @@ A popup window will open after you click RUN and you MUST configure the containe
 
 - `Host Path` in `Volumes` mounts (connects) the data folder to the container. You can click the `...` in the text field to select the folder that contains your data. In the example below, the path points to `example_data` on the Desktop.
 
-- `Container Path` in `Volumes` specify the folder in the container that the data folder connects to. You **MUST** set the path to be "/data" like the example below, or the Docker container won't function correctly.
+- `Container Path` in `Volumes` specifies the folder in the container that the data folder connects to. You **MUST** set the path to be "/data" like the example below, or the Docker container won't function correctly.
 
 
 ![dockercontainerconfig](https://github.com/dattalab/moseq2-app/blob/release/media/docker/containerrunsetting.jpg)
