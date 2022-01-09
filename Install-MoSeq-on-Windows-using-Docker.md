@@ -42,7 +42,7 @@ Changing the disk image size is unnecessary as the MoSeq2 docker image is a fixe
 ## Step 4: Set up your base directory/data folder
 Your base directory/data folder is a folder on your local computer that contains all the depth data you want to analyze for a given experiment and will contain results from the analysis pipeline.
 
-In a future step, the base directory/data folder will be mounted to the MoSeq2 Docker container.
+In a future step, the base directory/data folder will be mounted to the MoSeq2 Docker container so the data is available to the container.
 
 See the link on setting up [[directory structures|Directory Structures and yaml Files in MoSeq Pipeline]] to learn more about how to prepare your data for MoSeq2 analysis.
 
