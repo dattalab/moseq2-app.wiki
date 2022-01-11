@@ -45,7 +45,7 @@ If `moseq2-app` is in the same directory as the one you want to keep the test da
 ### Extracted Full Dataset with model results
 The extracted full dataset contains the same 48 sessions as the full dataset but **the raw depth videos are not included**. This dataset doesn't include the raw depth vieos so it is much smaller. Processing depth videos, extract the regions of interest, and running the model could be resource-intensive and time-consuming so this dataset contains pre-extracted and pre-computed models for users to explore the interactive results widgets in the Analysis Visualization notebook.
 
-You can download the extracted full dataset using [this download script](https://github.com/dattalab/moseq2-app/blob/release/scripts/download_extracted_full_dataset.sh). This script is also available in the `scripts` folder in the `moseq2-app` folder when you clone the repository. Put the script in your desired location where you want to store the test data. In your Terminal, navigate to the directory where you want to keep the test data using `cd` (eg. `cd ./Desktop`). Then run:
+You can download the extracted full dataset using [this download script](https://github.com/dattalab/moseq2-app/blob/release/scripts/download_extracted_model_results.sh). This script is also available in the `scripts` folder in the `moseq2-app` folder when you clone the repository. Put the script in your desired location where you want to store the test data. In your Terminal, navigate to the directory where you want to keep the test data using `cd` (eg. `cd ./Desktop`). Then run:
 ```bash
 <directory that has moseq2-app>/moseq2-app/scripts/download_extracted_model_results.sh
 ```
