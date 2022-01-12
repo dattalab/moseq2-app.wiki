@@ -87,7 +87,10 @@ Note: If not all the sessions pass, you can navigate to the failing session(s) a
 
 If you have flagged sessions, please check out the [ROI troubleshooting part in our Wiki](https://github.com/dattalab/moseq2-app/wiki/Analysis-Troubleshooting#troubleshooting-for-not-passing-sessions-in-interactive-roi-detection-tool).
 
-### Run Extraction Validation Tests
+### Run Extraction Validation Test
+Below we show an example of the extaction validation test.
+![extractionvalidation](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/extractvalidation.jpg)
+
 Warning Interpretations:
 - stationary: The session has over 5% of the total frames where the mouse appears to be stationary. MoSeq models mouse pose dynamics so if the mouse stays stationary for a prolonged period, the model may not yield accurate results. You may want to further examine the extracted data and/or exclude the session(s) in the modeling step.
 - missing: The session has over 5% of the total frames where the mouse appears missing. MoSeq may still yield accurate results but we recommend that you examine the extracted data and change the parameters to re-extract the data.
@@ -97,6 +100,11 @@ Warning Interpretations:
 - scalar_anomaly: Average scalar outliers are detected using [Elliptic Envelope alogirithm](https://scikit-learn.org/stable/modules/generated/sklearn.covariance.EllipticEnvelope.html) with 10% contamination. Sessions flagged with scalar_anomaly flag means that the average scalar values such as velocity, height, etc are not within the fitted elliptical envelop that contains 90% of the data. <!---I tried my best-->
 
 You can find the file structure after data extraction [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-extracting-the-data).
+
+## [OPTIONAL] Review Extraction Output
+
+In addition to the extraction validation tests, visual inspection of the extracted videos can be useful to identify problems.
+This interactive tool shows extraction videos for you to review the extracted output. You can find examples of a good and a bad extraction [here](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#examples-of-a-good-extraction-and-a-bad-extraction). **Reviewing the extraction output is optional.** You can find the file structure after data extraction [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-extracting-the-data).
 
 ### Examples of a good extraction and a bad extraction
 
