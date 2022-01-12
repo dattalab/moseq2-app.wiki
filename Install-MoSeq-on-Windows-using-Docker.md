@@ -2,6 +2,7 @@
 Follow this step-by-step guide to install and run MoSeq inside a Docker container.
 You can learn more about Docker from [Docker's documentation](https://docs.docker.com/get-started/overview/).
 Learn more about the differences between a Docker images and containers [here](https://docs.docker.com/get-started/overview/#docker-objects).
+If you run into any problems, refer to the [troubleshooting](Installation-Troubleshooting) section to see if we have a solution.
 
 <!-- Describe the requirements to go through this wiki page -->
 To follow this installation guide, you must:
