@@ -52,18 +52,22 @@ If you don't have any MoSeq data yet, please download the small example dataset 
 In [step 6](#step-6-create-a-container-using-the-moseq2-docker-image), the base directory/data folder will be mounted to the MoSeq2 Docker container so the data is available to the container.
 See the link on setting up [[directory structures|Directory Structures and yaml Files in MoSeq Pipeline]] to learn more about how to prepare your data for MoSeq2 analysis.
 
-Alternatively, you can download our example test data using the Data Download Notebook. Copy the notebooks into the new folder created by downloading the test data or copy all the content in the folder created by downloading the test data to your base directory/data folder.
+Alternatively, you can download our example test data using the Data Download Notebook in the container. The data will be downloaded into the base directory/data folder you mount to the container and you can see the downloaded dataset when you open the jupyter notebooks.
 
 ## Step 5: Pull (download) the MoSeq2 Docker image from the `dattalab` MoSeq2 repository
 This is the actual step that pulls (downloads) the Docker image with the MoSeq2 package suite.
 
-Click on the `Images` tab on the left, click on the `REMOTE REPOSITORIES` tab, and select `dattalab` from the dropdown menu.
+Click on the `Images` tab on the left, click on the `REMOTE REPOSITORIES` tab. 
+![dockerremotebutton](https://github.com/dattalab/moseq2-app/blob/release/media/docker/remotebutton.jpg)
 
+Select `dattalab` from the dropdown menu.
 ![dockerremote](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerremote.jpg)
 
 Hover over the latest MoSeq2 Docker image and click PULL to pull (download) the MoSeq2 Docker image from `dattalab` moseq2 repository.
 
 ![dockerremotepull](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerremoteimage.jpg)
+
+![dockerremotegif](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerpull.gif)
 
 ## Step 6: Create a container using the MoSeq2 Docker image
 A container is a runnable instance of a Docker image.
@@ -92,6 +96,7 @@ This step opens a browser to interact with the Jupyter notebooks to use the MoSe
 Click on the `Containers/Apps` tab to locate the running container. Hover over the running container and click the `OPEN IN BROWSWER` button to open your browser and use the Jupyter notebooks. 
 
 ![containerrunning](https://github.com/dattalab/moseq2-app/blob/release/media/docker/containerrunning.jpg)
+![containerruninggif](https://github.com/dattalab/moseq2-app/blob/release/media/docker/openbrowser.gif)
 
 Input "moseq" as the password when Jupyter prompts you to input a password.
 
