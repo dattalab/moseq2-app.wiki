@@ -15,6 +15,7 @@
 Welcome to the MoSeq2 Wiki!
 The documentation should reflect the latest version of MoSeq2.
 If it does not, please [**submit an issue**](https://github.com/dattalab/moseq2-app/issues/new?assignees=&labels=bug&template=bug_report.md) describing where the documentation needs updating.
+Please [join our Slack channel](https://moseqworkspace.slack.com)! Once you join you'll be able to talk to the MoSeq team directly for help or information and talk to other community members about how you use MoSeq.
 
 Start here to learn more about how to use MoSeq for your experiments.
 Please read through these guides before setting up MoSeq to gain familiarity with the pipeline.

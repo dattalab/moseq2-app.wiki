@@ -13,6 +13,7 @@ Our tutorials in this wiki focus on analyzing and distinguishing patterns of beh
 - If you want to compare your experimental results/data with ours, download the **full dataset** or **full dataset + extraction**.
 
 ## 1. Download links
+Click any of the links below to download a zip file with example data we provide. Once the zip file is downloaded, decompress the file. A folder should appear containing folders for raw depth recordings if they are present and/or folders and files for extractions, PCA, and models. See [[Directory Structures and yaml Files in MoSeq Pipeline]] for more information about how data is organized for MoSeq.
 
 - [small dataset](https://moseq-data.s3.amazonaws.com/small_test_ds.zip) (20 raw depth recordings; zip file XXGB, uncompressed XXGB)
 - [extraction + model results only](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data#extracted-full-dataset-with-model-results) (48 extractions + PCA results + model results; zip file XXGB, uncompressed XXGB)
