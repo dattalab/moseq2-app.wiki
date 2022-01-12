@@ -4,7 +4,7 @@ We have curated 4 datasets so that you can try out MoSeq without your own data o
 
 ## Datasets
 Each of the datasets we provide contain two experimental cohorts with equal numbers of mice.
-One cohort was injected with amphetamine while the other was injected with saline as a control.
+One cohort was injected with amphetamine (2 mg/kg) while the other was injected with saline as a control.
 Each mouse was recorded using MoSeq2 for one 30-minute session.
 Our tutorials in this wiki focus on analyzing and distinguishing patterns of behavior unique to each experimental cohort.
 
@@ -15,10 +15,10 @@ Our tutorials in this wiki focus on analyzing and distinguishing patterns of beh
 ## 1. Download links
 Click any of the links below to download a zip file with example data we provide. Once the zip file is downloaded, decompress the file. A folder should appear containing folders for raw depth recordings if they are present and/or folders and files for extractions, PCA, and models. See [[Directory Structures and yaml Files in MoSeq Pipeline]] for more information about how data is organized for MoSeq.
 
-- [small dataset](https://moseq-data.s3.amazonaws.com/small_test_ds.zip) (20 raw depth recordings; zip file XXGB, uncompressed XXGB)
-- [extraction + model results only](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data#extracted-full-dataset-with-model-results) (48 extractions + PCA results + model results; zip file XXGB, uncompressed XXGB)
-- [full dataset](https://moseq-data.s3.amazonaws.com/full_extracted_test_ds.zip) (48 raw depth recordings; zip file XXGB, uncompressed XXGB)
-- [full dataset + extraction](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data#extracted-full-dataset) (48 raw depth recordings + extraction with MoSeq2; zip file XXGB, uncompressed XXGB)
+- [small dataset](https://moseq-data.s3.amazonaws.com/small_test_ds.zip) (20 raw depth recordings; zip file 27.9GB, uncompressed 30.2GB)
+- [extraction + model results only](https://moseq-data.s3.amazonaws.com/example_data_with_results.zip) (48 extractions + PCA results + model results; zip file 2.0GB, uncompressed 2.6GB)
+2- [full dataset](ttps://moseq-data.s3.amazonaws.com/full_test_ds.zip) (48 raw depth recordings; zip file 72.1GB, uncompressed 72.7GB)
+- [full dataset + extraction](https://moseq-data.s3.amazonaws.com/full_extracted_test_ds.zip) (48 raw depth recordings + extractions + PCA results + model results zip file 71GB, uncompressed 77.8GB)
 
 ## 2. `bash` scripts
 **Note:** If you are on **WSL2 or linux (Ubuntu/Debian)**, you might need to install the `unzip` package before you run the download scripts:
