@@ -1,23 +1,32 @@
-## Test Datasets
-We have 4 datasets for users to explore MoSeq's functionalities. In the datasets, the mice are injected with amphetamine in some sessions and saline in others. We want to use these datasets to show users how MoSeq is useful in distinguishing different behavioral patterns in different experimental groups.
+We have curated 4 datasets so that you can try out MoSeq without your own data or, if you have your own data, compare your results with ours. They can be downloaded one of two ways:
+1. through the download links (easiest, but downloading large files _might_ spontaneously fail)
+2. through bash scripts (requires more effort, but downloads are slightly more robust)
 
-## Getting started
-There are two ways you can download the MoSeq test datasets: 1. through the download links 2. through the download bash scripts.
+## Datasets
+Each of the datasets we provide contain two experimental cohorts with equal numbers of mice.
+One cohort was injected with amphetamine while the other was injected with saline as a control.
+Each mouse was recorded using MoSeq2 for one 30-minute session.
+Our tutorials in this wiki focus on analyzing and distinguishing patterns of behavior unique to each experimental cohort.
 
-- **If you are interested in running the full MoSeq pipeline on a smaller dataset**, you can download the small dataset [here](https://moseq-data.s3.amazonaws.com/small_test_ds.zip) and you can find more information and the download script in [the small dataset section](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data#small-dataset).
+- If you want to run the full MoSeq pipeline _relatively_ quickly, download the **small dataset**.
+- If you want to try our analysis and visualization tools without having to extract the data (extraction can take quite a long time), download the **extraction + model results only**.
+- If you want to compare your experimental results/data with ours, download the **full dataset** or **full dataset + extraction**.
 
-- MoSeq extraction can take be time consuming so **if you want to try running the PCA and modeling steps**, you can find a fully extracted dataset [here](https://moseq-data.s3.amazonaws.com/full_extracted_test_ds.zip) and you can find more information and the download script in [the extracted full dataset section](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data#extracted-full-dataset).
+## 1. Download links
 
-- **If you are interested in running the Analysis and Visualization Notebook to see the output from an example model**, you can download the extracted data with model results dataset [here](https://moseq-data.s3.amazonaws.com/example_data_with_results.zip) and you can find more information and the download script in [the extracted full dataset with model results](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data#extracted-full-dataset-with-model-results).
+- [small dataset](https://moseq-data.s3.amazonaws.com/small_test_ds.zip) (20 raw depth recordings; zip file XXGB, uncompressed XXGB)
+- [extraction + model results only](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data#extracted-full-dataset-with-model-results) (48 extractions + PCA results + model results; zip file XXGB, uncompressed XXGB)
+- [full dataset](https://moseq-data.s3.amazonaws.com/full_extracted_test_ds.zip) (48 raw depth recordings; zip file XXGB, uncompressed XXGB)
+- [full dataset + extraction](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data#extracted-full-dataset) (48 raw depth recordings + extraction with MoSeq2; zip file XXGB, uncompressed XXGB)
 
-
-**Note:** If you are on **WSL2/linux (Ubuntu/Debian)**, you might need to install the `unzip` package before you run the download scripts:
+## 2. `bash` scripts
+**Note:** If you are on **WSL2 or linux (Ubuntu/Debian)**, you might need to install the `unzip` package before you run the download scripts:
 ```bash
 sudo apt install unzip
 ```
 
 ### Small Dataset
-The small dataset contains 20 sessions of depth videos. In 10 sessions, the mice are injected with amphetamine and in the other 10 sessions, the mice are injected with saline.
+The small dataset contains 20 sessions of 30-minute depth videos. In 10 of the sessions, the mice are injected with amphetamine and in the other 10 sessions, the mice are injected with saline.
 
 You can download the small dataset using [this download script](https://github.com/dattalab/moseq2-app/blob/release/scripts/download_small_dataset.sh). This script is also available in the `scripts` folder in the `moseq2-app` folder when you clone the repository. Put the script in your desired location where you want to store the test data. In your Terminal, navigate to the directory where you want to keep the test data using `cd` (eg. `cd ./Desktop`). Then run:
 ```bash
@@ -29,7 +38,7 @@ If `moseq2-app` is in the same directory as the one you want to keep the test da
 ```
 
 ### Full Dataset
-The full dataset contains 48 sessions of depth videos. In 24 sessions, the mice are injected with amphetamine and in the other 24 sessions, the mice are injected with saline. 
+The full dataset contains 48 sessions of 30-minute depth videos. In 24 of the sessions, the mice are injected with amphetamine and in the other 24 sessions, the mice are injected with saline. 
 
 You can download the full dataset using [this download script](https://github.com/dattalab/moseq2-app/blob/release/scripts/download_full_dataset.sh). This script is also available in the `scripts` folder in the `moseq2-app` folder when you clone the repository. Put the script in your desired location where you want to store the test data. In your Terminal, navigate to the directory where you want to keep the test data using `cd` (eg. `cd ./Desktop`). Then run:
 ```bash
@@ -40,7 +49,7 @@ If `moseq2-app` is in the same directory as the one you want to keep the test da
 ./moseq2-app/scripts/download_full_dataset.sh
 ```
 
-### Extracted Full Dataset
+### Full Dataset + Extraction
 The extracted full dataset contains the same 48 sessions as the full dataset. Processing depth videos, extract the regions of interest, and running the model could be resource-intensive and time-consuming so this dataset contains pre-extracted and pre-computed models for users to explore the interactive results widgets.
 
 You can download the extracted full dataset using [this download script](https://github.com/dattalab/moseq2-app/blob/release/scripts/download_extracted_full_dataset.sh). This script is also available in the `scripts` folder in the `moseq2-app` folder when you clone the repository. Put the script in your desired location where you want to store the test data. In your Terminal, navigate to the directory where you want to keep the test data using `cd` (eg. `cd ./Desktop`). Then run:
@@ -52,7 +61,7 @@ If `moseq2-app` is in the same directory as the one you want to keep the test da
 ./moseq2-app/scripts/download_extracted_full_dataset.sh
 ```
 
-### Extracted Full Dataset with model results
+### Extraction + Model Results Only
 The extracted full dataset contains the same 48 sessions as the full dataset but **the raw depth videos are not included**. This dataset doesn't include the raw depth vieos so it is much smaller. Processing depth videos, extract the regions of interest, and running the model could be resource-intensive and time-consuming so this dataset contains pre-extracted and pre-computed models for users to explore the interactive results widgets in the Analysis Visualization notebook.
 
 You can download the extracted full dataset using [this download script](https://github.com/dattalab/moseq2-app/blob/release/scripts/download_extracted_model_results.sh). This script is also available in the `scripts` folder in the `moseq2-app` folder when you clone the repository. Put the script in your desired location where you want to store the test data. In your Terminal, navigate to the directory where you want to keep the test data using `cd` (eg. `cd ./Desktop`). Then run:
@@ -63,7 +72,6 @@ If `moseq2-app` is in the same directory as the one you want to keep the test da
 ```bash
 ./moseq2-app/scripts/download_extracted_model_results.sh
 ```
-
 
 ## Good Extraction and Bad Extraction Example Sessions
 We have provided 2 short testing sessions to exemplify what a good versus bad extraction looks like. 
