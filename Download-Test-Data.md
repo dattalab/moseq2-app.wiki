@@ -17,7 +17,7 @@ Click any of the links below to download a zip file with example data we provide
 
 - [small dataset](https://moseq-data.s3.amazonaws.com/small_test_ds.zip) (20 raw depth recordings; zip file 27.9GB, uncompressed 30.2GB)
 - [extraction + model results only](https://moseq-data.s3.amazonaws.com/example_data_with_results.zip) (48 extractions + PCA results + model results; zip file 2.0GB, uncompressed 2.6GB)
-2- [full dataset](ttps://moseq-data.s3.amazonaws.com/full_test_ds.zip) (48 raw depth recordings; zip file 72.1GB, uncompressed 72.7GB)
+- [full dataset](ttps://moseq-data.s3.amazonaws.com/full_test_ds.zip) (48 raw depth recordings; zip file 72.1GB, uncompressed 72.7GB)
 - [full dataset + extraction](https://moseq-data.s3.amazonaws.com/full_extracted_test_ds.zip) (48 raw depth recordings + extractions + PCA results + model results zip file 71GB, uncompressed 77.8GB)
 
 ## 2. `bash` scripts
