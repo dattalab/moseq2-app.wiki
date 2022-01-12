@@ -129,10 +129,17 @@ The tool is intended for users to specify groups for the sessions interactively.
 **Running Further Extraction Diagnostics tool is optional.** Running this tool, scalar values such as mouse sizes and speeds are plotted and you can interactively identify sessions that may be outliers.
 
 ![Sclar Summary](https://github.com/dattalab/moseq2-app/blob/release/media/scalar.png)
-If you are modeling more than one group, it is essential for MoSeq that the scalar values related to mouse size are not too different, meaning that **the mouse average area should be similar**. Additionally, you can look at the length, width, and height of the mouse across sessions and those metrics should also be similar. Otherwise, the data should be preprocessed before the modeling step.
+If you are modeling more than one group, it is essential that **mouse sizes are similar**.
+We typically use the `area_mm` scalar to inspect the distribution of mouse sizes in our dataset. 
+Additionally, you can look at the length, width, and height of the mouse across sessions and those metrics should also be similar. Otherwise, the data should be preprocessed before the modeling step.
 
 <!---need review-->
 MoSeq models pose dynamics so the model results may be inaccurate if the mice are stationary for a prolonged period. If you see sessions with very low average velocity, you may want to further examine the extracted data and/or exclude the sessions in the modeling step.
+
+There are two columns of plots, one plotting the mean scalar value on the left, and one column plotting the standard deviation of the scalar value on the right.
+When looking for outliers, focus on the mean column.
+The example shown above shows a typical distribution of 2d velocity and mouse area values.
+<!-- TODO for later: example with outliers -->
 
 If outlier sessions do exist, you can review the extraction video using the Preview Extractions tool and check for any irregularities that could indicate the session either need to be re-extracted or discarded (due to different forms of corruption).
 
@@ -141,26 +148,46 @@ If you want to re-extract or exclude the outlier sessions and you are not able t
 
 ![UUID Look Up](https://github.com/dattalab/moseq2-app/blob/release/media/notebook/uuid_lookup.png)
 
-
 # PCA
 ## Fitting PCA
-Fit PCA to your extracted data to determine the principal components (PCs) that explain the largest possible variance in your dataset. The PCs should look smooth and well-defined. The PCs should explain >90% of the variance in the dataset using around 10 PCs. If this isn't the case, check out our [PCA troubleshooting part in the Wiki](https://github.com/dattalab/moseq2-app/wiki/Analysis-Troubleshooting#possible-pca-problems) for more information. You can configure the parameter for the PCA step by modifying these parameters:
+Fit PCA to your extracted data to determine the principal components (PCs) that explain the largest possible variance in your dataset.
+The PCs should look smooth and well-defined, and should explain >90% of the variance in the dataset with 10 PCs.
+This is important because we want to distill most of the pose information present in our depth videos into a low dimensional representaion while also removing unwanted noise.
+Below we show a typical set of PCs MoSeq2 learns.
+
+<!-- add image of PCs from expected outputs and interpretations -->
+![PCA Result Visualization](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/pcaviz.jpg)
+
+In this example, 25 PCs are concatenated and plotted together. Pixels colored white indicate large positive component weights, while black indicates large negative component weights.
+Principal components are ordered from left to right, top to bottom, in terms of how much variance each explains.
+If you want to learn more about PCA, check out this [useful link](https://scikit-learn.org/stable/modules/decomposition.html#principal-component-analysis-pca).
+
+<!-- add scree plot -->
+This plot (called a scree plot) shows the accumulated variance explained for each of the PCs shown in the above image. As noted above, we have achieved our desired goal of explaining >90% of the variance in the dataset with 10 PCs.
+
+If this isn't the case, check out our [PCA troubleshooting part in the Wiki](https://github.com/dattalab/moseq2-app/wiki/Analysis-Troubleshooting#possible-pca-problems) for more information. You can configure the parameter for the PCA step by modifying these parameters:
 ![PCA Parameter](https://github.com/dattalab/moseq2-app/blob/release/media/pca.png)
 
 You can find the file structure afte the PCA step [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-running-pca-steps).
 
-## Computing Model-Free Changepoints (Optional)
+## Computing Model-Free Changepoints
 This step can be used to determine a target syllable duration for the modeling step. **Computing model-free changepoints is an optional step** if you don't plan to use it as a reference to find the model that best matches the changepoints. 
+In a nutshell, changepoints describe moments in time where motifs of action switch into other actions in determined with a model-free algorithm.
+Refer to [our first MoSeq publication](http://datta.hms.harvard.edu/wp-content/uploads/2018/01/pub_23.pdf) to learn more about changepoints.
 
-After computing model-free changepoints, `changepoints_dist.png` will be added to `_pca`.
+![Model-free Changepoints](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/modelfree_changepoint.jpg)
 
-You can find the file structure after running Computer model-free changpoints [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-computing-model-free-changepoints).
-
-Typically the distribution of changepoint durations is smooth, left-skewed, and peak around 0.3 seconds. If that is not the case, check out our
+The image above shows the distribution of changepoint durations computed across a dataset.
+Typically the distribution is smooth, left-skewed, and peaks around 0.3 seconds, and we typically observe a median changepoint duration between 0.3-0.4 seconds.
+If this is not the case, check out our
 [model-free changepoints problem in the Wiki](https://github.com/dattalab/moseq2-app/wiki/Analysis-Troubleshooting#possible-model-free-changepoints-problems)
 for more information.
 
-__Note: the parameters below are configured for C57 mouse data, and have not been tested for other strains/species.__
+After computing model-free changepoints, `changepoints_dist.png` will be added to `_pca`.
+You can find the file structure after running Computer model-free changpoints [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-computing-model-free-changepoints).
+
+
+__Note: the default parameters are configured for C57 mouse data, and have not been tested for other strains and species.__
 
 # ARHMM Modelling
 ## Fitting ARHMM Model

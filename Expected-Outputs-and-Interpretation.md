@@ -1,20 +1,9 @@
-## Interactive ROI
-![interactive ROI](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/interactive_roi.jpg)
-Interpretation:
-
-## Extraction Validation
-![Extraction Validation](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/extractvalidation.jpg)
-## Extraction Output Review
-![Extraction Output](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/extractreview.jpg)
-## Scalar Summary
-![Scalar Summary](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/scalarsummary.jpg)
-
-## PCA Result Visualization
-![PCA Result Visualization](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/pcaviz.jpg)
-## Model-free Changepoints
-![Model-free Changepoints](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/modelfree_changepoint.jpg)
-## Best Model Fit
+# Overview
+<!-- Describe the contents of this page, how to read it -->
+# Analysis and visualization notebook
+### Best Model Fit
 ![Best Model Fit](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/best_model_fit.jpg)
+
 ## Syllable Statistics
 ### scalar_df
 ![scalar_df](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/scalar_df.jpg)
