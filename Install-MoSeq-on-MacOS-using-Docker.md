@@ -1,6 +1,7 @@
 <!-- Decribe the goals of this wiki page -->
 Follow this step-by-step guide to install and run MoSeq inside a Docker container.
 You can learn more about Docker from [Docker's documentation](https://docs.docker.com/get-started/overview/).
+
 Learn more about the differences between a Docker images and containers [here](https://docs.docker.com/get-started/overview/#docker-objects).
 
 <!-- Describe the requirements to go through this wiki page -->
@@ -43,9 +44,10 @@ However, if you don't have the available resources, use the maximum amount of RA
 Changing the disk image size is unnecessary as the MoSeq2 docker image is a fixed size and doesn't need extra disk space.
 
 ## Step 4: Set up your base directory/data folder
-The base directory/data folder is a folder on your local computer that should contain the depth data you want to analyze for a given experiment.
+The base directory/data folder is a folder on your local computer that should contain the depth data you want to analyze for a given experiment and the analysis results are stored in this folder.
+
 If you downloaded one of our test datasets, you can use the downloaded folder as the base directory.
-If you want to download one of our datasets [[refer to our download guide|Download Test Data]] for more information, then come back here once you've downloaded and decompressed the data.
+If you want to download one of our datasets, [[refer to our download guide|Download Test Data]] for more information, then come back here once you've downloaded and decompressed the data.
 
 In [step 6](#step-6-create-a-container-using-the-moseq2-docker-image), the base directory/data folder will be mounted to the MoSeq2 Docker container so the data is available to the container.
 See the link on setting up [[directory structures|Directory Structures and yaml Files in MoSeq Pipeline]] to learn more about data should be organized for MoSeq2 analysis.
@@ -105,7 +107,7 @@ After inputting the password "moseq", you should see:
 
 ![jupyterhome](https://github.com/dattalab/moseq2-app/blob/release/media/docker/jupyterhome.jpg)
 
-Click on one of the notebooks to start running it and to try MoSeq!
+Click on one of the notebooks to start running it and to try using MoSeq2 package suite!
 
 ## Step 8: [Optional] Use the command-line interface (CLI) from the container
 The container includes the CLI in the MoSeq2 package suite if you also want to use the CLI tools. Open a Terminal and run the following command to start a `bash` shell from a running container:
