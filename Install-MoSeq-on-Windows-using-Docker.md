@@ -40,13 +40,13 @@ However, if you don't have the available resources, use the maximum amount of RA
 Changing the disk image size is unnecessary as the MoSeq2 docker image is a fixed size and doesn't need extra disk space.
 
 ## Step 4: Set up your base directory/data folder
-Your base directory/data folder is a folder on your local computer that contains all the depth data you want to analyze for a given experiment and will contain results from the analysis pipeline.
+Your base directory/data folder is a folder on your local computer that contains all the depth data you want to analyze for a given experiment and will contain results from the analysis pipeline. For example, you can create a folder on your Desktop called `example_data` and store your data there.
 
-In a future step, the base directory/data folder will be mounted to the MoSeq2 Docker container so the data is available to the container.
+If you don't have any MoSeq data yet, please download the small example dataset [here](https://moseq-data.s3.amazonaws.com/small_test_ds.zip), the extracted full example dataset [here](https://moseq-data.s3.amazonaws.com/full_extracted_test_ds.zip), or extracted data with model results [here](https://moseq-data.s3.amazonaws.com/example_data_with_results.zip). You can find more information about the test data in the wiki [here](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data). **Unzip the dataset and the created folder will be your base directory/data folder.**
 
-See the link on setting up [[directory structures|Directory Structures and yaml Files in MoSeq Pipeline]] to learn more about how to prepare your data for MoSeq2 analysis.
+In a future step, the base directory/data folder will be mounted to the MoSeq2 Docker container so the data is available to the container. See the link on setting up [[directory structures|Directory Structures and yaml Files in MoSeq Pipeline]] to learn more about how to prepare your data for MoSeq2 analysis.
 
-If you are new to MoSeq and don't have any data, you can download our example test data using the Data Download Notebook. You can find more information about the test data in the wiki [here](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data). Copy the notebooks into the new folder created by downloading the test data or copy all the content in the folder created by downloading the test data to your base directory/data folder.
+Alternatively you can download our example test data using the Data Download Notebook. Copy the notebooks into the new folder created by downloading the test data or copy all the content in the folder created by downloading the test data to your base directory/data folder.
 
 ## Step 5: Pull (download) the MoSeq2 Docker image from the `dattalab` MoSeq2 repository
 This is the actual step that pulls (downloads) the Docker image with the MoSeq2 package suite.
