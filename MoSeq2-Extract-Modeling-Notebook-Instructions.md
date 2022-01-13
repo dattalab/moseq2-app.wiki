@@ -1,22 +1,10 @@
 # Overview
 MoSeq2 Extract Modeling Notebook has 3 parts, extraction, PCA, and ARHMM Modeling. These more detailed instructions are complementary to the instructions in the notebook. This notebook should be run linearly.
 
-**Note: Please use Chrome or Firefox to interactive with the Jupyter notebooks. Some of the interactive widgets are not supported in Safari.**
+**Note: Please use Chrome or Firefox with the Jupyter notebooks. Some of the interactive widgets are not supported in Safari.**
 
 # Project Setup
-If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your Docker is up and running, and you should see `moseq` next to your terminal prompt. 
-
-You can verify that all MoSeq modules by running
-```bash
-moseq2-extract --version
-# moseq2-extract, version 1.0.1b0
-moseq2-pca --version
-# moseq2-pca, version 1.0.1b0
-moseq2-model --version
-# moseq2-model, version 1.0.1b0
-moseq2-viz --version
-# moseq2-viz, version 1.0.2b0
-```
+If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your MoSeq container is running. 
 
 ## Files and Directory Structure
 ### Currently Supported Depth File Extensions

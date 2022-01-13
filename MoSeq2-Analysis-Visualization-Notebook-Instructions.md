@@ -1,22 +1,18 @@
 # Overview
-MoSeq2 Analysis Visualization Notebook consists of interactive tools to analyze MoSeq model results. The notebook has tools for computing Syllable Statistics, Interactive Syllable Labelling, Interactive Syllable Statistics Graphing, and Syllable Transition Analysis. This notebook doesn't have to be run linearly but it is necessary to set up the project correctly and run the `Load Progress` cell before running specific interactive tools in the notebook.
+<!-- This wiki page contains... -->
+MoSeq2 Analysis Visualization Notebook consists of interactive tools to analyze MoSeq model results.
+This notebook provides the following tools for analyzing behavior with MoSeq:
+- computing syllable statistics
+- interactive syllable labelling
+- interactive syllable statistics graphs
+- syllable transition analysis
 
-**Note: Please use Chrome or Firefox to interactive with the Jupyter notebooks. Some of the interactive widgets are not supported in Safari.**
+This notebook doesn't have to be run linearly, but you must ALWAYS run the `Load Progress` section before running interactive tools in the notebook.
+
+**Note: Please use Chrome or Firefox with the Jupyter notebooks. Some of the interactive widgets are not supported in Safari.**
 
 # Project Setup
-If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your Docker is up and running, and you should see `moseq` next to your terminal prompt. 
-
-You can verify that all MoSeq modules by running
-```bash
-moseq2-extract --version
-# moseq2-extract, version 1.0.1b0
-moseq2-pca --version
-# moseq2-pca, version 1.0.1b0
-moseq2-model --version
-# moseq2-model, version 1.0.1b0
-moseq2-viz --version
-# moseq2-viz, version 1.0.2b0
-```
+If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your MoSeq container is running. 
 
 To run this notebook, you need the following files in your data directory:
 - `progress.yaml` (the `progress.yaml` file that contains all the required MoSeq paths)

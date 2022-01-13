@@ -1,19 +1,7 @@
+# Overview
+<!-- overview of how moseq stores data, how it looks for data, and how users should copy jupyter notebooks to experiment folder -->
 
 ## Project setup and directory structures
-### Project setup
-To run the analysis pipeline, please make sure you are in an environment with all the MoSeq modules installed.  If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your Docker is up and running, and you should see `moseq` next to your terminal prompt. 
-
-You can verify that all MoSeq modules by running
-```bash
-moseq2-extract --version
-# moseq2-extract, version 1.0.1b0
-moseq2-pca --version
-# moseq2-pca, version 1.0.1b0
-moseq2-model --version
-# moseq2-model, version 1.0.1b0
-moseq2-viz --version
-# moseq2-viz, version 1.0.2b0
-```
 
 ### Currently Supported Depth File Extensions
 The currently accepted depth data extensions are:
@@ -23,7 +11,6 @@ The currently accepted depth data extensions are:
 - `.mkv` (generated from Microsoft's recording software for the Azure Kinect)
 
 **We recommend recording more than 10 hours of depth video (~1 million frames at 30 frames per second) to ensure quality MoSeq models**
-
 
 
 ### Directory Structures
