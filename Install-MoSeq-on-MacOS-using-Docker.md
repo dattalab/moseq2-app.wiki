@@ -73,10 +73,12 @@ Note:
 If you have an existing MoSeq2 Docker image, pulling a new image from `dattalab` will update the existing image with the new image, if the tags (version names) are the same. Below we show an example of the message after pulling the new image from `dattalab` in `REMOTE REPOSITORIES` and the new image is the same as the existing image.
 ![imageupdate](https://github.com/dattalab/moseq2-app/blob/release/media/docker/imageupdate.jpg)
 
-Two images can co-exist if the the tags (version names) are different. Below we show an example of two versions of MoSeq2 Docker images (v1.0.1beta and v1.0.2beta) existing locally at the same time. You can find all the previous stable versions of oSeq2 Docker images in `dattalab/moseq2` on [dockerhub](https://hub.docker.com/repository/docker/dattalab/moseq2)
+Two images can co-exist if the the tags (version names) are different. Below we show an example of two versions of MoSeq2 Docker images (v1.0.1beta and v1.0.2beta) existing locally at the same time. You can find all the previous stable versions of oSeq2 Docker images in `dattalab/moseq2` on [dockerhub](https://hub.docker.com/repository/docker/dattalab/moseq2).
+
 ![twoversions](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockertagname.jpg)
 
 Alternatively, you can remove the docker image before you pull a new MoSeq2 Docker image from `dattalab` in `REMOTE REPOSITORIES`.
+
 ![dockerdeltepull](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerdelete%2Bpull.gif)
 ## Step 6: Create a container using the MoSeq2 Docker image
 A container is a runnable instance of a Docker image.
