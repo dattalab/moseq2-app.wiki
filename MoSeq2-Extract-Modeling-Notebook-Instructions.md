@@ -75,7 +75,7 @@ Note: If not all the sessions pass, you can navigate to the failing session(s) a
 
 If you have flagged sessions, please check out the [ROI troubleshooting part in our Wiki](https://github.com/dattalab/moseq2-app/wiki/Analysis-Troubleshooting#troubleshooting-for-not-passing-sessions-in-interactive-roi-detection-tool).
 
-### Run Extraction Validation Test
+### Run Extraction Validation Tests
 Below we show an example of the extaction validation test.
 ![extractionvalidation](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/extractvalidation.jpg)
 
