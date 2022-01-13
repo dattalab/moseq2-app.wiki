@@ -55,7 +55,7 @@ See the link on setting up [[directory structures|Directory Structures and yaml 
 Alternatively, you can download our example test data using the Data Download Notebook in the container. The data will be downloaded into the base directory/data folder you mount to the container and you can see the downloaded dataset when you open the jupyter notebooks.
 
 ## Step 5: Pull (download) the MoSeq2 Docker image from the `dattalab` MoSeq2 repository
-This is the actual step that pulls (downloads) the Docker image with the MoSeq2 package suite. If you already have an MoSeq Docker image, the following steps will overwrite the existing local images.
+This is the actual step that pulls (downloads) the Docker image with the MoSeq2 package suite. 
 
 Click on the `Images` tab on the left, click on the `REMOTE REPOSITORIES` tab. 
 ![dockerremotebutton](https://github.com/dattalab/moseq2-app/blob/release/media/docker/remotebutton.jpg)
@@ -69,6 +69,15 @@ Hover over the latest MoSeq2 Docker image and click PULL to pull (download) the 
 
 ![dockerremotegif](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerpull.gif)
 
+Note:
+If you have an existing MoSeq2 Docker image, pulling a new image from `dattalab` will update the existing image with the new image, if the tags (version names) are the same. Below we show an example of the message after pulling the new image from `dattalab` in `REMOTE REPOSITORIES` and the new image is the same as the existing image.
+![imageupdate](https://github.com/dattalab/moseq2-app/blob/release/media/docker/imageupdate.jpg)
+
+Two images can co-exist if the the tags (version names) are different. Below we show an example of two versions of MoSeq2 Docker images (v1.0.1beta and v1.0.2beta) existing locally at the same time. You can find all the previous stable versions of oSeq2 Docker images in `dattalab/moseq2` on [dockerhub](https://hub.docker.com/repository/docker/dattalab/moseq2)
+![twoversions](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockertagname.jpg)
+
+Alternatively, you can remove the docker image before you pull a new MoSeq2 Docker image from `dattalab` in `REMOTE REPOSITORIES`.
+![dockerdeltepull](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerdelete%2Bpull.gif)
 ## Step 6: Create a container using the MoSeq2 Docker image
 A container is a runnable instance of a Docker image.
 Create a container from the Docker image to run the MoSeq2 package suite on your data.
