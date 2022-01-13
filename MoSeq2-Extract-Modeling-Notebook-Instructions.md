@@ -166,6 +166,7 @@ Principal components are ordered from left to right, top to bottom, in terms of 
 If you want to learn more about PCA, check out this [useful link](https://scikit-learn.org/stable/modules/decomposition.html#principal-component-analysis-pca).
 
 <!-- add scree plot -->
+![pca scree plot](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/pca_scree.jpg)
 This plot (called a scree plot) shows the accumulated variance explained for each of the PCs shown in the above image. As noted above, we have achieved our desired goal of explaining >90% of the variance in the dataset with 10 PCs.
 
 If this isn't the case, check out our [PCA troubleshooting part in the Wiki](https://github.com/dattalab/moseq2-app/wiki/Analysis-Troubleshooting#possible-pca-problems) for more information. You can configure the parameter for the PCA step by modifying these parameters:
