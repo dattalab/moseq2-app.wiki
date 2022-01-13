@@ -60,7 +60,7 @@ See the link on setting up [[directory structures|Directory Structures and yaml 
 Alternatively, you can download our example test data using the Data Download Notebook in the container. The data will be downloaded into the base directory/data folder you mount to the container and you can see the downloaded dataset when you open the jupyter notebooks.
 
 ## Step 5: Pull (download) the MoSeq2 Docker image from the `dattalab` MoSeq2 repository
-This is the actual step that pulls (downloads) the Docker image with the MoSeq2 package suite.
+This is the actual step that pulls (downloads) the Docker image with the MoSeq2 package suite.  If you already have an MoSeq Docker image, the following steps will overwrite the existing local images.
 
 Click on the `Images` tab on the left, click on the `REMOTE REPOSITORIES` tab. 
 ![dockerremotebutton](https://github.com/dattalab/moseq2-app/blob/release/media/docker/remotebutton.jpg)
