@@ -1,7 +1,7 @@
 # Overview
 MoSeq2 Extract Modeling Notebook has 3 parts, extraction, PCA, and ARHMM Modeling. These more detailed instructions are complementary to the instructions in the notebook. This notebook should be run linearly.
 
-**Note: Please use Chrome or Firefox with the Jupyter notebooks. Some of the interactive widgets are not supported in Safari.**
+**Note: Please use Chrome to interactive with the Jupyter notebooks.**~
 
 # Project Setup
 If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your MoSeq container is running. 

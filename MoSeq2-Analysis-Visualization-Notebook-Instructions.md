@@ -9,7 +9,7 @@ This notebook provides the following tools for analyzing behavior with MoSeq:
 
 This notebook doesn't have to be run linearly, but you must ALWAYS run the `Load Progress` section before running interactive tools in the notebook.
 
-**Note: Please use Chrome or Firefox with the Jupyter notebooks. Some of the interactive widgets are not supported in Safari.**
+s
 
 # Project Setup
 If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your MoSeq container is running. 
