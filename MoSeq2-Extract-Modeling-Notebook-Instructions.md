@@ -171,7 +171,7 @@ This plot (called a scree plot) shows the accumulated variance explained for eac
 If this isn't the case, check out our [PCA troubleshooting part in the Wiki](https://github.com/dattalab/moseq2-app/wiki/Analysis-Troubleshooting#possible-pca-problems) for more information. You can configure the parameter for the PCA step by modifying these parameters:
 ![PCA Parameter](https://github.com/dattalab/moseq2-app/blob/release/media/pca.png)
 
-You can find the file structure afte the PCA step [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-running-pca-steps).
+You can find which files are added after the PCA step [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-running-pca-steps).
 
 ## Computing Model-Free Changepoints
 This step can be used to determine a target syllable duration for the modeling step. **Computing model-free changepoints is an optional step** if you don't plan to use it as a reference to find the model that best matches the changepoints. 
