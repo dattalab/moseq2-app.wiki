@@ -118,3 +118,12 @@ Ensure your extracted data is correct with minimal flips. If the extraction vers
 Get more data and try again.
 
 ***
+
+*Problem description: *The videos don't show up in the interactive widgets.**
+
+**Possible Solutions:**
+
+Here is an example of videos not displaying correctly in the Review Extraction Output widget.
+![safari video](https://github.com/dattalab/moseq2-app/blob/release/media/incorrect_video_safari.png)
+
+The interactive widgets are only supported in Chrome at the moment so please make sure you are using Chrome instead of other browsers.

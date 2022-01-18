@@ -1,7 +1,7 @@
 # Overview
 MoSeq2 Extract Modeling Notebook has 3 parts, extraction, PCA, and ARHMM Modeling. These more detailed instructions are complementary to the instructions in the notebook. This notebook should be run linearly.
 
-**Note: Please use Chrome or Firefox with the Jupyter notebooks. Some of the interactive widgets are not supported in Safari.**
+**Note: Please use Chrome to interactive with the Jupyter notebooks.**~
 
 # Project Setup
 If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your MoSeq container is running. 
@@ -75,7 +75,7 @@ Note: If not all the sessions pass, you can navigate to the failing session(s) a
 
 If you have flagged sessions, please check out the [ROI troubleshooting part in our Wiki](https://github.com/dattalab/moseq2-app/wiki/Analysis-Troubleshooting#troubleshooting-for-not-passing-sessions-in-interactive-roi-detection-tool).
 
-### Run Extraction Validation Test
+### Run Extraction Validation Tests
 Below we show an example of the extaction validation test.
 ![extractionvalidation](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/extractvalidation.jpg)
 
@@ -166,6 +166,7 @@ Principal components are ordered from left to right, top to bottom, in terms of 
 If you want to learn more about PCA, check out this [useful link](https://scikit-learn.org/stable/modules/decomposition.html#principal-component-analysis-pca).
 
 <!-- add scree plot -->
+![pca scree plot](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/pca_scree.jpg)
 This plot (called a scree plot) shows the accumulated variance explained for each of the PCs shown in the above image. As noted above, we have achieved our desired goal of explaining >90% of the variance in the dataset with 10 PCs.
 
 If this isn't the case, check out our [PCA troubleshooting part in the Wiki](https://github.com/dattalab/moseq2-app/wiki/Analysis-Troubleshooting#possible-pca-problems) for more information. You can configure the parameter for the PCA step by modifying these parameters:
