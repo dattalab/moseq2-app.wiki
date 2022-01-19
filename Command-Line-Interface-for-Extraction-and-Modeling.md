@@ -303,7 +303,9 @@ You can find the file structure after fitting ARHMM model [here](https://github.
 ***
 **`kappa-scan` Using Slurm**
 
-Currently, we support running `kappa-scan` using [Google Compute Engine using Slurm](https://cloudplatform.googleblog.com/2018/03/easy-HPC-clusters-on-GCP-with-Slurm.html). If you have a GCE Slurm cluster running (or Slurm locally), you can use `--cluster-type slurm` to generate a bash script to run a series of models with different kappa values. You can specify minimum kappa value using `--min-kappa` flag (eg. `--min-kappa 10000`), and maximum kappa value using `--max-kappa` flag (eg. '`--max-kappa 10000000`). The bash script will be generated in the specified model directory. **Before running the bash script, don't forget to activate the virtual environment MoSeq packages are.**
+Currently, we support running `kappa-scan` using [Google Compute Engine using Slurm](https://cloudplatform.googleblog.com/2018/03/easy-HPC-clusters-on-GCP-with-Slurm.html). If you have a GCE Slurm cluster running (or Slurm locally), you can use `--cluster-type slurm` to generate a bash script to run a series of models with different kappa values. You can specify minimum kappa value using `--min-kappa` flag (eg. `--min-kappa 10000`), and maximum kappa value using `--max-kappa` flag (eg. '`--max-kappa 10000000`). You can find more information on scanning kappa and best practices running models in the [analysis tips](https://github.com/dattalab/moseq2-app/wiki/Analysis-Tips).
+
+The bash script will be generated in the specified model directory. **Before running the bash script, don't forget to activate the virtual environment MoSeq packages are.**
 
 ```bash
 ssh $slurm_login_node # login to a slurm cluster
