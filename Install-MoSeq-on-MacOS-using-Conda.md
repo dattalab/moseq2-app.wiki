@@ -2,7 +2,7 @@ Follow this step-by-step guide to install MoSeq via [Anaconda](https://www.anaco
 
 At the end of this tutorial, you will have a working version of MoSeq2 installed in a virtual environment managed by Conda.
 
-:exclamation: Note: Installing Conda on MacBook with M1 chip (You can find what chip you MacBook has by going to About This Mac - Overview) is not supported. We recommand that you use a MacBook with Intel chip or Linux.
+:exclamation: Note: Installing Conda on MacBook with M1 chip (You can find what chip you MacBook has by going to About This Mac - Overview) is not supported. We recommand that you use a MacBook with Intel chip or [install MoSeq on Linux in remote computing environment using Conda](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Linux-using-Conda).
 
 ## Step 0: Open your Terminal application
 **The following steps all take place within the terminal.** 

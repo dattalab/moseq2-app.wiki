@@ -4,7 +4,7 @@ You can learn more about Docker from [Docker's documentation](https://docs.docke
 Learn more about the differences between a Docker images and containers [here](https://docs.docker.com/get-started/overview/#docker-objects).
 If you run into any problems, refer to the [troubleshooting](Installation-Troubleshooting) section to see if we have a solution.
 
-:exclamation: Note: If your MacBook has M1 chip (You can find what chip you MacBook has by going to About This Mac - Overview), the performance may be poor and we recommand that you use a MacBook with Intel chip or Linux.
+:exclamation: Note: If your MacBook has M1 chip (You can find what chip you MacBook has by going to About This Mac - Overview), the performance may be poor and we recommand that you use a MacBook with Intel chip or [install MoSeq on Linux in remote computing environment using Conda](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Linux-using-Conda).
 
 
 <!-- Describe the requirements to go through this wiki page -->
