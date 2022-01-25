@@ -15,10 +15,14 @@ Our tutorials in this wiki focus on analyzing and distinguishing patterns of beh
 ## 1. Download links
 Click any of the links below to download a zip file with example data we provide. Once the zip file is downloaded, decompress the file. A folder should appear containing folders for raw depth recordings if they are present and/or folders and files for extractions, PCA, and models. See [[Directory Structures and yaml Files in MoSeq Pipeline]] for more information about how data is organized for MoSeq.
 
-- [small dataset](https://moseq-data.s3.amazonaws.com/small_test_ds.zip) (20 raw depth recordings; zip file 27.9GB, uncompressed 30.2GB, *approximate download time needed: 6mins (800M/s) to 13mins (300M/s)*)
-- [extraction + model results only](https://moseq-data.s3.amazonaws.com/example_data_with_results.zip) (48 extractions + PCA results + model results; zip file 2.0GB, uncompressed 2.6GB, *approximate download time needed: 1min (800M/s) to 2mins (300M/s)*)
-- [full dataset](https://moseq-data.s3.amazonaws.com/full_test_ds.zip) (48 raw depth recordings; zip file 67.2GB, uncompressed 72.7GB,  *approximate download time needed: 12mins (800M/s) to 31mins (300M/s)*)
-- [full dataset + extraction](https://moseq-data.s3.amazonaws.com/full_extracted_test_ds.zip) (48 raw depth recordings + extractions + PCA results + model results zip file 71GB, uncompressed 77.8GB, *approximate download time needed: 13mins (800M/s) to 33mins (300M/s)*)
+- [small dataset](https://moseq-data.s3.amazonaws.com/small_test_ds.zip) (20 raw depth recordings; zip file 27.9GB, uncompressed 30.2GB)
+  - approximate download time: 6mins (800Mb/s) to 13mins (300Mb/s)
+- [extraction + model results only](https://moseq-data.s3.amazonaws.com/example_data_with_results.zip) (48 extractions + PCA results + model results; zip file 2.0GB, uncompressed 2.6GB)
+  - approximate download time: 1min (800Mb/s) to 2mins (300Mb/s)
+- [full dataset](https://moseq-data.s3.amazonaws.com/full_test_ds.zip) (48 raw depth recordings; zip file 67.2GB, uncompressed 72.7GB)
+  - approximate download time: 12mins (800Mb/s) to 31mins (300Mb/s)
+- [full dataset + extraction](https://moseq-data.s3.amazonaws.com/full_extracted_test_ds.zip) (48 raw depth recordings + extractions + PCA results + model results zip file 71GB, uncompressed 77.8GB)
+  - approximate download time: 13mins (800Mb/s) to 33mins (300Mb/s)
 
 ## 2. `bash` scripts
 **Note:** If you are on **WSL2 or linux (Ubuntu/Debian)**, you might need to install the `unzip` package before you run the download scripts:
