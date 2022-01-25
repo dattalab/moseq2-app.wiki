@@ -93,13 +93,14 @@ When you see the warning flags, you may want to visually inspect the sessions in
 ![review extraction](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/extractreview.jpg)
 
 In addition to the extraction validation tests, visual inspection of the extracted videos can be useful to identify problems. 
-This interactive tool shows extraction videos for you to review the extracted output. You can find examples of a good and a bad extraction [here](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#examples-of-a-good-extraction-and-a-bad-extraction). **Reviewing the extraction output is optional.** You can find the file structure after data extraction [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-extracting-the-data).
+This interactive tool shows extraction videos for you to review the extracted output. You can find examples of a good and a bad extraction below. You can find the file structure after data extraction [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-extracting-the-data).
 
 **Instructions:**
 - **Run the cell** to launch the interactive widget to review extraction output.
 - **Select a session** from the `Session` dropdown menu to preview its extraction output.
 - **Change the Playback Speed** slider to speed up or slow down the video.
 
+Note that this widget can take some time to load and render because it must manipulate relatively large movies.
 
 ### Examples of a good extraction and a bad extraction
 
