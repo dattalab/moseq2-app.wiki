@@ -4,7 +4,7 @@ Fitting the ARHMM typically requires adjusting the `kappa` hyperparameter to ach
 
 `kappa` affects the syllable duration and the effect of `kappa` is linear in log space. Changing `kappa` from 100,000 to 1,000,000 is the same as 10,000 to 100,000. You can set `kappa` to `'scan'` to run a family of models with different `kappa` values and use the "Get Best Model Fit" cell to pick a value automatically. We recommend fitting for 100-200 iterations to pick `kappa`. 
 
-Once you have a set of parameters for the model, for final model fitting, we recommend training anew model with the same parameters and for ~1000 iterations. After all the models are trained, you can use get the best model fit to find the best model that matches the changepoints while capturing additional behavioral information.
+Once you have a set of parameters for the model, for final model fitting, we recommend training 100 models with the same parameters and for ~1000 iterations. After all the models are trained, you can use get the best model fit to find the best model that matches the changepoints while capturing additional behavioral information.
 
 
 ## Get Best Model Fit
