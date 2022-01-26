@@ -46,10 +46,45 @@ To run the notebooks, in Terminal, navigate to the directory with the notebooks,
 Compute Syllable Statistics section produce 2 dataframes: `scalar_df` and `mean_df`. The two dataframes are used to generate the behavioral summary, which we call the fingerprint.
 
 ## `scalar_df`
-`scalar_df` is a vertically stacked dataframe of scalar values measured during the extraction step, aligned with the model_labels and timestamps. The shape would be (sum_of_session_frames, 31). To view all the measured scalars, print(scalar_df.columns)
+`scalar_df` is a vertically stacked dataframe of scalar values measured during the extraction step, aligned with the model_labels and timestamps. The shape would be (sum_of_session_frames, 31). To view all the measured scalars, type `print(scalar_df.columns)`
 This dataframe can be used to plot the scalar feature values for any session over time. The cell output in the notebook shows a preview of the top 5 rows in the dataframe, with `scalar_df.head()`.
 
 **Notes:** The units for `area_mm`,`area_px` are square mm and square px respectively. For `velocity_2d_mm`, `velocity_2d_px`, `velocity_3d_mm` and `velocity_3d_px`, the values represent the difference between consecutive frames. Therefore, to attain velocity, the values in the dataframe need to multiply by the frame rate (eg. 30fps). 
+
+This dataframe contains the following columns:
+| column name          | description | unit |
+| -------------------- | ----------- | ---- |
+| angle                |             |      |
+| area_mm              |             |      |
+| area_px              |             |      |
+| centroid_x_mm        |             |      |
+| centroid_x_px        |             |      |
+| centroid_y_mm        |             |      |
+| centroid_y_px        |             |      |
+| height_ave_mm        |             |      |
+| length_mm            |             |      |
+| length_px            |             |      |
+| velocity_2d_mm       |             |      |
+| velocity_2d_px       |             |      |
+| velocity_3d_mm       |             |      |
+| velocity_3d_px       |             |      |
+| velocity_theta       |             |      |
+| width_mm             |             |      |
+| width_px             |             |      |
+| dist_to_center_px    |             |      |
+| group                |             |      |
+| uuid                 |             |      |
+| h5_path              |             |      |
+| timestamps           |             |      |
+| frame index          |             |      |
+| SessionName          |             |      |
+| SubjectName          |             |      |
+| StartTime            |             |      |
+| labels (original)    |             |      |
+| labels (usage sort)  |             |      |
+| labels (frames sort) |             |      |
+| onset                |             |      |
+| syllable index       |             |      |
 
 ## `mean_df`
 `mean_df` is a dataframe of the average syllable-scalar values for all the features included in `scalar_df` grouped by the resorted syllable labels, model groups, and uuids. This dataframe will be used to plot mean syllable statistics and perform hypothesis testing. The cell output in the notebook shows a preview of the top 5 rows in the dataframe, with `mean_df.head()`.
