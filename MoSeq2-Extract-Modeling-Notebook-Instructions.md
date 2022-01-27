@@ -203,18 +203,18 @@ For final model fitting, set `kappa` to the chosen value and fit for ~1000 itera
 ### Basic Model Paramters
 - `config_data['checkpoint_freq']` sets the model saving freqency (in interations). `config_data['checkpoint_freq'] = -1` means no model checkpoints are saved; if `config_data['checkpoint_freq']` is set to a positive integer, such as `config_data['checkpoint_freq'] = 50` means a model checkpoint is saved every 50 iterations and a checkpoints folder containing checkpointed models will be created.
 
-- `config_data['use_checkpoint']` is a boolearn that specifies whether the program resumes training from latest saved checkpoint. `config_data['use_checkpoint'] = False` means the training doesn't resume from saved checkpoints.
+- `config_data['use_checkpoint']` is a boolean that specifies whether the program resumes training from the latest saved checkpoint. `config_data['use_checkpoint'] = False` means the training doesn't resume from saved checkpoints.
 
 - `config_data['npcs']` is number of PCs being used to represent the pose dynamics and they are the observations to train the ARHMM. Empirically, `config_data['npcs'] = 10` to include the top 10 PCs. The number of PCs included should explain variance >= ~90%.
 - `config_data['max_states']` number of maximum states (syllables) the ARHMM can end up with. Empirically, `config_data['max_states'] = 100`.
 
-- `config_data['robust']` is a boolean that specifies whether the noise in the ARHMM is sampled from a t-distribution. `config_data['robust'] = True` means the modeling step uses robust-ARHMM with a t-distribution. Robust ARHMM can tolerate more noise and the model yields fewer syllables. `config_data['robust'] = False` means the modeling step uses non-robust ARHMM with a z-distribution and the model yields more syllables than robust ARHMM.
+- `config_data['robust']` is a boolean that specifies whether the noise in the ARHMM is sampled from a t-distribution. `config_data['robust'] = True` means the modeling step uses robust-ARHMM with a t-distribution. Robust ARHMM can tolerate more noise and the model yields fewer syllables. `config_data['robust'] = False` means the modeling step uses non-robust ARHMM with a z-distribution and the model yields more syllables than robust ARHMM. Empirically, `config_data['robust'] = True` in exploratory analysis because few syllables are useful to gauge the general behavioral patterns.
 
-- `config_data['separate_trans']` a boolean that specifies whether the groups are modeled with separate transition matrices. `config_data['separate_trans'] = False` means all groups share one transition matrix for the hidden states (syllables) and `config_data['separate_trans'] = True` means each group has its own transition matrix for the hidden states. Since setting `config_data['separate_trans'] = True` would decrease the amount of data that goes into producing each transition matrix so we recommend only using it when the the data size is large.
+- `config_data['separate_trans']` a boolean that specifies whether the groups are modeled with separate transition matrices. `config_data['separate_trans'] = False` means all groups share one transition matrix for the hidden states (syllables) and `config_data['separate_trans'] = True` means each group has its own transition matrix for the hidden states. Since setting `config_data['separate_trans'] = True` would decrease the amount of data that goes into producing each transition matrix so we recommend only using it when the the data size is large. Empirically, `config_data['separate_trans'] = False` because the model parameters are more accurate when there are more data.
 
-- `config_data['num_iter']` sets the number of the iterations to train the model (the number of iterations of Gibbs sampling). `config_data['num_iter'] = 100` means the model parameters are updated through 100 interations of Gibbs sampling. Higher number of iteration yields more accuate models but it may increase the computation cost.
+- `config_data['num_iter']` sets the number of the iterations to train the model (the number of iterations of Gibbs sampling). `config_data['num_iter'] = 100` means the model parameters are updated through 100 iterations of Gibbs sampling. A higher number of iterations yields more accurate models but it may increase the computation cost. Empirically, `config_data['num_iter'] = 100` in the exploratory step and `config_data['num_iter'] = 1000` when we are satisfied with the model parameters and move on to in-depth behavioral analysis.
 
-- `config_data['kappa']` specifies the kappa setting in ARHMM. Kappa setting affects the length (duration) probablitiy distribution pior for the learned states (syllables). Higher `kappa` value results in longer average syllable durations. If `config_data['kappa'] = None`, kappa will be automatically set to equal the number of total frames. If `config_data['kappa'] = 'scan'`, models with different kappa values are trained and you can use [Find best model fit](#finding-best-model-fit). You can find more information about kappa scan in the documentation [here](https://github.com/dattalab/moseq2-app/wiki/Analysis-Tips#recommended-practice-for-modeling).
+- `config_data['kappa']` specifies the kappa setting in ARHMM. Kappa setting affects the length (duration) probability distribution prior for the learned states (syllables). Higher `kappa` value results in longer average syllable durations. If `config_data['kappa'] = None`, the kappa will be automatically set to equal the number of total frames. If `config_data['kappa'] = 'scan'`, models with different kappa values are trained and you can use [Find best model fit](#finding-best-model-fit). You can find more information about kappa scan in the documentation [here](https://github.com/dattalab/moseq2-app/wiki/Analysis-Tips#recommended-practice-for-modeling).
 
 - `config_data['select_groups']` is a boolean that specifies whether specific groups are modeled. `config_data['select_groups'] - False` means all data as is in moseq2-index.yaml are modeled.
 
@@ -227,7 +227,7 @@ For final model fitting, set `kappa` to the chosen value and fit for ~1000 itera
 
 - `config_data['percent_split']` specifies the training-validation split percentage when `config_data['hold_out'] = False`. `config_data['percent_split'] = 0` means no data is reserved is for validation during training. 
 
-### Advanced model parameters - Kappa scan paramaters 
+### Advanced model parameters - Kappa scan parameters 
 
 **Effective when `config_data['kappa'] == 'scan'`**
 
@@ -237,8 +237,8 @@ For final model fitting, set `kappa` to the chosen value and fit for ~1000 itera
 - `config_data['n_models']` specifies the total number of models to scan through. `config_data['n_models'] = 15` means 15 models with different kappa values will be run.
 - `config_data['out_script']` specifies the name of the file to save the script to run  kappa scan learn model commands. `config_data['out_script'] = 'train_out.sh'` means the file saved is train_out.sh in the base directory.
 
-# Advanced model parameters - scaling parameter for hierarchical dirichlet process
-alpha and gamma control the rate of dispersion for data in the hierarchical dirichlet process. We recommend you to leave the two parameters alone therefore the details for these parameters are not discussed here. Empirically, we set `config_data['alpha'] = 5.7` and `config_data['gamma'] = 1e3`.
+# Advanced model parameters - scaling parameter for Hierarchical Dirichlet Process
+alpha and gamma control the rate of dispersion for data in the Hierarchical Dirichlet Process. We recommend you leave the two parameters alone therefore the details for these parameters are not discussed here. Empirically, we set `config_data['alpha'] = 5.7` and `config_data['gamma'] = 1e3`.
 
 ***
 ### SLURM PARAMETERS
