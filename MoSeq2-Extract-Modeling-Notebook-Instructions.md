@@ -198,9 +198,66 @@ __Note: the default parameters are configured for C57 mouse data, and have not b
 ## Fitting ARHMM Model
 Fitting the ARHMM typically requires adjusting the `kappa` hyperparameter to achieve a target syllable duration (higher values of `kappa` lead to longer syllable durations). The target duration can be determined using change-points analysis or set heuristically to 0.3-0.4 seconds based on prior literature. In the code below, set `kappa` to `'scan'` to run a family of models with different `kappa` values and use the "Get Best Model Fit" cell to pick a value automatically. We recommend fitting for 100-200 iterations to pick `kappa`. You can find more information on scanning kappa and best practices running models in the [analysis tips](https://github.com/dattalab/moseq2-app/wiki/Analysis-Tips).
 
-For final model fitting, set `kappa` to the chosen value and fit for ~1000 iterations. We recommend that you run ~100 models and use the "Get Best Model Fit" cell to pick the model that best fits the PC changepoints. You can configure the parameter for the modeling step by modifying these parameters:
+For final model fitting, set `kappa` to the chosen value and fit for ~1000 iterations. We recommend that you run ~100 models and use the "Get Best Model Fit" cell to pick the model that best fits the PC changepoints. You can configure the parameter for the modeling step by modifying the parameters in Model Parameters block of code in ARHMM Modeling section. We decribe the parameters in detail below:
 
-![ARHMM](https://github.com/dattalab/moseq2-app/blob/release/media/arhmm.png)
+### Basic Model Paramters
+- `config_data['checkpoint_freq']` sets the model saving freqency (in interations). `config_data['checkpoint_freq'] = -1` means no model checkpoints are saved; if `config_data['checkpoint_freq']` is set to a positive integer, a checkpoints folder containing checkpointed models will be created.
+
+- `config_data['use_checkpoint']` is a boolearn that specifies whether the program resumes training from latest saved checkpoint. `config_data['use_checkpoint'] = False` means the training doesn't resume from saved checkpoints.
+
+- `config_data['npcs']` is number of PCs being used to represent the pose dynamics. Empirically, `config_data['npcs'] = 10` to include the top 10 PCs. The number of PCs included should  explained variance >= ~90% .
+- `config_data['max_states']` number of maximum states (syllables) the ARHMM can end up with. Empirically, `config_data['max_states'] = 100`.
+
+<!-- in progress
+# use robust-ARHMM with t-distribution -> able to tolerate more noise
+config_data['robust'] = True 
+
+# use separate transition matrix for each group
+config_data['separate_trans'] = False
+
+config_data['num_iter'] = 100 # number of iterations to train model
+
+# syllable length probability distribution prior; (None, int or 'scan'); if None, kappa=nframes
+config_data['kappa'] = None
+
+# select specific groups to model; if False, will model all data as is in moseq2-index.yaml
+config_data['select_groups'] = False
+
+### Advanced Modeling Parameters
+```
+config_data['hold_out'] = False # boolean to hold out data subset during the training process
+config_data['nfolds'] = 2 # (if hold_out==True): number of folds to hold out during training; 1 fold per session
+config_data['percent_split'] = 0 # (if hold_out==False): Training-validation split percentage
+
+# if config_data['kappa'] == 'scan', optionally set bounds to scan kappa values between, in either a linear or log-scale.
+# config_data['scan_scale'] = 'log' # or linear
+# config_data['min_kappa'] = None
+# config_data['max_kappa'] = None
+# config_data['out_script'] = 'train_out.sh' # script file to save kappa-scanning learn_model() commands 
+
+# config_data['n_models'] = 15 # total number of models to spool
+
+# scaling parameter for hierarchical dirichlet process
+config_data['alpha'] = 5.7 # it's recommended to leave this parameter alone
+config_data['gamma'] = 1e3 # it's recommended to leave this parameter alone
+# Select platform to run models on
+config_data['cluster_type'] = 'local' # currently supported cluster_types = 'local' or 'slurm'
+config_data['ncpus'] = 0 # 0 means all the CPU cores will be used
+```
+***
+### SLURM PARAMETERS
+```
+
+# if config_data['kappa'] == 'scan' and config_data['culuster_type'] = 'slurm'
+## only edit these parameters if cluster_type == 'slurm'
+# config_data['prefix'] = 'conda activate moseq2-app; ' # prefix that activates the conda environment
+# config_data['memory'] = '16GB'
+# config_data['wall_time'] = '3:00:00'
+# config_data['partition'] = 'short'
+# config_data['run_cmd'] = False # if True, runs the commands via os.system(...), script must be run manually otherwise
+```
+***
+ -->
 
 __Note: if loading a model checkpoint, ensure the modeling parameters (especially the selected groups) are identical to that of the checkpoint. Otherwise, the model will fail.__
 
