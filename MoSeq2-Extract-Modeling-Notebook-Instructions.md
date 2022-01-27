@@ -252,7 +252,7 @@ alpha and gamma control the rate of dispersion for data in the Hierarchical Diri
 
 - `config_data['wall_time']` specifies the requested time of the process. `config_data['wall_time'] = '3:00:00'` requests 3 hours of computing time.
 - `config_data['partition']` specifies the name of the partition. `config_data['partition'] = 'short'` means the "short" partition is used.
-- config_data['run_cmd'] is a boolean that specifies whether the kappa scan script is the commands via os.system(...). `config_data['run_cmd'] = False` means the script is run mannually.
+- `config_data['run_cmd']` is a boolean that specifies whether the kappa scan script is the commands via os.system(...). `config_data['run_cmd'] = False` means the script is run mannually.
 
 ***
 
