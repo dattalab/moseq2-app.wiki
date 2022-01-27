@@ -104,11 +104,13 @@ Note that this widget can take some time to load and render because it must mani
 
 ### Examples of a good extraction and a bad extraction
 
-The video below is an example of a good extraction. If everything worked, you should see an extraction movie that looks like the following video (within reason). In the example of a good extraction, the mouse is located in the center of the frame, and the head is always pointing left. The noise from the bucket wall is reasonable and it doesn't create a reflection of the mouse.
+The video below is an example of a good extraction. If everything worked, you should see an extraction movie that looks like the following video (within reason). In the example of a good extraction, the mouse is located in the center of the frame, and the head is always pointing right. The noise from the bucket wall is reasonable and it doesn't create a reflection of the mouse. 
 
 [[https://github.com/dattalab/moseq2-docs/blob/master/media/videos/good_recording.gif]]
 
-The video below is an example of a bad extraction. 
+In some cases, **just** the first frame of a session has a lot of speckle noise but goes away for subsequent frames and that is still considered a reasonably good extraction.
+
+The video below is an example of a bad extraction. The mouse's head is not always pointing right, the reflection of the mouse is visible in many frames and the mouse is not always located in the center of the frame.
 
 [[https://github.com/dattalab/moseq2-app/blob/release/media/bad_extraction.gif]]
 
