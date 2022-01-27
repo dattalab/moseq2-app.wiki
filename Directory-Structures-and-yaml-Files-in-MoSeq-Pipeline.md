@@ -175,7 +175,7 @@ Results from the PCA step will be stored in the newly generated directory  `_pca
 ```
 
 ### After training the ARHMM model
-Trained model(s) will be stored in the newly generated directory `modeling_session`.
+Trained model(s) will be stored in the newly generated directory, specified in `base_model_path`.
 ```
 .                   ** current working directory
 └── <base_dir>/.
