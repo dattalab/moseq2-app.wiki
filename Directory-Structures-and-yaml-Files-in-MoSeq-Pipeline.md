@@ -174,17 +174,58 @@ Results from the PCA step will be stored in the newly generated directory  `_pca
     └── session_n/
 ```
 
-### After training the ARHMM model
+### After training the ARHMM model(s)
 Trained model(s) will be stored in the newly generated directory, specified in `base_model_path`.
+
+After training 1 model, `model.p`, the directory structure will be as shown below.
 ```
 .                   ** current working directory
 └── <base_dir>/.
     ├── _pca/ 
     ├── aggregate_results/ 
-    ├── config.yaml
-    ├── modeling_session/
+    ├── <base_model_path>/
     ├   └── model.p
     ├── moseq2-index.yaml/
+    ├── config.yaml
+    ├── session_1/
+    ...
+    └── session_n/
+```
+
+After training multiple model, (eg. 3 models, `model1.p`, `model2.p` and `model3.p`), the directory structure will be as shown below.
+```
+.                   ** current working directory
+└── <base_dir>/.
+    ├── _pca/ 
+    ├── aggregate_results/ 
+    ├── <base_model_path>/
+    ├   ├── model1.p
+    ├   ├── model2.p
+    ├   └── model3.p
+    ├── moseq2-index.yaml/
+    ├── config.yaml
+    ├── session_1/
+    ...
+    └── session_n/
+```
+The Setup Directory Structure for Analyzing Model(s) cell in MoSeq2-Analysis-Visualization-Notebook detects all the models and creates a model-specific folder for each model and copies the model to the respective folder. For example, if there are three models in `base_model_path` (eg. `model1.p`, `model2.p` and `model3.p`), the directory structure will be as shown below.
+```
+.                   ** current working directory
+└── <base_dir>/.
+    ├── _pca/ 
+    ├── aggregate_results/ 
+    ├── <base_model_path>/
+    ├   ├── model1.p
+    ├   ├── model2.p
+    ├   └── model3.p
+    ├   ├── model1/
+    ├   ├   └── model1.p
+    ├   ├── model2/
+    ├   ├   └── model2.p
+    ├   └── model3/
+    ├   ├   └── model3.p
+    ├── moseq2-index.yaml/
+    ├── config.yaml
     ├── session_1/
     ...
     └── session_n/
