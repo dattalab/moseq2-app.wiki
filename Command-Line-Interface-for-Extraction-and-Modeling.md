@@ -196,10 +196,12 @@ Upon completion a new folder, `_pca/`, will have been created containing the fol
  - `pca_components.pdf/png`: Image containing a grid of 2D images representing each computed Principal Component.
  - `pca_scree.pdf/png`: Scree Plot that indicates the total number of computed PCs that explain 90% of the data. 
 
+
  ```sh
 # Assuming you are in the same directory as aggregate_results
 moseq2-pca train-pca -i aggregate_results/ -o _pca/ --config-file config.yaml 
 ```
+Note: You may see warning messages that says: `distributed.worker - WARNING - Memory use is high but worker has no data to store to disk. Perhaps some other process is leaking memory? Process memory: X GB -- Worker memory limit: Y GB`. This message doesn't mean there is an error and you can ignore the warning message as long as the process is not terminated. If you experience process getting killed or terminated, you may consider adding `--nworkers 1` to limit the number of workers to 1.
 
 You should see `pca_componnts.png` and `pca_scree.png` in `_pca` along with `pca.h5`, which stores the results of the computation. Here's a typical example of the first 50 components:
 
