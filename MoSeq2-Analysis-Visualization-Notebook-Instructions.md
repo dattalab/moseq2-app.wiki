@@ -9,8 +9,6 @@ This notebook provides the following tools for analyzing behavior with MoSeq:
 
 This notebook doesn't have to be run linearly, but you must ALWAYS run the `Load Progress` section before running interactive tools in the notebook.
 
-s
-
 # Project Setup
 If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your MoSeq container is running. 
 
@@ -111,9 +109,8 @@ The normalized confusion matrices and the model coefficients can be visualized a
 ![syllable confusion matrix](https://github.com/dattalab/moseq2-app/blob/release/media/syll_classifer.png)
 ![coefficient](https://github.com/dattalab/moseq2-app/blob/release/media/coeff.png)
 
-
 # Interactive Syllable Labelling
-Interactive Syllable Labelling is for assigning behavioral labels and short descriptions to syllables by observing the crowd movies and the Syllable Info table.
+Interactive Syllable Labelling is for assigning behavioral labels and short descriptions to syllables by observing the crowd movies and the Syllable Info table. This widget will automatically generate crowd movies and store them in a folder called `crowd_movies` in the model-specific subfolder, specified in `model_session_path` in the progress.yaml file. A `syll_info.yaml` will be generated in the model-specific subfolder to record the syllable names and short descriptions.
 
 ![Interactive Syllable Labeller](https://github.com/dattalab/moseq2-app/blob/release/media/photoisl.png)
 ### Instructions
