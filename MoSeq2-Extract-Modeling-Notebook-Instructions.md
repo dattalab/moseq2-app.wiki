@@ -48,7 +48,7 @@ During project setup, the notebook generates or restores variables from `progres
 **Running Interactive ROI Detection Tool is optional.** If the interactive ROI detection tool is not run, the default parameters in `config.yaml` file will be used in the extraction step. You can find the file structure after running this tool [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-running-interactive-roi-detection-tool).
 
 ## Extract sessions
-Each session could take a while to extract and when the data extraction in run in the notebook, the sessions are extracted serially. To speed up the process, if you have access to high performance computing clusters with Slurm, you can run data extraction for each session in parallel using Slurm and you can find the instructions [here](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#extract-data).
+Each session could take a while to extract and when the data extraction in run in the notebook, the sessions are extracted serially. If you have access to high performance computing clusters with Slurm, you can run data extraction for each session in parallel using Slurm to speed up the process. You can find the instructions [here](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#extract-data). However if you are running the data extraction locally and don't have access to Slurm, plan for a long waiting time in the etraction step.
 
 ### Run Extraction Validation Tests
 Below we show an example of the extaction validation test.
