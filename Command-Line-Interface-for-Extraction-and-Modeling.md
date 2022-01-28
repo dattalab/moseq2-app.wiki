@@ -112,7 +112,7 @@ If everything worked, you should see an extraction movie that looks like the fol
 
 [[https://github.com/dattalab/moseq2-docs/blob/master/media/videos/good_recording.gif]]
 
-```
+
 You can run the following command to extract the sessions sequentially. If your depth file extension is not `.dat`, you can specify your file extension using `--extensions` flag, eg `--extensions .avi`.
 ```
 moseq2-extract batch-extract <base_dir> --config-file ./<base_dir>/config.yaml
