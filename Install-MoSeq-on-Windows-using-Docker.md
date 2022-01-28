@@ -69,7 +69,7 @@ Select `dattalab` from the dropdown menu.
 
 ![dockerremote](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_dockerremote.jpg)
 
-Hover over the latest MoSeq2 Docker image and click PULL to pull (download) the MoSeq2 Docker image from `dattalab` moseq2 repository.
+Hover over the latest MoSeq2 Docker image with TAG `latest` and click PULL to pull (download) the MoSeq2 Docker image from `dattalab` moseq2 repository.
 
 ![dockerremotepull](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_dockerremoteimg.jpg)
 ![dockerremotegif](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerpull.gif)
