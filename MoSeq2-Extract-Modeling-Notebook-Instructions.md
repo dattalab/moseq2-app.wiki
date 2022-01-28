@@ -48,7 +48,7 @@ During project setup, the notebook generates or restores variables from `progres
 **Running Interactive ROI Detection Tool is optional.** If the interactive ROI detection tool is not run, the default parameters in `config.yaml` file will be used in the extraction step. You can find the file structure after running this tool [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-running-interactive-roi-detection-tool).
 
 ## Extract sessions
-Each session could take a while to extract and when the data extraction in run in the notebook, the sessions are extracted serially. To speed up the process, you can run data extraction for each session in parallel using Slurm and you can find the instructions [here](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#extract-data).
+Each session could take a while to extract and when the data extraction in run in the notebook, the sessions are extracted serially. To speed up the process, if you have access to high performance computing clusters with Slurm, you can run data extraction for each session in parallel using Slurm and you can find the instructions [here](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#extract-data).
 
 ### Run Extraction Validation Tests
 Below we show an example of the extaction validation test.
@@ -244,3 +244,5 @@ The command supports comparison concerning two objectives: `duration` and `jsd`.
 If there are multiple models in the inputted folder, then the outputted figure will plot multiple **dashed** distribution curves representing distributions of unselected models and 2 __solid__ distribution curves that show the "Best"/chosen model and the principal compoments' changepoint durations.
 
 ![extractionimage](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/best_model_fit.jpg)
+
+You can use [MoSeq2 Analysis Visualization Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/MoSeq2-Extract-Modeling-Notebook.ipynb) to analyze and visualize the results from MoSeq model(s), and you can find instructions for the notebook [here](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions).
