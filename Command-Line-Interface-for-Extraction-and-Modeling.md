@@ -122,7 +122,7 @@ You can find the file structure after data extraction [here](https://github.com/
 ***
 **Slurm**
 
-If you are running `batch-extract`, the sessions will be extracted sequentially and the process can be fairly slow. You can extract the sessions parallelly with [Google Compute Engine using Slurm](https://cloudplatform.googleblog.com/2018/03/easy-HPC-clusters-on-GCP-with-Slurm.html). If you have a GCE Slurm cluster running (or Slurm locally), you can use `--cluster-type slurm` to generate a bash script to run an extraction job for each session. **Before running the bash script, don't forget to activate the virtual environment MoSeq packages are.** You can find more information about the CLI options by running `moseq2-extract batch-extract --help`.
+If you are running `batch-extract` locally, the sessions will be extracted sequentially and the process can be fairly slow. You can extract the sessions parallelly with [Google Compute Engine using Slurm](https://cloudplatform.googleblog.com/2018/03/easy-HPC-clusters-on-GCP-with-Slurm.html). If you have a GCE Slurm cluster running (or Slurm locally), you can use `--cluster-type slurm` to generate a bash script to run an extraction job for each session. **Before running the bash script, don't forget to activate the virtual environment MoSeq packages are.** You can find more information about the CLI options by running `moseq2-extract batch-extract --help`.
 
 ```bash
 ssh $slurm_login_node # login to a slurm cluster

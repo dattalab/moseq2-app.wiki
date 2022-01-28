@@ -44,36 +44,11 @@ To run the notebooks, in Terminal, navigate to the directory with the notebooks,
 During project setup, the notebook generates or restores variables from `progress.yaml` ([more information(https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#progressyaml-file)]) and `config.yaml` ([more information](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#configyaml-file)), and downloads the pre-trained flip classifier model file for extraction if the file doesn't exist yet.
 
 # Raw Data Extraction
-## Interactive ROI Detection Tool
+## Interactive Arena Detection Tool
 **Running Interactive ROI Detection Tool is optional.** If the interactive ROI detection tool is not run, the default parameters in `config.yaml` file will be used in the extraction step. You can find the file structure after running this tool [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-running-interactive-roi-detection-tool).
 
-Running this tool, the depth of the bucket in each session gets automatically detected and the values are stored in `session-config.yaml` ([more information](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#session-configyaml-file)). This tool is useful to diagnose certain extraction anomalies, properly remove any noise or wall reflections, indicate min and max rodent heights to capture, filter out tails or cables, etc. These manually set parameters for each session are also stored in `session-config.yaml`.
-
-Use this interactive tool to optimize the extraction parameters before extracting all of your data. Most of the parameters are related to detecting the Region of Interest (ROI), which is the region occupied by the mouse. This tool can also be used to catch possibly corrupted or inconsistent sessions, and to diagnose ROI detection/extraction errors.
-
-![Interactive ROI Detection](https://github.com/dattalab/moseq2-app/blob/release/media/interactive_extract.png)
-
-### Instructions
-- Run the ROI Detection Tool cell to launch the tool.
-- Click on a session from `Session Select` to load the session for interactive ROI detection.
-- Drag the slider or change the number on the right of the slider to change the parameters. Click away from the slider such that the handle change from blue to white to set the parameters.
-- Use the `Depth Range` slider to change the range of the approximate depth of the bottom of the bucket.
-- Use the `Dilate Iters` slider to change the number of dilation iterations to increase bucket floor size.
-- - Use the `Current Frame` slider to change the displayed preview session frame in the bottom 2 plots.
-- Use the `Mouse Height Range to Include` to change the range of the approximate height of the mouse.
-- Use the `Frame Range to Extract` slider to select the range of frames to include in the preview video segment. Click `Extract Example` to extract the selected frames and display the preview video.
-- **If the parameters for the session's ROI are acceptable, the dot next to the session name will turn green, indicating that the session is ready for extraction**. If the parameters for ROI haven't been examined or are not acceptable, the dot next to the session name will be red.
-- Click `Save ROI` if you want to save the current parameters and mark the session as passing, ignoring the warning.
-- Click `Check All Sessions` to check if the parameters for all the sessions are acceptable. If you have set parameters for specific sessions, those parameters will be checked. Otherwise, the default and autodetect parameters will be checked. A set of filters described [here](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#check-all-session-protocol) will be applied to detect possible poor extractions.
-- Click `Save Parameters` to save the parameters for extraction when all sessions pass.
-
-### Check All Session Protocol
-Upon running `Check All Sessions`, the following checks will occur:
- - The ROI for each session will be computed (if it wasn't already) using the set of configuration parameters. I.e. the current values of all the displayed widgets.
- - The number of pixels within each captured ROI will be counted and compared with the latest passing baseline ROI. (If no ROI is considered passing before running the command, all the sessions will be compared to the first one).
-Note: If not all the sessions pass, you can navigate to the failing session(s) and fine-tune their specific parameters to match the other cases. __Ensure to save the parameters after setting a different/unique parameter set to an individual session.__ This way the `session_config.yaml` will be used to extract each session with its respective set parameters.
-
-If you have flagged sessions, please check out the [ROI troubleshooting part in our Wiki](https://github.com/dattalab/moseq2-app/wiki/Analysis-Troubleshooting#troubleshooting-for-not-passing-sessions-in-interactive-roi-detection-tool).
+## Extract sessions
+Each session could take a while to extract and when the data extraction in run in the notebook, the sessions are extracted serially. To speed up the process, you can run data extraction for each session in parallel using Slurm and you can find the instructions [here](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#extract-data).
 
 ### Run Extraction Validation Tests
 Below we show an example of the extaction validation test.
