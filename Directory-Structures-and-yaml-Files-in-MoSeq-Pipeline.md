@@ -266,7 +266,7 @@ The Setup Directory Structure for Analyzing Model(s) cell in MoSeq2-Analysis-Vis
 ```
 
 ### After running syllable labeller
-After running syllable labeller tool, syllable crowd movies based on the model of interest will be generated in the respective folder. For example, if there are three models in `base_model_path` (eg. `model1.p`, `model2.p` and `model3.p`), and `model1.p` is the one in the model of interest.
+After running syllable labeller tool, syllable crowd movies based on the model of interest will be generated in its model-specific folder. For example, if there are three models in `base_model_path` (eg. `model1.p`, `model2.p` and `model3.p`), and `model1.p` is the one in the model of interest.
 ```
 .                   ** current working directory
 └── <base_dir>/.
