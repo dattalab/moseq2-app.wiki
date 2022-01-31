@@ -242,7 +242,7 @@ After training multiple model, (eg. 3 models, `model1.p`, `model2.p` and `model3
     ...
     └── session_n/
 ```
-The Setup Directory Structure for Analyzing Model(s) cell in MoSeq2-Analysis-Visualization-Notebook detects all the models and creates a model-specific folder for each model and copies the model to the respective folder. For example, if there are three models in `base_model_path` (eg. `model1.p`, `model2.p` and `model3.p`), the directory structure will be as shown below.
+The Setup Directory Structure for Analyzing Model(s) cell in MoSeq2-Analysis-Visualization-Notebook detects all the models and creates a model-specific folder for each model and copies the model to its model-specific folder. For example, if there are three models in `base_model_path` (eg. `model1.p`, `model2.p` and `model3.p`), the directory structure will be as shown below.
 ```
 .                   ** current working directory
 └── <base_dir>/.
