@@ -1,7 +1,7 @@
 # Overview
 MoSeq2 Extract Modeling Notebook has 3 parts, extraction, PCA, and ARHMM Modeling. These more detailed instructions are complementary to the instructions in the notebook. This notebook should be run linearly.
 
-**Note: Please use Chrome to interactive with the Jupyter notebooks.**~
+**Note: Please use Chrome to interact with the Jupyter notebooks.**
 
 # Project Setup
 If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your MoSeq container is running. 
@@ -11,7 +11,7 @@ If you are using Conda, and the environment name is `moseq2-app`, please run `co
 We currently support `.dat`, `.tar.gz`, `.avi` and `.mkv`. You can read more about these depth data extensions [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#currently-supported-depth-file-extensions).
 
 ### Directory Structure
-Each MoSeq project is contained within a base directory and you can copy the MoSeq notebooks to the base directory and navigate to better organize the extraction, modeling and analysis results. At this stage, the base directory should contain **separate subfolders** for each depth recording session, as shown below and you can read more about it [here](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#directory-structure):
+Each MoSeq project is contained within a base directory and you can copy the MoSeq notebooks to the base directory and navigate to better organize the extraction, modeling, and analysis results. At this stage, the base directory should contain **separate subfolders** for each depth recording session, as shown below and you can read more about it [here](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#directory-structure):
 
 ```
 .                   
@@ -39,7 +39,7 @@ __Note: if your data was acquired using an Azure Kinect, you will not have `dept
     
 ```
 
-To run the notebooks, in Terminal, navigate to the directory with the notebooks, run `jpyter notebook` to start the Jupyter server. You can read more about how to run code in Juypter Notebooks in [the official documentation](https://jupyter-notebook.readthedocs.io/en/stable/examples/Notebook/Running%20Code.html).
+To run the notebooks, in Terminal, navigate to the directory with the notebooks, run `jupyter notebook` to start the Jupyter server. You can read more about how to run code in Juypter Notebooks in [the official documentation](https://jupyter-notebook.readthedocs.io/en/stable/examples/Notebook/Running%20Code.html).
 
 During project setup, the notebook generates or restores variables from `progress.yaml` ([more information(https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#progressyaml-file)]) and `config.yaml` ([more information](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#configyaml-file)), and downloads the pre-trained flip classifier model file for extraction if the file doesn't exist yet.
 
@@ -48,7 +48,7 @@ During project setup, the notebook generates or restores variables from `progres
 **Running Interactive ROI Detection Tool is optional.** If the interactive ROI detection tool is not run, the default parameters in `config.yaml` file will be used in the extraction step. You can find the file structure after running this tool [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-running-interactive-roi-detection-tool).
 
 ## Extract sessions
-Each session could take a while to extract and when the data extraction in run in the notebook, the sessions are extracted serially. If you have access to high performance computing clusters with Slurm, you can run data extraction for each session in parallel using Slurm to speed up the process. You can find the instructions [here](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#extract-data). However if you are running the data extraction locally and don't have access to Slurm, plan for a long waiting time in the etraction step.
+Each session could take a while to extract and when the data extraction is run in the notebook, the sessions are extracted serially. If you have access to high-performance computing clusters with Slurm, you can run data extraction for each session in parallel using Slurm to speed up the process. You can find the instructions [here](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#extract-data). However if you are running the data extraction locally and don't have access to Slurm, plan for a long waiting time in the extraction step.
 
 ### Run Extraction Validation Tests
 Below we show an example of the extaction validation test.
@@ -62,7 +62,7 @@ Warning Interpretations:
 - corrupted: The session has over 5% of the total frames that have no extracted values. We recommend going through the extracted data to see if all the corrupted frames are clustered together or scattered throughout the session. If all the corrupted frames are clustered together, you may want to split the session into two to exclude the corrupted frames.
 - scalar_anomaly: Average scalar outliers are detected using [Elliptic Envelope alogirithm](https://scikit-learn.org/stable/modules/generated/sklearn.covariance.EllipticEnvelope.html) with 10% contamination. Sessions flagged with scalar_anomaly flag means that the average scalar values such as velocity, height, etc are not within the fitted elliptical envelop that contains 90% of the data. <!---I tried my best-->
 
-When you see the warning flags, you may want to visually inspect the sessions in the [Review Extraction widget](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#optional-review-extraction-output) and look at the outliers in the [Scalar Summary widget]https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#scalar-summary-for-further-extraction-diagnostics. You should check if these warnings, extraction results and the scalar outliers match your expectation.
+When you see the warning flags, you may want to visually inspect the sessions in the [Review Extraction widget](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#optional-review-extraction-output) and look at the outliers in the [Scalar Summary widget]https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#scalar-summary-for-further-extraction-diagnostics. You should check if these warnings, extraction results, and the scalar outliers match your expectation.
 
 ## [OPTIONAL] Review Extraction Output
 ![review extraction](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/extractreview.jpg)
@@ -79,7 +79,7 @@ Note that this widget can take some time to load and render because it must mani
 
 ### Examples of a good extraction and a bad extraction
 
-The video below is an example of a good extraction. If everything worked, you should see an extraction movie that looks like the following video (within reason). In the example of a good extraction, the mouse is located in the center of the frame, and the head is always pointing right. The noise from the bucket wall is reasonable and it doesn't create a reflection of the mouse. 
+The video below is an example of good extraction. If everything worked, you should see an extraction movie that looks like the following video (within reason). In the example of good extraction, the mouse is located in the center of the frame, and the head is always pointing right. The noise from the bucket wall is reasonable and it doesn't create a reflection of the mouse. 
 
 [[https://github.com/dattalab/moseq2-docs/blob/master/media/videos/good_recording.gif]]
 
@@ -110,7 +110,7 @@ The tool is intended for users to specify groups for the sessions interactively.
 **Running Further Extraction Diagnostics tool is optional.** Running this tool, scalar values such as mouse sizes and speeds are plotted and you can interactively identify sessions that may be outliers.
 
 ![Sclar Summary](https://github.com/dattalab/moseq2-app/blob/release/media/scalar.png)
-If you are modeling more than one group, it is essential that **mouse sizes are similar**.
+If you are modeling more than one group, **mouse sizes must be similar**.
 We typically use the `area_mm` scalar to inspect the distribution of mouse sizes in our dataset. 
 Additionally, you can look at the length, width, and height of the mouse across sessions and those metrics should also be similar. Otherwise, the data should be preprocessed before the modeling step.
 
@@ -125,20 +125,37 @@ The example shown above shows a typical distribution of 2d velocity and mouse ar
 If outlier sessions do exist, you can review the extraction video using the Preview Extractions tool and check for any irregularities that could indicate the session either need to be re-extracted or discarded (due to different forms of corruption).
 
 ### UUID Lookup
-If you want to re-extract or exclude the outlier sessions and you are not able to located the session with the information provided in the tool above, you can use the `UUID Lookup` tool to look up additional information, such as file paths, session name, and subject name for a particular data point in the Scalar Summary.
+If you want to re-extract or exclude the outlier sessions and you are not able to locate the session with the information provided in the tool above, you can use the `UUID Lookup` tool to look up additional information, such as file paths, session name, and subject name for a particular data point in the Scalar Summary.
 
 ![UUID Look Up](https://github.com/dattalab/moseq2-app/blob/release/media/notebook/uuid_lookup.png)
 
 # PCA
 ## Fitting PCA
 Fit PCA to your extracted data to determine the principal components (PCs) that explain the largest possible variance in your dataset.
-The PCs should look smooth and well-defined, and should explain >90% of the variance in the dataset with 10 PCs.
-This is important because we want to distill most of the pose information present in our depth videos into a low dimensional representaion while also removing unwanted noise.
+The PCs should look smooth and well-defined and should explain >90% of the variance in the dataset with 10 PCs.
+This is important because we want to distill most of the pose information present in our depth videos into a low-dimensional representation while also removing unwanted noise.
 Below we show a typical set of PCs MoSeq2 learns.
 
-Note: You may see warning messages that says: `distributed.worker - WARNING - Memory use is high but worker has no data to store to disk. Perhaps some other process is leaking memory? Process memory: X GB -- Worker memory limit: Y GB`. This message doesn't mean there is an error and you can ignore the warning message as long as the kernel is still running. If you experience kernel death in the PCA step, we recommend you run the PCA step in the CLI and you can find the instructions [here](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#pca).
+### PCA Parameters
+- `config_data['overwrite_pca']` is a boolean that specifies whether we overwrite the existing PCA results. `config_data['overwrite_pca'] = False` means no overwriting. 
+- `config_data['gaussfilter_space']` is a tuple that specifies the kernel standard deviations along the horizontal and vertical directions for Gaussian filtering. `config_data['gaussfilter_space'] = (1.5, 1)` means the horizontal kernel standard deviation is 1.5 and the vertical kernel standard deviation is 1.
+- `config_data['medfilter_space']` specifies the kernel size for median filter on the frame. `config_data['medfilter_space'] = [0]` means there is no median filtering for the image on the frame.
+- `config_data['medfilter_time']` specifies the kernel size for median filter across frames. `config_data['medfilter_time'] = [0]` means there is no median filtering across frames.
+- `config_data['missing_data']` is a boolean that speifies whether we use missing data PCA. `config_data['missing_data'] = True` means we using an iterative method, missing data PCA to reconstruct respective PCs for dataset with missing/dropped frames or occluded portitions such as mice with head-attached cables.
+- `config_data['missing_data_iters']` is the number of times to iterate over missing data during PCA. `config_data['missing_data_iters'] = 10` means there are 10 iterations. 
+- `config_data['recon_pcs']` is the number of PCs to use for missing data reconstruction.`config_data['recon_pcs'] = 10` means 10 PCs are used.
+- `config_data['dask_port']` is the port to which Dask send the Diagnostics Dashboard to. `config_data['dask_port'] = '8787'` means the port number is 8787 and we recommend you leave this parameter unchange.
+- `config_data['nworkers']` is the number of workers for computing PCA. `config_data['nworkers'] = 1` means there is 1 worker for computing PCA and we recommend using 1 worker when running PCA locally. When running PCA on Slurm, the number of workers represent the number of spawned Slurm jobs.
 
-<!-- add image of PCs from expected outputs and interpretations -->
+# Slurm parameters
+- `config_data['cluster_type']` specifies the platform the modeling process runs on. `config_data['cluster_type'] = 'local'` means the training is run locally. We currently also supported `config_data['cluster_type'] = 'slurm'`.
+- `config_data['partition']` specifies the name of the partition. `config_data['partition'] = 'short'` means the "short" partition is used.
+- `config_data['memory']` specifies the memory to be requested per worker. `config_data['memory'] = '40GB'` requests 40GB of memory for each worker.
+- `config_data['cores']` specifies the number of cores per worker. `config_data['cores'] = 1` requests 1 CPU core for each worker.
+- `config_data['wall_time']` specifies the requested time of the process. `config_data['wall_time'] = '01:00:00'` requests 1 hour of computing time for each worker.
+
+Note: You may see warning messages that say: `distributed.worker - WARNING - Memory use is high but worker has no data to store to disk. Perhaps some other process is leaking memory? Process memory: X GB -- Worker memory limit: Y GB`. This message doesn't mean there is an error and you can ignore the warning message as long as the kernel is still running. If you experience kernel death in the PCA step, we recommend you run the PCA step in the CLI and you can find the instructions [here](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#pca).
+
 ![PCA Result Visualization](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/pcaviz.jpg)
 
 In this example, 25 PCs are concatenated and plotted together. Pixels colored white indicate large positive component weights, while black indicates large negative component weights.
@@ -156,7 +173,7 @@ You can find which files are added after the PCA step [here](https://github.com/
 
 ## Computing Model-Free Changepoints
 This step can be used to determine a target syllable duration for the modeling step. **Computing model-free changepoints is an optional step** if you don't plan to use it as a reference to find the model that best matches the changepoints. 
-In a nutshell, changepoints describe moments in time where motifs of action switch into other actions in determined with a model-free algorithm.
+In a nutshell, changepoints describe moments in time where motifs of action switch into other actions determined with a model-free algorithm.
 Refer to [our first MoSeq publication](http://datta.hms.harvard.edu/wp-content/uploads/2018/01/pub_23.pdf) to learn more about changepoints.
 
 ![Model-free Changepoints](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/modelfree_changepoint.jpg)
@@ -168,7 +185,7 @@ If this is not the case, check out our
 for more information.
 
 After computing model-free changepoints, `changepoints_dist.png` will be added to `_pca`.
-You can find the file structure after running Computer model-free changpoints [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-computing-model-free-changepoints).
+You can find the file structure after running Computer model-free changepoints [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-computing-model-free-changepoints).
 
 
 __Note: the default parameters are configured for C57 mouse data, and have not been tested for other strains and species.__
@@ -177,14 +194,14 @@ __Note: the default parameters are configured for C57 mouse data, and have not b
 ## Fitting ARHMM Model
 Fitting the ARHMM typically requires adjusting the `kappa` hyperparameter to achieve a target syllable duration (higher values of `kappa` lead to longer syllable durations). The target duration can be determined using change-points analysis or set heuristically to 0.3-0.4 seconds based on prior literature. In the code below, set `kappa` to `'scan'` to run a family of models with different `kappa` values and use the "Get Best Model Fit" cell to pick a value automatically. We recommend fitting for 100-200 iterations to pick `kappa`. You can find more information on scanning kappa and best practices running models in the [analysis tips](https://github.com/dattalab/moseq2-app/wiki/Analysis-Tips).
 
-For final model fitting, set `kappa` to the chosen value and fit for ~1000 iterations. We recommend that you run ~100 models and use the "Get Best Model Fit" cell to pick the model that best fits the PC changepoints. You can configure the parameter for the modeling step by modifying the parameters in Model Parameters block of code in ARHMM Modeling section. We decribe the parameters in detail below:
+For final model fitting, set `kappa` to the chosen value and fit for ~1000 iterations. We recommend that you run ~100 models and use the "Get Best Model Fit" cell to pick the model that best fits the PC changepoints. You can configure the parameter for the modeling step by modifying the parameters in the Model Parameters block of code in the ARHMM Modeling section. We describe the parameters in detail below:
 
 ### Basic Model Paramters
 - `config_data['checkpoint_freq']` sets the model saving freqency (in interations). `config_data['checkpoint_freq'] = -1` means no model checkpoints are saved; if `config_data['checkpoint_freq']` is set to a positive integer, such as `config_data['checkpoint_freq'] = 50` means a model checkpoint is saved every 50 iterations and a checkpoints folder containing checkpointed models will be created.
 
 - `config_data['use_checkpoint']` is a boolean that specifies whether the program resumes training from the latest saved checkpoint. `config_data['use_checkpoint'] = False` means the training doesn't resume from saved checkpoints.
 
-- `config_data['npcs']` is number of PCs being used to represent the pose dynamics and they are the observations to train the ARHMM. In our lab, we tend to set `config_data['npcs'] = 10` to include the top 10 PCs. The number of PCs included should explain variance >= ~90%.
+- `config_data['npcs']` is the number of PCs being used to represent the pose dynamics and they are the observations to train the ARHMM. In our lab, we tend to set `config_data['npcs'] = 10` to include the top 10 PCs. The number of PCs included should explain variance >= ~90%.
 - `config_data['max_states']` number of maximum states (syllables) the ARHMM can end up with. In our lab, we tend to set `config_data['max_states'] = 100`.
 
 - `config_data['robust']` is a boolean that specifies whether the noise in the ARHMM is sampled from a t-distribution. `config_data['robust'] = True` means the modeling step uses robust-ARHMM with a t-distribution. Robust ARHMM can tolerate more noise and the model yields fewer syllables. `config_data['robust'] = False` means the modeling step uses non-robust ARHMM with a z-distribution and the model yields more syllables than robust ARHMM. In our lab, we tend to set `config_data['robust'] = True` in exploratory analysis because few syllables are useful to gauge the general behavioral patterns.
@@ -237,7 +254,7 @@ __Note: if loading a model checkpoint, ensure the modeling parameters (especiall
 
 You can find the file structure after fitting ARHMM model [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-training-the-arhmm-model).
 ## Finding Best Model Fit
-Get best model fit is used to determine whether the trained model has captured median syllable durations that match the principal components' changepoints. If there are more than one trained models in `progress_paths['base_model_path']`, the feature returns the best model that matches the principal components' changepoints from a list of models.
+Get best model fit is used to determine whether the trained model has captured median syllable durations that match the principal components' changepoints. If there are more than one trained model in `progress_paths['base_model_path']`, the feature returns the best model that matches the principal components' changepoints from a list of models.
 
 The command supports comparison concerning two objectives: `duration` and `jsd`. `duration` finds the model where **the median syllable duration** best matches that of the principal components' changepoints. `jsd` finds the model where **the distribution of syllable durations** best match that of the principal components' changepoints.
 
