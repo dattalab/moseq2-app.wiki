@@ -4,7 +4,8 @@ MoSeq2 Extract Modeling Notebook has 3 parts, extraction, PCA, and ARHMM Modelin
 **Note: Please use Chrome to interact with the Jupyter notebooks.**
 
 # Project Setup
-If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your MoSeq container is running. 
+If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your MoSeq container is running. The MoSeq2 package suite uses specific versions of Python packages so you will run into warnings when yourun certain cells. There is no further action needed when you see the warnings and you don't need to worry about them. When running the `Check MoSeq Versions` cell, the following warning can be ignored:
+![pandaswarning](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/warning1.png)
 
 ## Files and Directory Structure
 ### Currently Supported Depth File Extensions
@@ -44,6 +45,10 @@ To run the notebooks, in Terminal, navigate to the directory with the notebooks,
 During project setup, the notebook generates or restores variables from `progress.yaml` ([more information(https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#progressyaml-file)]) and `config.yaml` ([more information](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#configyaml-file)), and downloads the pre-trained flip classifier model file for extraction if the file doesn't exist yet.
 
 # Raw Data Extraction
+There is no further action needed when you see the following warnings:
+![sklearn1](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/warning2.png)
+![sklearn2](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/warning3.png)
+
 ## Interactive Arena Detection Tool
 **Running Interactive ROI Detection Tool is optional.** If the interactive ROI detection tool is not run, the default parameters in `config.yaml` file will be used in the extraction step. You can find the file structure after running this tool [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-running-interactive-roi-detection-tool).
 
@@ -134,7 +139,6 @@ If you want to re-extract or exclude the outlier sessions and you are not able t
 Fit PCA to your extracted data to determine the principal components (PCs) that explain the largest possible variance in your dataset.
 The PCs should look smooth and well-defined and should explain >90% of the variance in the dataset with 10 PCs.
 This is important because we want to distill most of the pose information present in our depth videos into a low-dimensional representation while also removing unwanted noise.
-Below we show a typical set of PCs MoSeq2 learns.
 
 ### PCA Parameters
 - `config_data['overwrite_pca']` is a boolean that specifies whether we overwrite the existing PCA results. `config_data['overwrite_pca'] = False` means no overwriting. 
@@ -156,6 +160,9 @@ Below we show a typical set of PCs MoSeq2 learns.
 
 Note: You may see warning messages that say: `distributed.worker - WARNING - Memory use is high but worker has no data to store to disk. Perhaps some other process is leaking memory? Process memory: X GB -- Worker memory limit: Y GB`. This message doesn't mean there is an error and you can ignore the warning message as long as the kernel is still running. If you experience kernel death in the PCA step, we recommend you run the PCA step in the CLI and you can find the instructions [here](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#pca).
 
+![pca warning](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/memleak.png)
+
+Below we show a typical set of PCs MoSeq2 learns.
 ![PCA Result Visualization](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/pcaviz.jpg)
 
 In this example, 25 PCs are concatenated and plotted together. Pixels colored white indicate large positive component weights, while black indicates large negative component weights.
