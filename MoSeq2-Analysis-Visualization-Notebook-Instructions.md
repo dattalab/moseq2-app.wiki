@@ -3,7 +3,7 @@
 MoSeq2 Analysis Visualization Notebook consists of interactive tools to analyze MoSeq model results.
 This notebook provides the following tools for analyzing behavior with MoSeq:
 - computing syllable statistics
-- interactive syllable labelling
+- interactive syllable labeling
 - interactive syllable statistics graphs
 - syllable transition analysis
 
@@ -36,7 +36,7 @@ At this stage, the base directory should contain the necessary files above, as s
     └── aggregate_results/
 
 ```
-To run the notebooks, in Terminal, navigate to the directory with the notebooks, run `jpyter notebook` to start the Jupyter server. You can read more about how to run code in Juypter Notebooks in [the official documentation](https://jupyter-notebook.readthedocs.io/en/stable/examples/Notebook/Running%20Code.html).
+To run the notebooks, in Terminal, navigate to the directory with the notebooks, run `jupyter notebook` to start the Jupyter server. You can read more about how to run code in Juypter Notebooks in [the official documentation](https://jupyter-notebook.readthedocs.io/en/stable/examples/Notebook/Running%20Code.html).
 
 **Note: this notebook uses `progress.yaml` to keep track of all the necessary paths.** Please ensure you run the `Load Progress` cell before running any analysis modules. If the PCA and modeling steps are done uing the Command Line Interface, set `init = True` and `overwrite = True` in `progress_paths = restore_progress_vars(progress_file=progress_filepath, init = False, overwrite = False)`.
 
@@ -85,9 +85,9 @@ This dataframe contains the following columns:
 | syllable index       | syllable index | NA |
 
 ## `mean_df`
-`mean_df` is a dataframe of the average syllable-scalar values for all the features included in `scalar_df` grouped by the resorted syllable labels, model groups, and uuids. This dataframe will be used to plot mean syllable statistics and perform hypothesis testing. The cell output in the notebook shows a preview of the top 5 rows in the dataframe, with `mean_df.head()`.
+`mean_df` is a dataframe of the average syllable-scalar values for all the features included in `scalar_df` grouped by the resorted syllable labels, model groups, and UUIDs. This dataframe will be used to plot mean syllable statistics and perform hypothesis testing. The cell output in the notebook shows a preview of the top 5 rows in the dataframe, with `mean_df.head()`.
 
-**Notes:** In `compute_behavioral_statistics` function, `count` parameter can be either `'usage'` or `'frames'`. `'usage'` indicates that the syllables are computed by run length encoding (RLE) and`'frames'` means syllables are counted by the number of frames.
+**Notes:** In `compute_behavioral_statistics` function, `count` parameter can be either `'usage'` or `'frames'`. `'usage'` indicates that the syllables are computed by run-length encoding (RLE) and`'frames'` means syllables are counted by the number of frames.
  For example, for `00000 11110 11111`, when `count = 'usage'`, syllable 0 will be 0.5 and syllable 1 will be 0.5 because RLE for the sequence would be `0101`. When `count = 'frames'`, syllable 0 will be 0.4 and syllable 1 will be 0.6. 
 
 ## Generate Behavioral Summary (Fingerprints)
@@ -100,9 +100,9 @@ If an `sklearn.preprocessing` object such as `MinMaxScaler()`, the data will be 
 ![fingerprint scaled minmax](https://github.com/dattalab/moseq2-app/blob/release/media/fingerprint_scaled_minmax.png)
 
 ## Linear Classifiers 
-MoSeq syllables and MoSeq kinematic scalar values can be used to train linear classifiers to predict experimental groups. The linear classifier uses data from the summary dataframe in the fingerprint plot. If `n_bins` is set to `None`, the number of bins for the scalars matches the number of syllables, so that the scalar linear classifier and the MoSeq syllable classifier have compatible feature lengths. The `classifier_fingerprint` outputs a dictionary that stores results from the linear classifier. 
+MoSeq syllables and MoSeq kinematic scalar values can be used to train linear classifiers to predict experimental groups. The linear classifier uses data from the summary dataframe in the fingerprint plot. If `n_bins` is set to `None`, the number of bins for the scalars matches the number of syllables, so that the scalar linear classifier and the MoSeq syllable classifier have compatible feature lengths. The `classifier_fingerprint` outputs a dictionary that stores the results from the linear classifier. 
 
-`y_true` and `y_pred` are the true labels and the predicted labels in the test data in cross-validation. `coefs` is the coefficients of the features in the linear classifier. `accuracy` keeps track of the prediction accuracy in test data. To better compare the results, we also train the classifier on shuffled data. `shuff_y_true` and `shuff_y_pred` are the true labels and the predicted labels in the test data in the shuffled data. `shuff_coefs` is the coefficients of the features in the linear classifier trained on shuffled data. `shuff_accuracy` keeps track of the prediction accuracy in test data for the shuffled data. You can use method of your choice to further analyze the data and compare it with the shuffled data.
+`y_true` and `y_pred` are the true labels and the predicted labels in the test data in cross-validation. `coefs` is the coefficients of the features in the linear classifier. `accuracy` keeps track of the prediction accuracy in test data. To better compare the results, we also train the classifier on shuffled data. `shuff_y_true` and `shuff_y_pred` are the true labels and the predicted labels in the test data in the shuffled data. `shuff_coefs` is the coefficients of the features in the linear classifier trained on shuffled data. `shuff_accuracy` keeps track of the prediction accuracy in test data for the shuffled data. You can use methods of your choice to further analyze the data and compare it with the shuffled data.
 
 The normalized confusion matrices and the model coefficients can be visualized as below. From the coefficient plot, you can see how the features contribute to the linear classifier.
 
@@ -131,7 +131,7 @@ Interactive Syllable Statistics Graphing is for plotting different syllable stat
     - If you select `Difference` from the `Sorting` dropdown menu, the syllables will be sorted by the value difference between two groups and additional menus will appear for statistical testing to test whether the differences between groups are significant.  
     - If you select `group` from `Grouping`, the mean of all the sessions within each group will be plotted in the graph.
     - If you select `SessionName` or `SubjectName`, you can select multiple sessions/subjects in the `Sessions` menu by holding down the [Ctrl]/[Command]/[Shift] key. you can click on the legend items to selectively hide the corresponding data points.
-    - If you have labelled the syllables, you can use specify the syllables you want to plot in the `Syllable to Display` field, such as "run", "walk" etc. The text input is not case-sensitive.
+    - If you have labeled the syllables, you can use specify the syllables you want to plot in the `Syllable to Display` field, such as "run", "walk" etc. The text input is not case-sensitive.
 - Select a threshold criterion from the "Threshold By" dropdown menu. Use the Thresholding Slider to include syllables with statistics within a specific value range.
 - Hover over the circle data points to display a pop-up window with additional syllable metadata.
 
