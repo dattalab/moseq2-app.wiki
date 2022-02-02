@@ -53,7 +53,7 @@ This dataframe contains the following columns:
 | column name          | description | unit |
 | -------------------- | ----------- | ---- |
 | angle                | mouse head original orientation | rad |
-| area_mm              | the area of the mouse | ${mm}^{2}$ |
+| area_mm              | the area of the mouse | mm^2 |
 | area_px              | the area of the mouse | pixel |
 | centroid_x_mm        | mouse centroid x coordinate | mm |
 | centroid_x_px        | mouse centroid x coordinate | pixel |
