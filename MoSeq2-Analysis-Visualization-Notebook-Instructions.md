@@ -14,7 +14,7 @@ If you are using Conda, and the environment name is `moseq2-app`, please run `co
 
 To run this notebook, you need the following files in your data directory:
 - `progress.yaml` (the `progress.yaml` file that contains all the required MoSeq paths)
-- `model.p` (trained ARHMM to compute statistics from)
+- `model.p` (trained AR-HMM to compute statistics from)
 - `moseq2-index.yaml` (the `moseq2-index.yaml` generated containing paths to extracted sessions that will be used to generate syllable crowd movies)
 - `config.yaml` (configuration file that contains configured parameters throughout the MoSeq pipeline)
 - `_pca/` (PCA-related data generated from the PCA section)

@@ -21,15 +21,15 @@ moseq2-viz --version
 ## Directory Structure
 **Note: if you are modeling more than one experimental group, you should first assign group labels in the `moseq2-index.yaml` file before creating any visualizations. You can find more information on using CLI to assign group labels [here](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#assign-groups-in-moseq2-indexyaml).**
 
-At this stage, you should have a folder for the PCA output, such as `_pca`, and a folder for trained ARHMM model(s), such as `model_dir`. To better organize the output, we recommend that you set your working directory to be `<base_dir>`. 
+At this stage, you should have a folder for the PCA output, such as `_pca`, and a folder for trained AR-HMM model(s), such as `model_dir`. To better organize the output, we recommend that you set your working directory to be `<base_dir>`. 
 
 ```
 .                       ** current working directory
 ├── moseq2-index.yaml  
 ├── aggregate_results/  ** the folder that contains aggregated extraction results
 ├── _pca/               ** the folder that contains pca and changepoint outputs
-├── model_dir/          ** the folder that contains trained ARHMM model(s)
-│   └── model.p   ** a trained ARHMM model
+├── model_dir/          ** the folder that contains trained AR-HMM model(s)
+│   └── model.p   ** a trained AR-HMM model
 ├── session_1/          ** the folder containing all of a single session's data
 ...
 └── session_n/

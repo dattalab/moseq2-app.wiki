@@ -8,7 +8,7 @@ There are three ways to run the MoSeq analysis pipeline, which are Jupyter noteb
   - [Project Setup](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#project-setup)
   - [Raw Data Extraction](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#raw-data-extraction)
   - [PCA](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#pca)
-  - [ARHMM Modeling](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#arhmm-modelling)
+  - [AR-HMM Modeling](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#ar-hmm-modelling)
 
 ### [MoSeq2 Analysis Visualization Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/MoSeq2-Analysis-Visualization-Notebook.ipynb)
 - [MoSeq2 Analysis Visualization Notebook Instructions](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions)
@@ -24,7 +24,7 @@ There are three ways to run the MoSeq analysis pipeline, which are Jupyter noteb
 - [Command Line Interface for Extraction and Modeling](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling)
   - [Raw Data Extraction](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#raw-data-extraction) 
   - [PCA](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#pca) 
-  - [ARHMM Modeling](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#arhmm-modeling)
+  - [AR-HMM Modeling](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#ar-hmm-modeling)
 - [Command Line Interface for Visualization](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization)
   - [Get Best Fit Model](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#get-best-fit-model)
   - [Further Extraction Diagnostics](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#further-extraction-diagnostics)

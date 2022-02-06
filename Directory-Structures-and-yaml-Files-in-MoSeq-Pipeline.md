@@ -229,8 +229,8 @@ After computing model-free changepoints, `changepoints.h5` and `changepoints_dis
     └── session_n/
 ```
 
-### After training the ARHMM model(s)
-Running train ARHMM step will generate a folder specified in the `base_model_path` if it doesn't already exist. Trained model(s) will be stored in the newly generated directory, specified in `base_model_path`.
+### After training the AR-HMM model(s)
+Running train AR-HMM step will generate a folder specified in the `base_model_path` if it doesn't already exist. Trained model(s) will be stored in the newly generated directory, specified in `base_model_path`.
 
 After training 1 model, `model.p`, the directory structure will be as shown below.
 ```

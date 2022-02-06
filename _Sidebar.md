@@ -17,7 +17,7 @@
 
     - [Raw data extraction](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#raw-data-extraction)
     - [Dimensionality reduction - PCA](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#pca)
-    - [Data modeling - AR-HMM](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#arhmm-modelling)
+    - [Data modeling - AR-HMM](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#ar-hmm-modelling)
 
 - **[[Analysis and visualization notebook|MoSeq2-Analysis-Visualization-Notebook-Instructions]]**
     - [Computing syllable statistics](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions#compute-syllable-statistics)

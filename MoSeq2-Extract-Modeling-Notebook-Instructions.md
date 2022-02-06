@@ -1,5 +1,5 @@
 # Overview
-MoSeq2 Extract Modeling Notebook has 3 parts, extraction, PCA, and ARHMM Modeling. These more detailed instructions are complementary to the instructions in the notebook. This notebook should be run linearly.
+MoSeq2 Extract Modeling Notebook has 3 parts, extraction, PCA, and AR-HMM Modeling. These more detailed instructions are complementary to the instructions in the notebook. This notebook should be run linearly.
 
 **Note: Please use Chrome to interact with the Jupyter notebooks.**
 
@@ -197,27 +197,27 @@ You can find the file structure after running Computer model-free changepoints [
 
 __Note: the default parameters are configured for C57 mouse data, and have not been tested for other strains and species.__
 
-# ARHMM Modelling
-## Fitting ARHMM Model
-Fitting the ARHMM typically requires adjusting the `kappa` hyperparameter to achieve a target syllable duration (higher values of `kappa` lead to longer syllable durations). The target duration can be determined using change-points analysis or set heuristically to 0.3-0.4 seconds based on prior literature. In the code below, set `kappa` to `'scan'` to run a family of models with different `kappa` values and use the "Get Best Model Fit" cell to pick a value automatically. We recommend fitting for 100-200 iterations to pick `kappa`. You can find more information on scanning kappa and best practices running models in the [analysis tips](https://github.com/dattalab/moseq2-app/wiki/Analysis-Tips).
+# AR-HMM Modelling
+## Fitting AR-HMM Model
+Fitting the AR-HMM typically requires adjusting the `kappa` hyperparameter to achieve a target syllable duration (higher values of `kappa` lead to longer syllable durations). The target duration can be determined using change-points analysis or set heuristically to 0.3-0.4 seconds based on prior literature. In the code below, set `kappa` to `'scan'` to run a family of models with different `kappa` values and use the "Get Best Model Fit" cell to pick a value automatically. We recommend fitting for 100-200 iterations to pick `kappa`. You can find more information on scanning kappa and best practices running models in the [analysis tips](https://github.com/dattalab/moseq2-app/wiki/Analysis-Tips).
 
-For final model fitting, set `kappa` to the chosen value and fit for ~1000 iterations. We recommend that you run ~100 models and use the "Get Best Model Fit" cell to pick the model that best fits the PC changepoints. You can configure the parameter for the modeling step by modifying the parameters in the Model Parameters block of code in the ARHMM Modeling section. We describe the parameters in detail below:
+For final model fitting, set `kappa` to the chosen value and fit for ~1000 iterations. We recommend that you run ~100 models and use the "Get Best Model Fit" cell to pick the model that best fits the PC changepoints. You can configure the parameter for the modeling step by modifying the parameters in the Model Parameters block of code in the AR-HMM Modeling section. We describe the parameters in detail below:
 
 ### Basic Model Paramters
 - `config_data['checkpoint_freq']` sets the model saving freqency (in interations). `config_data['checkpoint_freq'] = -1` means no model checkpoints are saved; if `config_data['checkpoint_freq']` is set to a positive integer, such as `config_data['checkpoint_freq'] = 50` means a model checkpoint is saved every 50 iterations and a checkpoints folder containing checkpointed models will be created.
 
 - `config_data['use_checkpoint']` is a boolean that specifies whether the program resumes training from the latest saved checkpoint. `config_data['use_checkpoint'] = False` means the training doesn't resume from saved checkpoints.
 
-- `config_data['npcs']` is the number of PCs being used to represent the pose dynamics and they are the observations to train the ARHMM. In our lab, we tend to set `config_data['npcs'] = 10` to include the top 10 PCs. The number of PCs included should explain variance >= ~90%.
-- `config_data['max_states']` number of maximum states (syllables) the ARHMM can end up with. In our lab, we tend to set `config_data['max_states'] = 100`.
+- `config_data['npcs']` is the number of PCs being used to represent the pose dynamics and they are the observations to train the AR-HMM. In our lab, we tend to set `config_data['npcs'] = 10` to include the top 10 PCs. The number of PCs included should explain variance >= ~90%.
+- `config_data['max_states']` number of maximum states (syllables) the AR-HMM can end up with. In our lab, we tend to set `config_data['max_states'] = 100`.
 
-- `config_data['robust']` is a boolean that specifies whether the noise in the ARHMM is sampled from a t-distribution. `config_data['robust'] = True` means the modeling step uses robust-ARHMM with a t-distribution. Robust ARHMM can tolerate more noise and the model yields fewer syllables. `config_data['robust'] = False` means the modeling step uses non-robust ARHMM with a z-distribution and the model yields more syllables than robust ARHMM. In our lab, we tend to set `config_data['robust'] = True` in exploratory analysis because few syllables are useful to gauge the general behavioral patterns.
+- `config_data['robust']` is a boolean that specifies whether the noise in the AR-HMM is sampled from a t-distribution. `config_data['robust'] = True` means the modeling step uses robust-AR-HMM with a t-distribution. Robust AR-HMM can tolerate more noise and the model yields fewer syllables. `config_data['robust'] = False` means the modeling step uses non-robust AR-HMM with a z-distribution and the model yields more syllables than robust AR-HMM. In our lab, we tend to set `config_data['robust'] = True` in exploratory analysis because few syllables are useful to gauge the general behavioral patterns.
 
 - `config_data['separate_trans']` a boolean that specifies whether the groups are modeled with separate transition matrices. `config_data['separate_trans'] = False` means all groups share one transition matrix for the hidden states (syllables) and `config_data['separate_trans'] = True` means each group has its own transition matrix for the hidden states. Since setting `config_data['separate_trans'] = True` would decrease the amount of data that goes into producing each transition matrix so we recommend only using it when the the data size is large. In our lab, we tend to set `config_data['separate_trans'] = False` because the model parameters are more accurate when there are more data.
 
 - `config_data['num_iter']` sets the number of the iterations to train the model (the number of iterations of Gibbs sampling). `config_data['num_iter'] = 100` means the model parameters are updated through 100 iterations of Gibbs sampling. A higher number of iterations yields more accurate models but it may increase the computation cost. In our lab, we tend to set `config_data['num_iter'] = 100` in the exploratory step and `config_data['num_iter'] = 1000` when we are satisfied with the model parameters and move on to in-depth behavioral analysis.
 
-- `config_data['kappa']` specifies the kappa setting in ARHMM. Kappa setting affects the length (duration) probability distribution prior for the learned states (syllables). Higher `kappa` value results in longer average syllable durations. If `config_data['kappa'] = None`, the kappa will be automatically set to equal the number of total frames. If `config_data['kappa'] = 'scan'`, models with different kappa values are trained and you can use [Find best model fit](#finding-best-model-fit). You can find more information about kappa scan in the documentation [here](https://github.com/dattalab/moseq2-app/wiki/Analysis-Tips#recommended-practice-for-modeling).
+- `config_data['kappa']` specifies the kappa setting in AR-HMM. Kappa setting affects the length (duration) probability distribution prior for the learned states (syllables). Higher `kappa` value results in longer average syllable durations. If `config_data['kappa'] = None`, the kappa will be automatically set to equal the number of total frames. If `config_data['kappa'] = 'scan'`, models with different kappa values are trained and you can use [Find best model fit](#finding-best-model-fit). You can find more information about kappa scan in the documentation [here](https://github.com/dattalab/moseq2-app/wiki/Analysis-Tips#recommended-practice-for-modeling).
 
 - `config_data['select_groups']` is a boolean that specifies whether specific groups are modeled. `config_data['select_groups'] - False` means all data as is in moseq2-index.yaml are modeled.
 
@@ -259,7 +259,8 @@ alpha and gamma control the rate of dispersion for data in the Hierarchical Diri
 
 __Note: if loading a model checkpoint, ensure the modeling parameters (especially the selected groups) are identical to that of the checkpoint. Otherwise, the model will fail.__
 
-You can find the file structure after fitting ARHMM model [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-training-the-arhmm-model).
+You can find the file structure after fitting the AR-HMM model [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-training-the-ar-hmm-model).
+
 ## Finding Best Model Fit
 Get best model fit is used to determine whether the trained model has captured median syllable durations that match the principal components' changepoints. If there are more than one trained model in `progress_paths['base_model_path']`, the feature returns the best model that matches the principal components' changepoints from a list of models.
 

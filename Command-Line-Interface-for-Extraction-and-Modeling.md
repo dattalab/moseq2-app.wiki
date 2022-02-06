@@ -225,7 +225,7 @@ moseq2-pca train-pca -i aggregate_results/ -o _pca/ --cluster-type slurm -q shor
 ***
 
 ## Computing Principal Component Scores
-Applying the computed PCs onto the extracted data to output dimensionality reduced data points that will be used to train the ARHMM in the following pipeline step.
+Applying the computed PCs onto the extracted data to output dimensionality reduced data points that will be used to train the AR-HMM in the following pipeline step.
 Run the following command to apply the PC coefficients and compute the principal component scores.
 
 Upon completion, a `pca_scores.h5` file will be created in the same directory as the files generated from `train-pca`, for example `_pca`.
@@ -238,7 +238,7 @@ moseq2-pca apply-pca -i aggregate_results/ -o _pca/ --config-file config.yaml
 You can find the file structure afte the PCA steps [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-running-pca-steps).
 
 ## Compute Model-free Syllable Changepoints
-Computing the distribution of block durations of the behaviors as captured by the PC Scores. The Model-Free Changepoints is used to compare with your ARHMM model fits.
+Computing the distribution of block durations of the behaviors as captured by the PC Scores. The Model-Free Changepoints is used to compare with your AR-HMM model fits.
 
 Computing the Model-Free Changepoints of your dataset requires both the `pca.h5` and `pca_scores.h5`. Run the following command to compute the Model-Free Changepoints captured by your Principal Components.
  
@@ -254,11 +254,11 @@ The changepoint distribution is typically a left-skewed distribution that has a 
  
 <img src="https://github.com/dattalab/moseq2-pca/blob/dev/media/CP_Ex.png" width=450 height=450>
 
-# ARHMM Modeling
+# AR-HMM Modeling
 
-## Train ARHMM
-MoSeq uses ARHMM on PC scores from the previous step to generate syllables.
-You can fit different variations of ARHMMs to your input data using `moseq2-model` and you can access information about the CLI flags associated with the command by running `moseq2-model learn-model --help`.
+## Train AR-HMM
+MoSeq uses AR-HMM on PC scores from the previous step to generate syllables.
+You can fit different variations of AR-HMMs to your input data using `moseq2-model` and you can access information about the CLI flags associated with the command by running `moseq2-model learn-model --help`.
 
 Below are examples of how to use each of the listed parameters above to train the different model types. The command specifies the input being `_pca/pca_scores.h5` and the output model is `model_dir/my_model.p`. `--num-iter` specifies the number of times to resample the model, and the default number is 100. 100 iterations are good enough to explore the model parameters but we recommend setting `--num-iter` to 1000 to get a more accurate model once decided on a set of parameters.
 ***
@@ -273,26 +273,26 @@ Single transition means all groups will have one transition matrix and separate 
 **Note:** To attain accurate results, we recommend training at least 100 models, each with at least 1000 iterations by setting `--num-iter 1000`. After all the models are trained, you can use `moseq2-viz get-best-model` to find the best model that matches the PC changepoints.
 ***
 
-1. Non-Robust (z-distributed) Single Transition Graph ARHMM
+1. Non-Robust (z-distributed) Single Transition Graph AR-HMM
 The noise in autoregressive is Gaussian and all groups are modeled with one single transition matrix.
 ```bash
 # assuming you are in the same directory as _pca
 moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p --index ./moseq2-index.yaml
 ```
 
-2. Non-Robust (z-distributed) Separate Group Transition Graph ARHMM
+2. Non-Robust (z-distributed) Separate Group Transition Graph AR-HMM
 ```bash
 # assuming you are in the same directory as _pca
 moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p --index ./moseq2-index.yaml --separate-trans
 ```
 
-3. Robust (t-distributed) Single Transition Graph ARHMM
+3. Robust (t-distributed) Single Transition Graph AR-HMM
 ```bash
 # assuming you are in the same directory as _pca
 moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p --index ./moseq2-index.yaml --robust
 ```
 
-4. Robust (t-distributed) Separate Group Transition Graph ARHMM
+4. Robust (t-distributed) Separate Group Transition Graph AR-HMM
 ```bash
 # assuming you are in the same directory as _pca
 moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p --index ./moseq2-index.yaml --robust --separate-trans
@@ -300,7 +300,7 @@ moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p --index ./moseq
 
 The most important free parameter is `kappa`, which corresponds to the model's prior probability distribution for outputted syllable durations. By default, kappa is set to the total number of frames in the dataset**. Increasing the value of kappa will increase the outputted syllable durations by the model, and vice versa. To find the best kappa value that matches the PC score changepoints, you can use `moseq2-model kappa-scan` to run models with a series of kappa values. You can find more information about the CLI options by running `moseq2-model kappa-scan --help`.
 
-You can find the file structure after fitting ARHMM model [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-training-the-arhmm-model).
+You can find the file structure after fitting AR-HMM model [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-training-the-ar-hmm-model).
 
 ***
 **`kappa-scan` Using Slurm**
