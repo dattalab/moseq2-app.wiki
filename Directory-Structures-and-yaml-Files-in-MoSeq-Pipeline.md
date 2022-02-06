@@ -10,7 +10,28 @@ The currently accepted depth data extensions are:
 - `.avi` (compressed depth files from the `moseq2-extract` CLI)
 - `.mkv` (generated from Microsoft's recording software for the Azure Kinect)
 
-When you record the data with Kinect2, the uncompressed acquisition results should contain 3 files, depth.dat, depth_ts.txt and metadata.json. The depth.dat file is 3D depth vdieo stored in raw byte form and the data type is little endian unsigned 16-bit integer. The depth_ts.txt records the timestamps of the recording. The file has 2 columns and they are separated by single whitespace. The first column is camera timestampsin ms, and the second column is synchronization device (NIDAQ) timestamps. MoSeq analysis pipeline only read in the first column. metadata.json contains the information of the recording, which are input at the beginning of the recording.
+The `kinect2nidaq` acquisition software produces 3-5 files after a recording:
+- depth.dat
+- depth_ts.txt
+- metadata.json
+- (optionally, depending on if the Nidaq data stream box is checked) nidaq.dat
+- (optionally, depending on if the RGB stream box is checked) RGB.mp4
+
+#### Contents of the depth.dat file
+The depth.dat file is a 3D depth video stored in raw byte form. Each pixel of each movie frame is a little endian unsigned 16-bit integer (uint16) representing distance from the camera, in millimeters.
+
+#### Contents of the depth_ts.txt file
+The depth_ts.txt file records the timestamps of each video frame in plain text format. The file has 2 columns separated by single whitespace.
+The first column contains the hardware timestamps of the camera in ms while the second column contains timestamps from the NIDAQ, if you enabled data capture from it.
+Otherwise, the second column will be populated with zeros. The MoSeq analysis pipeline only uses the first column.
+
+#### Contents of the metadata.json file
+The metadata.json file contains the following information in JSON format:
+- mouse name
+- session name
+- time of the recording
+- NIDAQ-specific parameters (not imporant for typical behavioral recordings)
+- video-specific parameters (i.e., resolution, data type)
 
 **We recommend recording more than 10 hours of depth video (~1 million frames at 30 frames per second) to ensure quality MoSeq models**
 
