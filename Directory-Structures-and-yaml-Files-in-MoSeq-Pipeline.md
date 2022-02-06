@@ -307,8 +307,8 @@ Every Below we show the content in the progress.yaml file and what each field is
 | scores_filename   | the file name contain PCA scores                                                            |
 | scores_path       | the path to the PCA scores                                                                  |
 | changepoints_path | the file name or path to the file containing model-free changepoints                        |
-| main_model_path   | the folder where all your models are saved                                                  |
-| model_path        | the path to the one model you have selected for analysis, and used in the analysis pipeline |
+| base_model_path   | the folder where all your models are saved                                                  |
+| model_session_path| the path to the one model you have selected for analysis, and used in the analysis pipeline |
 | crowd_dir         | the path to the folder that saves all the generated crowd movies                            |
 | plot_path         | the path to the folder that saves the generated figures and plots                           |
 | session_config    | the path to the session_config.yaml                                                         |
