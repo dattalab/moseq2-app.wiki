@@ -5,7 +5,8 @@ Learn more about the differences between a Docker images and containers [here](h
 If you run into any problems, refer to the [troubleshooting](Installation-Troubleshooting) section to see if we have a solution.
 
 <!-- Describe the requirements to go through this wiki page -->
-To follow this installation guide, you must:
+### Docker installation prerequisites
+Before following this installation guide, you must complete the following prerequisites:
 1. create an account with [Docker Hub](https://hub.docker.com/signup)
 2. Email your Docker Hub email address and username to <dattalab@hms.harvard.edu>
 3. Wait for us to add you to our private Docker repository and email you back
@@ -14,38 +15,50 @@ In order to get access to the MoSeq2 Docker image.
 If you would like to try out MoSeq2 but don't have any data, download one of our multiple datasets using [[the file download guide|Download Test Data]] before installing Docker and MoSeq2.
 
 At the end of this tutorial, you should have created a MoSeq2 Docker container to run the MoSeq2 package suite.
-## Step 1: Install and Launch Docker Desktop
-Docker Desktop provides a graphical user interface (GUI) and more to interact with Docker images and containers. Launch Docker Desktop and go to the next step if it is already installed.
 
-If you don't already have Docker Desktop installed on your machine, follow the [official documentation](https://docs.docker.com/desktop/windows/install/) to install Docker Desktop with WSL2 backend. Reboot the computer as instructed.
+## Step 0: Set up Windows subsystem for linux (WSL2)
+
+**IMPORTANT: make sure your computer is backed up before starting the MoSeq installation process!**
+
+Follow [this guide](https://docs.microsoft.com/en-us/windows/wsl/install) from Microsoft to install WSL.
+Importantly, you will need to upgrade WSL from WSL1 to 2 (see [link](https://docs.microsoft.com/en-us/windows/wsl/install#upgrade-version-from-wsl-1-to-wsl-2)).
+In order to get WSL installed correctly, you may need to enable some virtualization features.
+First, you need ensure virtualization is enabled in the BIOS.
+Opening the BIOS is dependent on the computer you have. Search online to find instructions for your computer model.
+Then, you need to enable virtualization in Windows. See these references for more information:
+- [Docker's troubleshooting guide](https://docs.docker.com/desktop/windows/troubleshoot/#virtualization)
+- [From Microsoft's site](https://docs.microsoft.com/en-us/virtualization/hyper-v-on-windows/quick-start/enable-hyper-v)
+
+## Step 1: Install and Launch Docker Desktop
+Docker Desktop provides a graphical user interface (GUI) and more to interact with Docker images and containers.
+Follow the [official documentation](https://docs.docker.com/desktop/windows/install/) to install Docker Desktop with WSL2 backend. Reboot the computer as instructed.
 
 After installing, launch Docker Desktop. It takes a while for it to finish launching - wait for the bottom left area of the GUI to turn green, as shown in the image below.
 ![Docker Dashboard](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_dockerimg1.jpg)
 
 ## Step 2: Sign in to Docker Desktop
-The MoSeq2 Docker image is in a private repository so you will need to sign in to Docker Desktop to pull the image. Email <dattalab@hms.harvard.edu> to get access to the MoSeq image and sign in to Docker Desktop if you haven't already done so.
+The MoSeq2 Docker image is in a private repository so you will need to sign in to Docker Desktop to pull the image.
+Make sure you follow the [[Docker installation prerequisites]] to get access to the MoSeq image. Then, sign in to Docker Desktop.
 
 Sign in to Docker Desktop as shown in the image below.
 ![docker sign in](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_docker_signin.jpg)
 
 ## Step 3: Configure Docker Resource
-<!---TODO: figure out minimum resource setting-->
-Extraction and modeling steps in the MoSeq analysis pipeline can be resource-intensive.
-We recommend you configure the resources available to the container to maximize performance.
+Extraction and modeling steps in the MoSeq analysis pipeline can be resource intensive.
+We recommend you configure the resources available to WSL2 to maximize performance.
 It is possible to go to the next step if you don't want to configure resources, but we highly recommend it.
 
-Click on the setting button and then click on the "Resources" tab to configure Docker resources to achieve good MoSeq Performance.
-![Docker Setting](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_dockersetting.jpg)
-If you have the available resources, we recommend the following setting:
-CPU: 1
-Memory: 20GB
+To configure resources, you must create a `.wslconfig` file in your [user profile directory](https://docs.microsoft.com/en-us/windows/wsl/wsl-config#wslconfig).
+Add the `memory` and `processors` sections to this file, specifying how much memory and how many CPU processors you want.
+See the example in the [official Microsoft documentation](https://docs.microsoft.com/en-us/windows/wsl/wsl-config#example-wslconfig-file).
+A more minimal example is below:
+```bash
+[wsl2] # this line is necessary to tell WSL2 where to look for configuration settings
+memory=4GB
+processors=4
+```
 
-![Docker Resource](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_dockerresource.jpg)
-
-Check out to [official Microsoft documention](https://docs.microsoft.com/en-us/windows/wsl/wsl-config#example-wslconfig-file) for an example`.wslconfig` file.
-
-However, if you don't have the available resources, use the maximum amount of RAM and CPU cores available to you.
-Changing the disk image size is unnecessary as the MoSeq2 docker image is a fixed size and doesn't need extra disk space.
+We recommend at least 4GB of memory and 1 processor, but more is always better.
 
 ## Step 4: Set up your base directory/data folder
 The base directory/data folder is a folder on your local computer that should contain the depth data you want to analyze for a given experiment and the analysis results are stored in this folder.

@@ -291,29 +291,31 @@ After running syllable labeller tool, syllable crowd movies based on the model o
 
 ## Yaml files in the MoSeq Pipeline
 
-###  The `progress.yaml` file
+Generally these files store metadata, configuration parameters, or file paths.
+
+### progress.yaml
 
 This notebook generates a `progress.yaml` file that stores the file paths to data generated from this notebook including extraction data files, PC scores from the extractions, and model results.
 This file is project-specific. Each time you start a new project with MoSeq, a new `progress.yaml` file is generated. 
 Every Below we show the content in the progress.yaml file and what each field is for.
 
-| name              | description                                                                                 |
-|-------------------|---------------------------------------------------------------------------------------------|
-| base_dir          | the path to the data directory with all depth recordings                                    |
-| config_file       | the path to the config.yaml file                                                            |
-| index_file        | the path to the moseq2-index.yaml file                                                      |
-| train_data_dir    | the path to the aggregate_results folder                                                    |
-| pca_dirname       | the path to the folder containing PCA results                                               |
-| scores_filename   | the file name contain PCA scores                                                            |
-| scores_path       | the path to the PCA scores                                                                  |
-| changepoints_path | the file name or path to the file containing model-free changepoints                        |
-| base_model_path   | the folder where all your models are saved                                                  |
-| model_session_path| the path to the one model you have selected for analysis, and used in the analysis pipeline |
-| crowd_dir         | the path to the folder that saves all the generated crowd movies                            |
-| plot_path         | the path to the folder that saves the generated figures and plots                           |
-| session_config    | the path to the session_config.yaml                                                         |
-| syll_info         | the path to the syll_info.yaml                                                              |
-| df_info_path      | the path to the syllable dataframe in parquet format                                        |
+| name              | description                                                                             |
+|-------------------|-----------------------------------------------------------------------------------------|
+| base_dir          | path to the data directory with all depth recordings                                    |
+| config_file       | path to the config.yaml file                                                            |
+| index_file        | path to the moseq2-index.yaml file                                                      |
+| train_data_dir    | path to the aggregate_results folder                                                    |
+| pca_dirname       | path to the folder containing PCA results                                               |
+| scores_filename   | file name containing PCA scores                                                         |
+| scores_path       | path to the PCA scores                                                                  |
+| changepoints_path | file name or path to the file containing model-free changepoints                        |
+| base_model_path   | folder where all models are saved                                                       |
+| model_session_path| path to the one model you have selected for analysis, and used in the analysis pipeline |
+| crowd_dir         | path to the folder that saves crowd movies. This folder should be a subdirectory of the model_path |
+| plot_path         | folder where most plots are saved, excluding the plots generated during the PCA step    |
+| session_config    | path to the session_config.yaml file (see below for description)                        |
+| syll_info         | path to the syll_info.yaml file (see below for description)                             |
+| df_info_path      | path to syllable statistics dataframe. Contains the same information as the [mean_df](Expected-Outputs-and-Interetation.md) but is saved in a different location and format.                                        |
 
 If your notebook kernel is shut down, you can load the progress file to 'restore' your progress. The progress file may **not** correctly track MoSeq pipeline operations that were executed outside this notebook (for example, if you were to run PCA using the command line interface). If necessary, you can manually modify the paths in the progress file or the corresponding `progress_paths` dictionary to access the output of these external operations.
 
@@ -327,19 +329,21 @@ If you run the MoSeq2 Extract Modeling Notebook to initialize or restore a `prog
 - The remainder of the progress bars are derived from reading the paths in the `progress_paths` dictionary, and the bars will fill up if the included paths are found.
 
 
-###  `config.yaml` File
+### config.yaml
 The notebook generates a `config.yaml` that holds all configurable parameters for all steps in the MoSeq pipeline, such as extraction parameters and PCA parameters.
 The file is initialized with default values we found to work best for the common C57BL/6J mouse strain.
 
 Parameters will be added to this file as you progress through the notebook. The config file can be used to run an identical pipeline in future analyses. 
 
-###  `session-config.yaml` File
-The notebook generates a `session-config.yaml` that holds all configurable extraction parameters for each session. During initialization, the depth of the bucket in each session gets detected and the values are stored in `session-config.yaml`. If you use the Interactive ROI Detection Tool to configure parameters for specific sessions, the new parameters are stored in`session-config.yaml`. 
+### session-config.yaml
+The notebook generates a `session-config.yaml` that holds all configurable extraction parameters for each session.
+During initialization, the depth of the bucket in each session gets detected and the values are stored in `session-config.yaml`.
+If you use the Interactive ROI Detection Tool to configure parameters for specific sessions, the new parameters are stored in`session-config.yaml`. 
 
-### `moseq2-index.yaml` File
+### moseq2-index.yaml
 During the aggregating results step, the `proc/` subfolders generated by extraction are copied to a single `aggregate_results/` folder. The notebook generates a `moseq2-index.yaml` from the metadata for all extracted sessions. The `aggregate_results/` folder contains all the data you need to run the rest of the pipeline. The PCA and modeling step will use data in this folder.
 
 **Important Note: The index file contains UUIDs to map each session to a specific extraction. If you want to re-extract session(s), delete the existing `moseq2-index.yaml` file and re-aggregate the extracted results to keep the `moseq2-index.yaml` updated.** Not doing so may cause `KeyError`s in the PCA and modeling steps.
 
-### `syll_info.yaml` File
+### syll_info.yaml
 The syllable labeler widget in the MoSeq2 Analysis Visualization Notebook generates a `syll_info.yaml` that saves the syllable names and descriptions.

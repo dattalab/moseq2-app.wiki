@@ -50,39 +50,39 @@ This dataframe can be used to plot the scalar feature values for any session ove
 **Notes:** The units for `area_mm`,`area_px` are square mm and square px respectively. For `velocity_2d_mm`, `velocity_2d_px`, `velocity_3d_mm` and `velocity_3d_px`, the values represent the difference between consecutive frames. Therefore, to attain velocity, the values in the dataframe need to multiply by the frame rate (eg. 30fps). 
 
 This dataframe contains the following columns:
-| column name          | description | unit |
-| -------------------- | ----------- | ---- |
-| angle                | mouse head original orientation | rad |
-| area_mm              | the area of the mouse | mm^2 |
-| area_px              | the area of the mouse | pixel |
-| centroid_x_mm        | mouse centroid x coordinate | mm |
-| centroid_x_px        | mouse centroid x coordinate | pixel |
-| centroid_y_mm        | mouse centroid y coordinate | mm |
-| centroid_y_px        | mouse centroid y coordinate| pixel |
-| height_ave_mm        | average height across the whole mouse | mm |
-| length_mm            | mouse length | mm |
-| length_px            | mouse length | pixel |
-| velocity_2d_mm       | mouse 2D velocity | mm/frame |
-| velocity_2d_px       | mouse 2D velocity | pixel/frame |
-| velocity_3d_mm       | mouse 3D velocity | mm/frame |
-| velocity_3d_px       | mouse 3D velocity | pixel/frame |
-| velocity_theta       | mouse angular velocity | rad/frame |
-| width_mm             | mouse width | mm|
-| width_px             | mouse width | pixel |
-| dist_to_center_px    | distance between mouse center and arena center | pixel |
-| group                | the assigned experimental group | NA |
-| uuid                 | session uuid | NA |
-| h5_path              | extraction h5 file path | NA |
-| timestamps           | frame timestamp | ms |
-| frame index          | index of the frame in the recording | NA |
-| SessionName          | name of the session in metadata| NA |
-| SubjectName          | name of the subject in metadata | NA |
-| StartTime            | session recording start time | NA |
-| labels (original)    | unsorted syallable label | NA |
-| labels (usage sort)  | syllable label sorted by usage | NA |
-| labels (frames sort) | syllable label sorted by frames | NA |
-| onset                | boolean for whether this frame is the start of the syllable (syllable onset) | NA |
-| syllable index       | syllable index | NA |
+| column name          | description                                                                  | unit        |
+|----------------------|------------------------------------------------------------------------------|-------------|
+| angle                | mouse head original orientation                                              | rad         |
+| area_mm              | the area of the mouse                                                        | mm^2        |
+| area_px              | the area of the mouse                                                        | pixel       |
+| centroid_x_mm        | mouse centroid x coordinate                                                  | mm          |
+| centroid_x_px        | mouse centroid x coordinate                                                  | pixel       |
+| centroid_y_mm        | mouse centroid y coordinate                                                  | mm          |
+| centroid_y_px        | mouse centroid y coordinate                                                  | pixel       |
+| height_ave_mm        | average height across the whole mouse                                        | mm          |
+| length_mm            | mouse length                                                                 | mm          |
+| length_px            | mouse length                                                                 | pixel       |
+| velocity_2d_mm       | mouse 2D velocity                                                            | mm/frame    |
+| velocity_2d_px       | mouse 2D velocity                                                            | pixel/frame |
+| velocity_3d_mm       | mouse 3D velocity                                                            | mm/frame    |
+| velocity_3d_px       | mouse 3D velocity                                                            | pixel/frame |
+| velocity_theta       | mouse angular velocity                                                       | rad/frame   |
+| width_mm             | mouse width                                                                  | mm          |
+| width_px             | mouse width                                                                  | pixel       |
+| dist_to_center_px    | distance between mouse center and arena center                               | pixel       |
+| group                | the assigned experimental group                                              | NA          |
+| uuid                 | session uuid                                                                 | NA          |
+| h5_path              | extraction h5 file path                                                      | NA          |
+| timestamps           | frame timestamp                                                              | ms          |
+| frame index          | index of the frame in the recording                                          | NA          |
+| SessionName          | name of the session in metadata                                              | NA          |
+| SubjectName          | name of the subject in metadata                                              | NA          |
+| StartTime            | session recording start time                                                 | NA          |
+| labels (original)    | unsorted syallable label                                                     | NA          |
+| labels (usage sort)  | syllable label sorted by usage                                               | NA          |
+| labels (frames sort) | syllable label sorted by frames                                              | NA          |
+| onset                | boolean for whether this frame is the start of the syllable (syllable onset) | NA          |
+| syllable index       | syllable index                                                               | NA          |
 
 ## `mean_df`
 `mean_df` is a dataframe of the average syllable-scalar values for all the features included in `scalar_df` grouped by the resorted syllable labels, model groups, and UUIDs. This dataframe will be used to plot mean syllable statistics and perform hypothesis testing. The cell output in the notebook shows a preview of the top 5 rows in the dataframe, with `mean_df.head()`.
