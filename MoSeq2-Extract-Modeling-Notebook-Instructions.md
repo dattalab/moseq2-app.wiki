@@ -267,6 +267,11 @@ The command supports comparison concerning two objectives: `duration` and `jsd`.
 
 If there are multiple models in the inputted folder, then the outputted figure will plot multiple **dashed** distribution curves representing distributions of unselected models and 2 __solid__ distribution curves that show the "Best"/chosen model and the principal compoments' changepoint durations.
 
-![extractionimage](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/best_model_fit.jpg)
+![best model fit](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/best_model_fit.jpg)
 
-You can use [MoSeq2 Analysis Visualization Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/MoSeq2-Extract-Modeling-Notebook.ipynb) to analyze and visualize the results from MoSeq model(s), and you can find instructions for the notebook [here](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions).
+## Continue to the analysis notebook
+
+Congrats, you've just completed the extraction and modeling steps of the MoSeq pipeline!
+
+Once you have extracted and modeled your data, move on to the [MoSeq2 Analysis Visualization Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/MoSeq2-Extract-Modeling-Notebook.ipynb)
+and read instructuions on the [wiki](MoSeq2-Analysis-Visualization-Notebook-Instructions.md) to analyze and interpret your results.
