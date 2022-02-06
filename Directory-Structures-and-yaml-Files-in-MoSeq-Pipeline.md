@@ -48,9 +48,11 @@ At the begining of the MoSeq pipeline, the base directory should contain **separ
     └── └── session_n.mkv
 ``` -->
 
-### After generate `progress.yaml`, `config.yaml`, and downloading the `Flip Classifier File`
+### After generating `progress.yaml`, `config.yaml`, and downloading the `Flip Classifier File`
 
-Running the MoSeq2 Extract Modeling Notebook on your data the first time, the Notebook will generate necessary yaml files in the analysis pipeline. You can find more information in the [yaml Files in MoSeq Pipeline section](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#yaml-files-in-moseq-pipeline). After running the generate `progress.yaml` cell,  a `progress.yaml` file will be added to the base directory if the file doesn't already exist.
+Running the MoSeq2 Extract Modeling Notebook on your data the first time, the Notebook will generate necessary yaml files in the analysis pipeline.
+You can find more information in the section describing [yaml files in MoSeq pipeline](#yaml-files-in-moseq-pipeline).
+After running the generate `progress.yaml` cell, a `progress.yaml` file will be added to the base directory if the file doesn't already exist.
 
 MoSeq uses a `config.yaml file` to hold all the configurable parameters in the pipeline. After running the generate `config.yaml` cell, a `config.yaml` file will be added to the base directory.
 
@@ -60,9 +62,9 @@ After running generating `progress.yaml`, `config.yaml`, and downloading the `Fl
 ```
 .                   ** current working directory
 └── <base_dir>/
-    ├── config.yaml
-    ├── progress.yaml
-    ├── flip_classifier_k2_c57_10to13weeks.pkl
+    ├── config.yaml  ** - NEW FILE -
+    ├── progress.yaml  ** - NEW FILE -
+    ├── flip_classifier_k2_c57_10to13weeks.pkl  ** - NEW FILE -
     ├── session_1/ 
     ├   ├── depth.dat        
     ├   ├── depth_ts.txt     
@@ -81,7 +83,7 @@ After running generating `progress.yaml`, `config.yaml`, and downloading the `Fl
 .                   ** current working directory
 └── <base_dir>/
     ├── config.yaml
-    ├── session_config.yaml
+    ├── session_config.yaml  ** - NEW FILE -
     ├── progress.yaml
     ├── flip_classifier_k2_c57_10to13weeks.pkl
     ├── session_1/ 
@@ -108,7 +110,7 @@ A folder called `proc` that contains all the extraction results is generated wit
     ├── flip_classifier_k2_c57_10to13weeks.pkl
     ├── session_1/
     ├   ...
-    ├   └── proc/
+    ├   └── proc/  ** - NEW FOLDER -
     ├   ├   ├── roi.tiff          ** the detected arena
     ├   ├   ├── first_frame.tiff  ** the first frame of the recording
     ├   ├   ├── bground.tiff      ** the background of the recording
@@ -117,7 +119,7 @@ A folder called `proc` that contains all the extraction results is generated wit
     ├   └   └── results_00.mp4    ** extracted video
     └── session_n/
     ├   ...
-    ├   └── proc/
+    ├   └── proc/  ** - NEW FOLDER -
     ├   ├   ├── roi.tiff
     ├   ├   ...
     ├   ├   ├── results_00.yaml
@@ -133,7 +135,7 @@ After running aggregate results cell, a folder called `aggregate_results` will b
 ```
 .                   ** current working directory
 └── <base_dir>/.
-    ├── aggregate_results/ **
+    ├── aggregate_results/ ** - NEW FOLDER -
     ├   ├── session_1_results_00.h5   ** session 1 compressed extraction + metadata 
     ├   ├── session_1_results_00.yaml ** session 1 extraction parameters
     ├   ├── session_1_results_00.mp4  ** session 1 extracted video
@@ -142,7 +144,7 @@ After running aggregate results cell, a folder called `aggregate_results` will b
     ├   ├── session_n_results_00.yaml ** session n extraction parameters
     ├   └── session_n_results_00.mp4  ** session n extracted video
     ├── config.yaml
-    ├── moseq2-index.yaml ** # index file
+    ├── moseq2-index.yaml ** - NEW FILE -
     ├── session_1/
     ...
     └── session_n/
@@ -152,11 +154,11 @@ After running the train PCA step, a new folder called `_pca` will be generated a
 ```
 .                   ** current working directory
 └── <base_dir>/.
-    ├── _pca/
-    ├   ├── pca.h5      ** pca model compressed file
-    ├   ├── pca.yaml    ** pca model YAML metadata file
-    ├   ├── pca_components.png
-    ├   └── pca_scree.png
+    ├── _pca/  ** - NEW FOLDER -
+    ├   ├── pca.h5      ** - NEW FILE - pca model compressed file
+    ├   ├── pca.yaml    ** - NEW FILE - pca model YAML metadata file
+    ├   ├── pca_components.png  ** - NEW FILE -
+    ├   └── pca_scree.png  ** - NEW FILE -
     ├── aggregate_results/
     ├── config.yaml
     ├── moseq2-index.yaml
@@ -173,11 +175,11 @@ After running the apply PCA step, a `pca_scores.h5` will be added to the `_pca` 
 .                   ** current working directory
 └── <base_dir>/.
     ├── _pca/
-    ├   ├── pca.h5          ** pca model compressed file
-    ├   ├── pca.yaml        ** pca model YAML metadata file
+    ├   ├── pca.h5 
+    ├   ├── pca.yaml
     ├   ├── pca_components.png
     ├   ├── pca_scree.png 
-    ├   └── pca_scores.h5   ** depth video PC scores
+    ├   └── pca_scores.h5   ** - NEW FILE - depth video PC scores
     ├── aggregate_results/
     ├── config.yaml
     ├── moseq2-index.yaml
@@ -187,9 +189,8 @@ After running the apply PCA step, a `pca_scores.h5` will be added to the `_pca` 
 
 ```
 
-
 ### After computing model-free changepoints
-**Computing model-free changepoints is an optional step** if you don't plan to use it as a reference to find the model that best matches the changepoints. After computing model-free changepoints, `changepoints.h5` and `changepoints_dist.png` will be added to `_pca`.
+After computing model-free changepoints, `changepoints.h5` and `changepoints_dist.png` will be added to `_pca`.
 ```
 .                   ** current working directory
 └── <base_dir>/.
@@ -197,8 +198,8 @@ After running the apply PCA step, a `pca_scores.h5` will be added to the `_pca` 
     ├   ├── pca.h5
     ├   ├── pca_scores.h5
     ├   ...
-    ├   ├── changepoints.h5  ** HDF5 file that contains the computed changepoints for each session used to produce the block duration distribution plot.
-    ├   └── changepoints_dist.pdf/png ** Images that contain the distribution of behavior block durations captured by the PCs.
+    ├   ├── changepoints.h5  ** - NEW FILE - HDF5 file that contains the computed changepoints for each session used to produce the block duration distribution plot.
+    ├   └── changepoints_dist.pdf/png ** - NEW FILES - Images that contain the distribution of behavior block durations captured by the PCs.
     ├── aggregate_results/ 
     ├── config.yaml
     ├── moseq2-index.yaml
@@ -217,7 +218,7 @@ After training 1 model, `model.p`, the directory structure will be as shown belo
     ├── _pca/ 
     ├── aggregate_results/ 
     ├── <base_model_path>/
-    ├   └── model.p
+    ├   └── model.p  ** - NEW FILE -
     ├── moseq2-index.yaml/
     ├── config.yaml
     ├── session_1/
@@ -225,16 +226,16 @@ After training 1 model, `model.p`, the directory structure will be as shown belo
     └── session_n/
 ```
 
-After training multiple model, (eg. 3 models, `model1.p`, `model2.p` and `model3.p`), the directory structure will be as shown below.
+After training multiple models, (eg. 3 models, `model1.p`, `model2.p` and `model3.p`), the directory structure will be as shown below.
 ```
 .                   ** current working directory
 └── <base_dir>/.
     ├── _pca/ 
     ├── aggregate_results/ 
     ├── <base_model_path>/
-    ├   ├── model1.p
-    ├   ├── model2.p
-    ├   └── model3.p
+    ├   ├── model1.p  ** - NEW FILE -
+    ├   ├── model2.p  ** - NEW FILE -
+    ├   └── model3.p  ** - NEW FILE -
     ├── moseq2-index.yaml/
     ├── config.yaml
     ├── session_1/
@@ -251,11 +252,11 @@ The Setup Directory Structure for Analyzing Model(s) cell in MoSeq2-Analysis-Vis
     ├   ├── model1.p
     ├   ├── model2.p
     ├   └── model3.p
-    ├   ├── model1/
+    ├   ├── model1/  ** - NEW FOLDER -
     ├   ├   └── model1.p
-    ├   ├── model2/
+    ├   ├── model2/  ** - NEW FOLDER -
     ├   ├   └── model2.p
-    ├   └── model3/
+    ├   └── model3/  ** - NEW FOLDER -
     ├   ├   └── model3.p
     ├── moseq2-index.yaml/
     ├── config.yaml
@@ -265,7 +266,7 @@ The Setup Directory Structure for Analyzing Model(s) cell in MoSeq2-Analysis-Vis
 ```
 
 ### After running syllable labeller
-After running syllable labeller tool, syllable crowd movies based on the model of interest will be generated in its model-specific folder. For example, if there are three models in `base_model_path` (eg. `model1.p`, `model2.p` and `model3.p`), and `model1.p` is the one in the model of interest.
+After running syllable labeller tool, syllable crowd movies based on the model of interest will be generated in its model-specific folder. In this example, there are three models in `base_model_path` (`model1.p`, `model2.p` and `model3.p`), and `model1.p` is the model of interest.
 ```
 .                   ** current working directory
 └── <base_dir>/.
@@ -277,8 +278,8 @@ After running syllable labeller tool, syllable crowd movies based on the model o
     ├   └── model3.p
     ├   ├── model1/
     ├   ├   ├── model1.p
-    ├   ├   ├── syll_info.yaml  ** yaml file the stores the syallable names and descriptions
-    ├   ├   └crowd_movies       ** syllable crowd movies
+    ├   ├   ├── syll_info.yaml  ** - NEW FILE - yaml file the stores the syallable names and descriptions
+    ├   ├   └crowd_movies       ** - NEW FOLDER - syllable crowd movies
     ├   ├   ├    ├syll1.mp4
     ├   ├   ├    ...
     ├   ├   ├    └sylln.mp4
@@ -299,23 +300,23 @@ This notebook generates a `progress.yaml` file that stores the file paths to dat
 This file is project-specific. Each time you start a new project with MoSeq, a new `progress.yaml` file is generated. 
 Every Below we show the content in the progress.yaml file and what each field is for.
 
-| name              | description                                                                             |
-|-------------------|-----------------------------------------------------------------------------------------|
-| base_dir          | path to the data directory with all depth recordings                                    |
-| config_file       | path to the config.yaml file                                                            |
-| index_file        | path to the moseq2-index.yaml file                                                      |
-| train_data_dir    | path to the aggregate_results folder                                                    |
-| pca_dirname       | path to the folder containing PCA results                                               |
-| scores_filename   | file name containing PCA scores                                                         |
-| scores_path       | path to the PCA scores                                                                  |
-| changepoints_path | file name or path to the file containing model-free changepoints                        |
-| base_model_path   | folder where all models are saved                                                       |
-| model_session_path| path to the one model you have selected for analysis, and used in the analysis pipeline |
-| crowd_dir         | path to the folder that saves crowd movies. This folder should be a subdirectory of the model_path |
-| plot_path         | folder where most plots are saved, excluding the plots generated during the PCA step    |
-| session_config    | path to the session_config.yaml file (see below for description)                        |
-| syll_info         | path to the syll_info.yaml file (see below for description)                             |
-| df_info_path      | path to syllable statistics dataframe. Contains the same information as the [mean_df](Expected-Outputs-and-Interetation.md) but is saved in a different location and format.                                        |
+| name               | description                                                                             |
+|--------------------|-----------------------------------------------------------------------------------------|
+| base_dir           | path to the data directory with all depth recordings                                    |
+| config_file        | path to the config.yaml file                                                            |
+| index_file         | path to the moseq2-index.yaml file                                                      |
+| train_data_dir     | path to the aggregate_results folder                                                    |
+| pca_dirname        | path to the folder containing PCA results                                               |
+| scores_filename    | file name containing PCA scores                                                         |
+| scores_path        | path to the PCA scores                                                                  |
+| changepoints_path  | file name or path to the file containing model-free changepoints                        |
+| base_model_path    | folder where all models are saved                                                       |
+| model_session_path | path to the one model you have selected for analysis, and used in the analysis pipeline |
+| crowd_dir          | path to the folder that saves crowd movies. This folder should be a subdirectory of the model_path |
+| plot_path          | folder where most plots are saved, excluding the plots generated during the PCA step    |
+| session_config     | path to the session_config.yaml file (see below for description)                        |
+| syll_info          | path to the syll_info.yaml file (see below for description)                             |
+| df_info_path       | path to syllable statistics dataframe. Contains the same information as the [mean_df](Expected-Outputs-and-Interetation.md) but is saved in a different location and format. |
 
 If your notebook kernel is shut down, you can load the progress file to 'restore' your progress. The progress file may **not** correctly track MoSeq pipeline operations that were executed outside this notebook (for example, if you were to run PCA using the command line interface). If necessary, you can manually modify the paths in the progress file or the corresponding `progress_paths` dictionary to access the output of these external operations.
 
