@@ -7,9 +7,6 @@
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1WV97_Ko7qu6-l8sE03DCG6SRxcua_3eX?usp=sharing)
 [![Documentation](https://img.shields.io/badge/docs-GitHub%20Wiki-blue)](https://github.com/dattalab/moseq2-app/wiki)
 
-
-<!-- TODO: describe what the wiki is for, what is contained in it, and where to start -->
-<!---We need a better summary than this-->
 ## Overview
 
 Welcome to the MoSeq2 Wiki!
@@ -31,8 +28,12 @@ This wiki contains guides for:
 - [Guides for running the MoSeq2 pipeline](#guides-for-running-the-moseq2-pipeline)
   - [Other tutorials and Resources](#other-tutorials-and-resources)
 
+Many of MoSeq's interactive features require using a Jupyter notebook or JupyterLab. Please take some time to get familiar with these tools.
+- [Jupyter notebook documentation](https://jupyter-notebook.readthedocs.io/en/latest/examples/Notebook/Notebook%20Basics.html)
+- [JupyterLab documentation](https://jupyterlab.readthedocs.io/en/stable/user/interface.html)
+
 Read below for an overview of MoSeq2's documentation.
-You can the following links in the sidebar too.
+You can find links for navigating the wiki in the sidebar too.
 
 # Hardware setup for data acquisition 
 
