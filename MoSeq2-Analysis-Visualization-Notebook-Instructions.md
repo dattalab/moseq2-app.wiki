@@ -44,45 +44,49 @@ To run the notebooks, in Terminal, navigate to the directory with the notebooks,
 Compute Syllable Statistics section produce 2 dataframes: `scalar_df` and `mean_df`. The two dataframes are used to generate the behavioral summary, which we call the fingerprint.
 
 ## `scalar_df`
-`scalar_df` is a vertically stacked dataframe of scalar values measured during the extraction step, aligned with the model_labels and timestamps. The shape would be (sum_of_session_frames, 31). To view all the measured scalars, type `print(scalar_df.columns)`
-This dataframe can be used to plot the scalar feature values for any session over time. The cell output in the notebook shows a preview of the top 5 rows in the dataframe, with `scalar_df.head()`.
+`scalar_df` is a vertically stacked dataframe of scalar values measured during the extraction step, aligned with the model_labels and timestamps.
+The shape would be (sum_of_session_frames, 31). To view all the measured scalars, type `print(scalar_df.columns)`.
+This dataframe can be used to plot the scalar feature values for any session over time.
+The cell output in the notebook shows a preview of the top 5 rows in the dataframe, with `scalar_df.head()`.
 
-**Notes:** The units for `area_mm`,`area_px` are square mm and square px respectively. For `velocity_2d_mm`, `velocity_2d_px`, `velocity_3d_mm` and `velocity_3d_px`, the values represent the difference between consecutive frames. Therefore, to attain velocity, the values in the dataframe need to multiply by the frame rate (eg. 30fps). 
+**Note:** the rows in the `labels` columns contain `-5` for the first 3 frames of each session's recordings.
+This is because we use the first 3 frames to initialize the AR-HMM, and thus cannot supply a syllable label to them. We generally remove these frames from analysis.
+
 
 This dataframe contains the following columns:
-| column name          | description                                                                  | unit        |
-|----------------------|------------------------------------------------------------------------------|-------------|
-| angle                | mouse head original orientation                                              | rad         |
-| area_mm              | the area of the mouse                                                        | mm^2        |
-| area_px              | the area of the mouse                                                        | pixel       |
-| centroid_x_mm        | mouse centroid x coordinate                                                  | mm          |
-| centroid_x_px        | mouse centroid x coordinate                                                  | pixel       |
-| centroid_y_mm        | mouse centroid y coordinate                                                  | mm          |
-| centroid_y_px        | mouse centroid y coordinate                                                  | pixel       |
-| height_ave_mm        | average height across the whole mouse                                        | mm          |
-| length_mm            | mouse length                                                                 | mm          |
-| length_px            | mouse length                                                                 | pixel       |
-| velocity_2d_mm       | mouse 2D velocity                                                            | mm/frame    |
-| velocity_2d_px       | mouse 2D velocity                                                            | pixel/frame |
-| velocity_3d_mm       | mouse 3D velocity                                                            | mm/frame    |
-| velocity_3d_px       | mouse 3D velocity                                                            | pixel/frame |
-| velocity_theta       | mouse angular velocity                                                       | rad/frame   |
-| width_mm             | mouse width                                                                  | mm          |
-| width_px             | mouse width                                                                  | pixel       |
-| dist_to_center_px    | distance between mouse center and arena center                               | pixel       |
-| group                | the assigned experimental group                                              | NA          |
-| uuid                 | session uuid                                                                 | NA          |
-| h5_path              | extraction h5 file path                                                      | NA          |
-| timestamps           | frame timestamp                                                              | ms          |
-| frame index          | index of the frame in the recording                                          | NA          |
-| SessionName          | name of the session in metadata                                              | NA          |
-| SubjectName          | name of the subject in metadata                                              | NA          |
-| StartTime            | session recording start time                                                 | NA          |
-| labels (original)    | unsorted syallable label                                                     | NA          |
-| labels (usage sort)  | syllable label sorted by usage                                               | NA          |
-| labels (frames sort) | syllable label sorted by frames                                              | NA          |
-| onset                | boolean for whether this frame is the start of the syllable (syllable onset) | NA          |
-| syllable index       | syllable index                                                               | NA          |
+| column name          | description                                                                           | unit         |
+|----------------------|---------------------------------------------------------------------------------------|--------------|
+| angle                | the orientation of the mouse body                                                     | radians      |
+| area_mm              | the area of the mouse                                                                 | mm^2         |
+| area_px              | the area of the mouse                                                                 | pixels       |
+| centroid_x_mm        | center of the mouse (x coordinate)                                                    | mm           |
+| centroid_x_px        | center of the mouse (x coordinate)                                                    | pixels       |
+| centroid_y_mm        | center of the mouse (y coordinate)                                                    | mm           |
+| centroid_y_px        | center of the mouse (y coordinate)                                                    | pixels       |
+| height_ave_mm        | average height across the entire visible mouse                                        | mm           |
+| length_mm            | mouse length measured roughly across the spine                                        | mm           |
+| length_px            | mouse length measured roughly across the spine                                        | pixels       |
+| velocity_2d_mm       | mouse 2D velocity (x,y velocity)                                                      | mm/frame     |
+| velocity_2d_px       | mouse 2D velocity (x,y velocity)                                                      | pixels/frame |
+| velocity_3d_mm       | mouse 3D velocity (x,y,z velocity)                                                    | mm/frame     |
+| velocity_3d_px       | mouse 3D velocity (x,y,z velocity)                                                    | pixels/frame |
+| velocity_theta       | direction/angle of the velocity vector                                                | radians      | <!-- TODO: double-check this -->
+| width_mm             | mouse width                                                                           | mm           |
+| width_px             | mouse width                                                                           | pixels       |
+| dist_to_center_px    | distance between mouse center and arena center                                        | pixels       |
+| group                | the assigned experimental group                                                       | NA           |
+| uuid                 | session uuid assigned during extraction                                               | NA           |
+| h5_path              | extraction h5 file path                                                               | NA           |
+| timestamps           | frame timestamp                                                                       | seconds      |
+| frame index          | index of the frame in the recording                                                   | NA           |
+| SessionName          | name of the session pulled from the metadata.json file                                | NA           |
+| SubjectName          | name of the subject/mouse pulled from the metadata.json file                          | NA           |
+| StartTime            | time of day the session recording started                                             | NA           |
+| labels (original)    | original syllable labels used by the AR-HMM                                           | NA           |
+| labels (usage sort)  | syllable label sorted by usage (low numbers = most used; high numbers = rarely used)  | NA           |
+| labels (frames sort) | syllable label sorted by frames (low numbers = most used; high numbers = rarely used) | NA           |
+| onset                | indicates the onset of a syllable (1/True = start of syllable)                        | NA           |
+| syllable index       | syllable index                                                                        | NA           |
 
 ## `mean_df`
 `mean_df` is a dataframe of the average syllable-scalar values for all the features included in `scalar_df` grouped by the resorted syllable labels, model groups, and UUIDs. This dataframe will be used to plot mean syllable statistics and perform hypothesis testing. The cell output in the notebook shows a preview of the top 5 rows in the dataframe, with `mean_df.head()`.
@@ -136,7 +140,24 @@ Interactive Syllable Statistics Graphing is for plotting different syllable stat
 - Hover over the circle data points to display a pop-up window with additional syllable metadata.
 
 # Syllable Transition Analysis
-Interactive Syllable Transition Graph Tool is for exploring the behavioral transition space of your modeled groups. Find sequences of behavior,e.g. bigrams/trigrams, at different usage/transition probability ranges, and gain a better understanding of the differences across your modeling groups.
+
+The notebook contains two sections that display information on syllable transition statistics.
+The first plots the transition matrix itself **SHERRY ADD IMAGE OF TRANSITION MATRIX** while the second plots a representation of the transition matrix as a directed graph **SHERRY ADD IMAGE OF DIRECTED GRAPH TM**.
+
+## Interpretation
+
+Transition matrices (TMs) compactly represent the frequency that any syllable transitions into any other syllable. It is one way to describe average structure in behavior.
+Transitions between one syllable to another can also be referred to as bigrams.
+The row of the TM represents an incoming syllable, while the column represents the outgoing syllable.
+The value at a specific row and column position represents the frequency the incoming syllable transitions into the outgoing syllable, or the frequency of the bigram.
+
+Transition analyses can help visualize gross changes in the structure of behavior between two experimental groups, especially when visualizing TMs in directed graph format.
+For example, certain syllables that frequently transition into one set of syllables in one experimental condition might transition into a completely different set in another experimental condition.
+
+## Using the Syllable transition graph tool
+
+Interactive Syllable Transition Graph Tool is for exploring the behavioral transition space of your modeled groups.
+Find sequences of behavior,e.g. bigrams, at different usage/transition probability ranges, and gain a better understanding of the differences across your modeling groups.
 
 ![Interactive Transition](https://github.com/dattalab/moseq2-app/blob/release/media/itrans.png)
 ### Instructions
