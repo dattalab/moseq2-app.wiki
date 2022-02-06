@@ -35,10 +35,9 @@ At the begining of the MoSeq pipeline, the base directory should contain **separ
     ├   ├── depth.dat
     ├   ├── depth_ts.txt
     └── └── metadata.json
-
 ```
-<!-- comment out the azure part for now
-__Note: if your data was acquired using an Azure Kinect, you will not have `depth_ts.txt` or `metadata.json` in your session subfolders. MoSeq will automatically generate the necessary files.__ The directory structure would be the following:
+
+<!-- __Note: if your data was acquired using an Azure Kinect, you will not have `depth_ts.txt` or `metadata.json` in your session subfolders. MoSeq will automatically generate the necessary files.__ The directory structure would be the following:
 ```
 .                   ** current working directory
 └── <base_dir>/
@@ -46,9 +45,9 @@ __Note: if your data was acquired using an Azure Kinect, you will not have `dept
     ├   └── session_1.mkv    ** depth data - the recording itself
     ...
     ├── session_n/ **
-    └── └── session_n.mkv -->
-    
-```
+    └── └── session_n.mkv
+``` -->
+
 ### After generate `progress.yaml`, `config.yaml`, and downloading the `Flip Classifier File`
 
 Running the MoSeq2 Extract Modeling Notebook on your data the first time, the Notebook will generate necessary yaml files in the analysis pipeline. You can find more information in the [yaml Files in MoSeq Pipeline section](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#yaml-files-in-moseq-pipeline). After running the generate `progress.yaml` cell,  a `progress.yaml` file will be added to the base directory if the file doesn't already exist.
@@ -290,29 +289,31 @@ After running syllable labeller tool, syllable crowd movies based on the model o
     ...
 ```
 
-## yaml Files in MoSeq Pipeline
-###  `progress.yaml` File
+## Yaml files in the MoSeq Pipeline
 
-This notebook generates a `progress.yaml` file that stores the file paths to data generated from this notebook, including extraction data files, PC scores of the extractions, and model results. Below we show the content in the progress.yaml file and what each field is for.
+###  The `progress.yaml` file
 
-|name          | description | 
-| ------------ | ----------- | 
-| base_dir | the path to the base directory with all depth recordings |
-| config_file | the path to the config.yaml file |
-index_file | the path to the filemoseq2-index.yaml |
-train_data_dir | the path to the aggregate_results folder |
-pca_dirname | the path to the _pca folder |
-scores_filename | the file name of the pca score h5 file |
-scores_path | the path to the pca_scores.h5 |
-changepoints_path | the file name or path to the changepoint h5 file |
-model_path | the path to the model in the analysis pipeline |
-crowd_dir | the path to the folder that saves all the generated crowd movies |
-plot_path | the path to the folder that saves the generated figures and plots |
-session_config | the path to the session_config.yaml |
-syll_info | the path to the syll_info.yaml |
-df_info_path | the path to the syllable dataframe in parquet format |
-main_model_path | the path to the folder that saves all the models |
+This notebook generates a `progress.yaml` file that stores the file paths to data generated from this notebook including extraction data files, PC scores from the extractions, and model results.
+This file is project-specific. Each time you start a new project with MoSeq, a new `progress.yaml` file is generated. 
+Every Below we show the content in the progress.yaml file and what each field is for.
 
+| name              | description                                                                                 |
+|-------------------|---------------------------------------------------------------------------------------------|
+| base_dir          | the path to the data directory with all depth recordings                                    |
+| config_file       | the path to the config.yaml file                                                            |
+| index_file        | the path to the moseq2-index.yaml file                                                      |
+| train_data_dir    | the path to the aggregate_results folder                                                    |
+| pca_dirname       | the path to the folder containing PCA results                                               |
+| scores_filename   | the file name contain PCA scores                                                            |
+| scores_path       | the path to the PCA scores                                                                  |
+| changepoints_path | the file name or path to the file containing model-free changepoints                        |
+| main_model_path   | the folder where all your models are saved                                                  |
+| model_path        | the path to the one model you have selected for analysis, and used in the analysis pipeline |
+| crowd_dir         | the path to the folder that saves all the generated crowd movies                            |
+| plot_path         | the path to the folder that saves the generated figures and plots                           |
+| session_config    | the path to the session_config.yaml                                                         |
+| syll_info         | the path to the syll_info.yaml                                                              |
+| df_info_path      | the path to the syllable dataframe in parquet format                                        |
 
 If your notebook kernel is shut down, you can load the progress file to 'restore' your progress. The progress file may **not** correctly track MoSeq pipeline operations that were executed outside this notebook (for example, if you were to run PCA using the command line interface). If necessary, you can manually modify the paths in the progress file or the corresponding `progress_paths` dictionary to access the output of these external operations.
 
@@ -327,7 +328,8 @@ If you run the MoSeq2 Extract Modeling Notebook to initialize or restore a `prog
 
 
 ###  `config.yaml` File
-The notebook generates a `config.yaml` that holds all configurable parameters for all steps in the MoSeq pipeline, such as extraction parameters and PCA parameters. The file is initialized with default values we empirically found to work best for C57BL/6. <!---I don't know if this part is correct-->
+The notebook generates a `config.yaml` that holds all configurable parameters for all steps in the MoSeq pipeline, such as extraction parameters and PCA parameters.
+The file is initialized with default values we found to work best for the common C57BL/6J mouse strain.
 
 Parameters will be added to this file as you progress through the notebook. The config file can be used to run an identical pipeline in future analyses. 
 
