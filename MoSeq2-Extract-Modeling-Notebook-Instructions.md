@@ -203,7 +203,7 @@ Fitting the AR-HMM typically requires adjusting the `kappa` hyperparameter to ac
 
 For final model fitting, set `kappa` to the chosen value and fit for ~1000 iterations. We recommend that you run ~100 models and use the "Get Best Model Fit" cell to pick the model that best fits the PC changepoints. You can configure the parameter for the modeling step by modifying the parameters in the Model Parameters block of code in the AR-HMM Modeling section. We describe the parameters in detail below:
 
-### Basic Model Paramters
+### Most Relevant Model Paramters
 - `config_data['checkpoint_freq']` sets the model saving freqency (in interations). `config_data['checkpoint_freq'] = -1` means no model checkpoints are saved; if `config_data['checkpoint_freq']` is set to a positive integer, such as `config_data['checkpoint_freq'] = 50` means a model checkpoint is saved every 50 iterations and a checkpoints folder containing checkpointed models will be created.
 
 - `config_data['use_checkpoint']` is a boolean that specifies whether the program resumes training from the latest saved checkpoint. `config_data['use_checkpoint'] = False` means the training doesn't resume from saved checkpoints.
