@@ -60,6 +60,7 @@ The MoSeq2 Docker image contains all the MoSeq2 packages pre-installed and confi
 The following step turns this Docker image into a runnable container that you can then use to process your data.
 
 Click on the `Images` tab on the left, click on the `REMOTE REPOSITORIES` tab. 
+![docker click image](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerimage_click.jpg)
 ![dockerremotebutton](https://github.com/dattalab/moseq2-app/blob/release/media/docker/remotebutton.jpg)
 
 Select `dattalab` from the dropdown menu.
