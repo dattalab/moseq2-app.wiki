@@ -81,26 +81,22 @@ moseq2-extract download-flip-file <specific path>/config.yaml
 If your dataset does not work well with our pre-trained flip classifiers, we provide a [flip-classifier training notebook](https://github.com/dattalab/moseq2-app/blob/dev/notebooks/Flip%20Classifier%20Training%20Notebook.ipynb). After using this notebook, add the absolute path of your custom classifier to the `flip_classifier` field `config.yaml` file.
 
 
-## (Optional) Using the Interactive ROI Tool to find Extraction Parameters
-You can use the interactive ROI tool in the [MoSeq2 Extract Modeling Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/MoSeq2-Extract-Modeling-Notebook.ipynb) to interactively find extraction parameters such as depth range, dilate iters, and mouse height, previewing the ROI for extraction and extraction samples. Before running the cell for the interactive tool, run the Setup/Restore cell to set up progress variables. 
+## (Optional) Using the Interactive Arena Detection Tool to find Extraction Parameters
+You can use the Interactive Arena Detection Tool in the [MoSeq2 Extract Modeling Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/MoSeq2-Extract-Modeling-Notebook.ipynb) to interactively find extraction parameters such as depth range, dilate iters, and mouse height, previewing the arena for extraction and extraction samples. Before running the cell for the interactive tool, run the Setup/Restore cell to set up progress variables. 
 
-**Running Interactive ROI Detection Tool is optional.** If the interactive ROI detection tool is not run, the default parameters in `config.yaml` file will be used in the extraction step. Running this tool, the depth of the bucket in each session gets automatically detected and the values are stored in `session-config.yaml`. This tool is useful to diagnose certain extraction anomalies, properly remove any noise or wall reflections, indicate min and max rodent heights to capture, filter out tails or cables, etc. These manually set parameters for each session are also stored in `session-config.yaml`.
+**Running IInteractive Arena Detection Tool is optional.** If the Interactive Arena Detection Tool is not run, the default parameters in `config.yaml` file will be used in the extraction step. You can find the file structure after running this tool [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-running-interactive-arena-detection-tool).
 
-![Interactive ROI Detection](https://github.com/dattalab/moseq2-app/blob/release/media/interactive_extract.png)
+![interactive arena](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/interactive_arena.gif)
 
-### Instructions
-- Run the ROI Detection Tool cell to launch the tool.
-- Click on a session from `Session Select` to load the session for interactive ROI detection.
-- Drag the slider or change the number on the right of the slider to change the parameters. Click away from the slider such that the handle change from blue to white to set the parameters.
-- Use the `Depth Range` slider to change the range of the approximate depth of the bottom of the bucket.
-- Use the `Dilate Iters` slider to change the number of dilation iterations to increase bucket floor size.
-- - Use the `Current Frame` slider to change the displayed preview session frame in the bottom 2 plots.
-- Use the `Mouse Height Range to Include` to change the range of the approximate height of the mouse.
-- Use the `Frame Range to Extract` slider to select the range of frames to include in the preview video segment. Click `Extract Example` to extract the selected frames and display the preview video.
-- **If the parameters for the session's ROI are acceptable, the dot next to the session name will turn green, indicating that the session is ready for extraction**. If the parameters for ROI haven't been examined or are not acceptable, the dot next to the session name will be red.
-- Click `Save ROI` if you want to save the current parameters and mark the session as passing, ignoring the warning.
-- Click `Check All Sessions` to check if the parameters for all the sessions are acceptable. If you have set parameters for specific sessions, those parameters will be checked. Otherwise, the default and autodetect parameters will be checked. A set of filters described [here](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#check-all-session-protocol) will be applied to detect possible poor extractions.
-- Click `Save Parameters` to save the parameters for extraction when all sessions pass.
+**Instructions:**
+- **Run the following cell** to initialize the Arena detection widget. The cell renders a control panel to configure parameters for detecting the arena.
+- By default the widget selects the first session in your dataset, sorted alphanumerically.
+- Adjust the depth range for detecting the floor of the arena.
+- Adjust the dilation iterations to include more of the wall of the arena.
+- Click the `Compute arena mask` button to compute and display the mask for the detected floor given the parameters. The displayed mask won't recompute and refresh when you change the parameters unless you click the button.
+- Check the "Show advanced arena mask parameters" checkbox to display more advanced arena mask parameters and you can find more information about the parameters by running the CLI `moseq2-extract extract --help`. You can find documentation for CLI [here](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#extract-data).
+- If you like the arena mask, click the `Compute extraction` button to extract a subset of the data.
+- Once you are satisfied with the extraction, click the `Save parameters...` button to move on to the next session and save this session's parameters.
 
 ## Extract Data
 
