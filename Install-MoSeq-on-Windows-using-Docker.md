@@ -4,13 +4,11 @@ You can learn more about Docker from [Docker's documentation](https://docs.docke
 Learn more about the differences between a Docker images and containers [here](https://docs.docker.com/get-started/overview/#docker-objects).
 If you run into any problems, refer to the [troubleshooting](Installation-Troubleshooting) section to see if we have a solution.
 
-<!-- Describe the requirements to go through this wiki page -->
 ### Docker installation prerequisites
-Before following this installation guide, you must complete the following prerequisites:
+Before following this installation guide, you must complete the following prerequisites to get access to the MoSeq2 Docker image:
 1. create an account with [Docker Hub](https://hub.docker.com/signup)
 2. Email your Docker Hub email address and username to <dattalab@hms.harvard.edu>
 3. Wait for us to add you to our private Docker repository and email you back
-In order to get access to the MoSeq2 Docker image.
 
 If you would like to try out MoSeq2 but don't have any data, download one of our multiple datasets using [[the file download guide|Download Test Data]] before installing Docker and MoSeq2.
 
@@ -38,7 +36,7 @@ After installing, launch Docker Desktop. It takes a while for it to finish launc
 
 ## Step 2: Sign in to Docker Desktop
 The MoSeq2 Docker image is in a private repository so you will need to sign in to Docker Desktop to pull the image.
-Make sure you follow the [[Docker installation prerequisites]] to get access to the MoSeq image. Then, sign in to Docker Desktop.
+Make sure you follow the [Docker installation prerequisites](#docker-installation-prerequisites) to get access to the MoSeq image. Then, sign in to Docker Desktop.
 
 Sign in to Docker Desktop as shown in the image below.
 ![docker sign in](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_docker_signin.jpg)
@@ -68,9 +66,6 @@ If you want to download one of our datasets, [[refer to our download guide|Downl
 
 In [step 6](#step-6-create-a-container-using-the-moseq2-docker-image), the base directory/data folder will be mounted to the MoSeq2 Docker container so the data is available to the container.
 See the link on setting up [[directory structures|Directory Structures and yaml Files in MoSeq Pipeline]] to learn more about data should be organized for MoSeq2 analysis.
-
-
-Alternatively, you can download our example test data using the Data Download Notebook in the container. The data will be downloaded into the base directory/data folder you mount to the container and you can see the downloaded dataset when you open the jupyter notebooks.
 
 ## Step 5: Pull (download) the MoSeq2 Docker image from the `dattalab` MoSeq2 repository
 This is the actual step that pulls (downloads) the Docker image with the MoSeq2 package suite. If you already have an MoSeq Docker image locally, the following steps will overwrite the existing local image.
