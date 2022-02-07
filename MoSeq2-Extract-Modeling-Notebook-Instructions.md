@@ -52,7 +52,17 @@ There is no further action needed when you see the following warnings:
 ## Interactive Arena Detection Tool
 **Running IInteractive Arena Detection Tool is optional.** If the Interactive Arena Detection Tool is not run, the default parameters in `config.yaml` file will be used in the extraction step. You can find the file structure after running this tool [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-running-interactive-arena-detection-tool).
 
-https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/interactive_arena.gif
+![interactive arena](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/interactive_arena.gif)
+
+**Instructions:**
+- **Run the following cell** to initialize the Arena detection widget. The cell renders a control panel to configure parameters for detecting the arena.
+- By default the widget selects the first session in your dataset, sorted alphanumerically.
+- Adjust the depth range for detecting the floor of the arena.
+- Adjust the dilation iterations to include more of the wall of the arena.
+- Click the `Compute arena mask` button to compute and display the mask for the detected floor given the parameters. The displayed mask won't recompute and refresh when you change the parameters unless you click the button.
+- Check the "Show advanced arena mask parameters" checkbox to display more advanced arena mask parameters and you can find more information about the parameters by running the CLI `moseq2-extract extract --help`. You can find documentation for CLI [here](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#extract-data).
+- If you like the arena mask, click the `Compute extraction` button to extract a subset of the data.
+- Once you are satisfied with the extraction, click the `Save parameters...` button to move on to the next session and save this session's parameters.
 
 ## Extract sessions
 Each session could take a while to extract and when the data extraction is run in the notebook, the sessions are extracted serially. If you have access to high-performance computing clusters with Slurm, you can run data extraction for each session in parallel using Slurm to speed up the process. You can find the instructions [here](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#extract-data). However if you are running the data extraction locally and don't have access to Slurm, plan for a long waiting time in the extraction step.
