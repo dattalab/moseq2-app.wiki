@@ -61,6 +61,7 @@ Alternatively, you can download our example test data using the Data Download No
 This is the actual step that pulls (downloads) the Docker image with the MoSeq2 package suite. 
 
 Click on the `Images` tab on the left, click on the `REMOTE REPOSITORIES` tab. 
+![docker click image](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerimage_click.jpg)
 ![dockerremotebutton](https://github.com/dattalab/moseq2-app/blob/release/media/docker/remotebutton.jpg)
 
 Select `dattalab` from the dropdown menu.
