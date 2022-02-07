@@ -94,25 +94,6 @@ This dataframe contains the following columns:
 **Notes:** In `compute_behavioral_statistics` function, `count` parameter can be either `'usage'` or `'frames'`. `'usage'` indicates that the syllables are computed by run-length encoding (RLE) and`'frames'` means syllables are counted by the number of frames.
  For example, for `00000 11110 11111`, when `count = 'usage'`, syllable 0 will be 0.5 and syllable 1 will be 0.5 because RLE for the sequence would be `0101`. When `count = 'frames'`, syllable 0 will be 0.4 and syllable 1 will be 0.6. 
 
-## Generate Behavioral Summary (Fingerprints)
-Fingerprints summarize behavior by showing distributions of MoSeq scalar values and MoSeq syllables. The plots are generated using `scalar_df` and `mean_df` above. The `n_bins` variables control the number of bins to bin the scalar values and the MoSeq column shows the values by syllables.
-
-If there is no `sklearn.preprocessing` object passed into the function, the unscaled raw percentage usages within each bin and each MoSeq syllable will be plotted, as shown below.
-![Fingerprint no preprocessor](https://github.com/dattalab/moseq2-app/blob/release/media/fingerprint_noscale.png)
-
-If an `sklearn.preprocessing` object such as `MinMaxScaler()`, the data will be scaled within a session, as shown below.
-![fingerprint scaled minmax](https://github.com/dattalab/moseq2-app/blob/release/media/fingerprint_scaled_minmax.png)
-
-## Linear Classifiers 
-MoSeq syllables and MoSeq kinematic scalar values can be used to train linear classifiers to predict experimental groups. The linear classifier uses data from the summary dataframe in the fingerprint plot. If `n_bins` is set to `None`, the number of bins for the scalars matches the number of syllables, so that the scalar linear classifier and the MoSeq syllable classifier have compatible feature lengths. The `classifier_fingerprint` outputs a dictionary that stores the results from the linear classifier. 
-
-`y_true` and `y_pred` are the true labels and the predicted labels in the test data in cross-validation. `coefs` is the coefficients of the features in the linear classifier. `accuracy` keeps track of the prediction accuracy in test data. To better compare the results, we also train the classifier on shuffled data. `shuff_y_true` and `shuff_y_pred` are the true labels and the predicted labels in the test data in the shuffled data. `shuff_coefs` is the coefficients of the features in the linear classifier trained on shuffled data. `shuff_accuracy` keeps track of the prediction accuracy in test data for the shuffled data. You can use methods of your choice to further analyze the data and compare it with the shuffled data.
-
-The normalized confusion matrices and the model coefficients can be visualized as below. From the coefficient plot, you can see how the features contribute to the linear classifier.
-
-![syllable confusion matrix](https://github.com/dattalab/moseq2-app/blob/release/media/syll_classifer.png)
-![coefficient](https://github.com/dattalab/moseq2-app/blob/release/media/coeff.png)
-
 # Interactive Syllable Labelling
 Interactive Syllable Labelling is for assigning behavioral labels and short descriptions to syllables by observing the crowd movies and the Syllable Info table. This widget will automatically generate crowd movies and store them in a folder called `crowd_movies` in the model-specific subfolder, specified in `model_session_path` in the progress.yaml file. A `syll_info.yaml` will be generated in the model-specific subfolder to record the syllable names and short descriptions.
 
@@ -127,7 +108,7 @@ Interactive Syllable Labelling is for assigning behavioral labels and short desc
 
 # Interactive Syllable Statistics Graphing
 Interactive Syllable Statistics Graphing is for plotting different syllable statistics and their differences in the modeled groups. The dendrogram displayed below the statistics plot represents the hierarchically sorted pairwise distances between the given model's autoregressive matrices representing the syllables.
-![Interactive Stats Graphing](https://github.com/dattalab/moseq2-app/blob/release/media/istat.png)
+![Interactive Stats Graphing](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/syll_usage.jpg)
 
 ### Instructions
 - Run the cell to launch the Interactive Syllable Statistics Tool.
@@ -168,3 +149,23 @@ Find sequences of behavior,e.g. bigrams, at different usage/transition probabili
 - Use the `Threshold Nodes by speed to select a range for syllable speed to display in the graphs. The slider below Node Coloring changes with the Node Coloring selection. 
 
 **Note: Nodes outside the threshold will be hidden.**
+
+## Generate Behavioral Summary (Fingerprints)
+Fingerprints summarize behavior by showing distributions of MoSeq scalar values and MoSeq syllables. The plots are generated using `scalar_df` and `mean_df` above. The `n_bins` variables control the number of bins to bin the scalar values and the MoSeq column shows the values by syllables.
+
+If there is no `sklearn.preprocessing` object passed into the function, the unscaled raw percentage usages within each bin and each MoSeq syllable will be plotted, as shown below.
+![Fingerprint no preprocessor](https://github.com/dattalab/moseq2-app/blob/release/media/fingerprint_noscale.png)
+
+If an `sklearn.preprocessing` object such as `MinMaxScaler()`, the data will be scaled within a session, as shown below.
+![fingerprint scaled minmax](https://github.com/dattalab/moseq2-app/blob/release/media/fingerprint_scaled_minmax.png)
+<!-- 
+## Linear Classifiers 
+MoSeq syllables and MoSeq kinematic scalar values can be used to train linear classifiers to predict experimental groups. The linear classifier uses data from the summary dataframe in the fingerprint plot. If `n_bins` is set to `None`, the number of bins for the scalars matches the number of syllables, so that the scalar linear classifier and the MoSeq syllable classifier have compatible feature lengths. The `classifier_fingerprint` outputs a dictionary that stores the results from the linear classifier. 
+
+`y_true` and `y_pred` are the true labels and the predicted labels in the test data in cross-validation. `coefs` is the coefficients of the features in the linear classifier. `accuracy` keeps track of the prediction accuracy in test data. To better compare the results, we also train the classifier on shuffled data. `shuff_y_true` and `shuff_y_pred` are the true labels and the predicted labels in the test data in the shuffled data. `shuff_coefs` is the coefficients of the features in the linear classifier trained on shuffled data. `shuff_accuracy` keeps track of the prediction accuracy in test data for the shuffled data. You can use methods of your choice to further analyze the data and compare it with the shuffled data.
+
+The normalized confusion matrices and the model coefficients can be visualized as below. From the coefficient plot, you can see how the features contribute to the linear classifier.
+
+![syllable confusion matrix](https://github.com/dattalab/moseq2-app/blob/release/media/syll_classifer.png)
+![coefficient](https://github.com/dattalab/moseq2-app/blob/release/media/coeff.png) -->
+
