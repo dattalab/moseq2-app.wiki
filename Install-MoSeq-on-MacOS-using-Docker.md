@@ -53,11 +53,11 @@ If you downloaded one of our test datasets, you can use the downloaded folder as
 If you want to download one of our datasets, [[refer to our download guide|Download Test Data]] for more information, then come back here once you've downloaded and decompressed the data.
 
 In [step 6](#step-6-create-a-container-using-the-moseq2-docker-image), the base directory/data folder will be mounted to the MoSeq2 Docker container so the data is available to the container.
-See the link on setting up [[directory structures|Directory Structures and yaml Files in MoSeq Pipeline]] to learn more about data should be organized for MoSeq2 analysis.
+See the link on setting up [[directory structures|Directory Structures and yaml Files in MoSeq Pipeline]] to learn more about how data should be organized for MoSeq2 analysis.
 
 ## Step 5: Pull (download) the MoSeq2 Docker image from the `dattalab` MoSeq2 repository
 The MoSeq2 Docker image contains all the MoSeq2 packages pre-installed and configured for use.
-The following step turns this Docker image into a runnable container that you can then use to process your data.
+Here we will download the image, which will be used to create a container that can run MoSeq2 and process your data.
 
 Click on the `Images` tab on the left, click on the `REMOTE REPOSITORIES` tab. 
 ![docker click image](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerimage_click.jpg)
@@ -84,7 +84,6 @@ You can also find all previous MoSeq2 Docker images in `dattalab/moseq2` on [doc
 
 ![twoversions](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockertagname.jpg)
 
-<!-- ![dockerdeltepull](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerdelete%2Bpull.gif) -->
 ## Step 6: Create a container using the MoSeq2 Docker image
 A container is a runnable instance of a Docker image.
 Create a container from the Docker image to run the MoSeq2 package suite on your data.
@@ -110,7 +109,6 @@ The second port (`8787`) will connect you to the dask dashboard instantiated dur
 It is less important, but useful for debugging.
   - Type a port number in each text box on the left. 
 You can use any port that's not already in use, but for simplicity, you can use `8786` and `8787` for each port, respectively. In the example below, we set the first port to be `12345` and the second port to `8787`.
-<!-- TODO: add new note about how to set up multiple ports -->
 
 - `Host Path`: connects the data folder on your local machine to the container.
   - Click the `...` in the text field to select the folder that contains your project data.
@@ -128,7 +126,7 @@ You can also have multiple containers from different MoSeq2 Docker images.
 Since each container is mapped to a specific data folder, we recommend that you **create a separate container for each MoSeq2 project**.
 
 ## Step 7: Open the Jupyter notebooks
-This step opens a browser to interact with the Jupyter notebooks to use the MoSeq2 package suite on your data.
+This step opens a browser to interact with the Jupyter notebooks and use the MoSeq2 package suite on your data.
 
 Click on the `Containers/Apps` tab to locate the running container. Hover over the running container and click the `OPEN IN BROWSWER` button to open your browser and use the Jupyter notebooks. 
 

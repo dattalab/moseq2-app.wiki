@@ -65,91 +65,115 @@ If you downloaded one of our test datasets, you can use the downloaded folder as
 If you want to download one of our datasets, [[refer to our download guide|Download Test Data]] for more information, then come back here once you've downloaded and decompressed the data.
 
 In [step 6](#step-6-create-a-container-using-the-moseq2-docker-image), the base directory/data folder will be mounted to the MoSeq2 Docker container so the data is available to the container.
-See the link on setting up [[directory structures|Directory Structures and yaml Files in MoSeq Pipeline]] to learn more about data should be organized for MoSeq2 analysis.
+See the link on setting up [[directory structures|Directory Structures and yaml Files in MoSeq Pipeline]] to learn more about how data should be organized for MoSeq2 analysis.
 
 ## Step 5: Pull (download) the MoSeq2 Docker image from the `dattalab` MoSeq2 repository
-This is the actual step that pulls (downloads) the Docker image with the MoSeq2 package suite. If you already have an MoSeq Docker image locally, the following steps will overwrite the existing local image.
+The MoSeq2 Docker image contains all the MoSeq2 packages pre-installed and configured for use.
+Here we will download the image, which will be used to create a container that can run MoSeq2 and process your data.
 
 Click on the `Images` tab on the left, click on the `REMOTE REPOSITORIES` tab. 
+![docker click image](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerimage_click.jpg)
 ![dockerremotebutton](https://github.com/dattalab/moseq2-app/blob/release/media/docker/remotebutton.jpg)
 
 Select `dattalab` from the dropdown menu.
 
 ![dockerremote](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_dockerremote.jpg)
 
-Hover over the latest MoSeq2 Docker image with TAG `latest` and click PULL to pull (download) the MoSeq2 Docker image from `dattalab` moseq2 repository.
+Hover over the MoSeq2 Docker image that with the most recent tag and click PULL to download the image.
+In this example, the most recent tag (version) is `v1.0.2beta`.
 
 ![dockerremotepull](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_dockerremoteimg.jpg)
 ![dockerremotegif](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerpull.gif)
 
 Note:
-If you have an existing MoSeq2 Docker image, pulling a new image from `dattalab` will update the existing image with the new image, if the tags (version names) are the same. Below we show an example of the message after pulling the new image from `dattalab` in `REMOTE REPOSITORIES` and the new image is the same as the existing image.
+If you have an existing MoSeq2 Docker image **with the same tag**, pulling a new image from `dattalab` will update the overwrite the existing image.
+Below we show an example of the message after pulling the new image from `dattalab` in `REMOTE REPOSITORIES` and the new image is the same as the existing image.
 ![imageupdate](https://github.com/dattalab/moseq2-app/blob/release/media/docker/imageupdate.jpg)
 
-Two images can co-exist if the the tags (version names) are different. Below we show an example of two versions of MoSeq2 Docker images (v1.0.1beta and v1.0.2beta) existing locally at the same time. You can find all the previous stable versions of oSeq2 Docker images in `dattalab/moseq2` on [dockerhub](https://hub.docker.com/repository/docker/dattalab/moseq2).
+Two images can co-exist if the the tags are different.
+Below we show an example of two MoSeq2 Docker images with different tags (v1.0.1beta and v1.0.2beta) existing locally at the same time.
+You can also find all previous MoSeq2 Docker images in `dattalab/moseq2` on [dockerhub](https://hub.docker.com/repository/docker/dattalab/moseq2).
 
 ![twoversions](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockertagname.jpg)
-
-Alternatively, you can remove the docker image before you pull a new MoSeq2 Docker image from `dattalab` in `REMOTE REPOSITORIES`.
-
-![dockerdeltepull](https://github.com/dattalab/moseq2-app/blob/release/media/docker/dockerdelete%2Bpull.gif)
 
 ## Step 6: Create a container using the MoSeq2 Docker image
 A container is a runnable instance of a Docker image.
 Create a container from the Docker image to run the MoSeq2 package suite on your data.
 
-Click on the `LOCAL` tab and you should see the `dattalab/moseq2` image downloaded to your local environment. Hover over the Docker image and click RUN to start running a container from the image.
+Click on the `LOCAL` tab and you should see the `dattalab/moseq2` image downloaded to your local environment.
+You might see more than one `dattalab/moseq2` image if you have previously downloaded other versions.
+**Hover** over the Docker image you want to run and click RUN to set up a container.
 
 ![dockerrunimage](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_dockerrun.png)
 
-A popup window will open after you click RUN and you **MUST** configure the container settings in order to be able to use all of the MoSeq2 package suite functionality.
+A popup window will open after you click RUN and you **MUST** configure the container settings to use all of MoSeq2's functionalities.
 
-- `Container Name` sets the name of the container. You can name the container with whatever name of your choice. In the example below, we named the container "moseq".
+Container settings:
+- `Container Name`: sets the name of the container.
+  - Name the container with any name of your choice, but spaces and special characters are not allowed. In the example below, we named the container "moseq".
 
-- `Local Host` in `Ports` specifies the port used to connect to the Jupyter notebook. You can use any port that's not already in use. For simplicity, we recommend choosing "8888" or "12345". In the example below, we set it to be "12345".
+- `Ports`: allows us to map network traffic from the container to the local computer.
+The MoSeq2 Docker image specifies 2 main ports to map: `8786` and `8787`, as seen in the image below.
+When you open this dialog, you might notice that only one port is visible.
+Click the "+" button on the right to reveal the second port.
+The first port (`8786`) will connect you to the MoSeq jupyter notebooks within the Docker container.
+The second port (`8787`) will connect you to the dask dashboard instantiated during the PCA step.
+It is less important, but useful for debugging.
+  - Type a port number in each text box on the left. 
+You can use any port that's not already in use, but for simplicity, you can use `8786` and `8787` for each port, respectively. In the example below, we set the first port to be `12345` and the second port to `8787`.
 
-- `Host Path` in `Volumes` mounts (connects) the data folder to the container. You can click the `...` in the text field to select the folder that contains your data. In the example below, the path points to `example_data` on the Desktop.
+- `Host Path`: connects the data folder on your local machine to the container.
+  - Click the `...` in the text field to select the folder that contains your project data.
+In the example below, the path points to `example_data` on the Desktop.
 
-- `Container Path` in `Volumes` specifies the folder in the container that the data folder connects to. You **MUST** type "/data" into the input box like the example below, or the Docker container won't function correctly.
+- `Container Path`: specifies the folder within the container that the data folder connects to.
+  - You **MUST** type "/data" into the input box like the example below, or the Docker container won't function correctly.
 
-
+<!-- TODO: add image showing plus button for ports -->
 ![dockercontainerconfig](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_dockerrunsetting.jpg)
 
+Note:
+You can create multiple containers from the same Docker image, as long as they have different names.
+You can also have multiple containers from different MoSeq2 Docker images.
+Since each container is mapped to a specific data folder, we recommend that you **create a separate container for each MoSeq2 project**.
+
 ## Step 7: Open the Jupyter notebooks
-This step opens a browser to interact with the Jupyter notebooks to use the MoSeq2 package suite on your data.
+This step opens a browser to interact with the Jupyter notebooks and use the MoSeq2 package suite on your data.
 
 Click on the `Containers/Apps` tab to locate the running container. Hover over the running container and click the `OPEN IN BROWSWER` button to open your browser and use the Jupyter notebooks. 
 
 ![containerrunning](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_containerrunning.jpg)
 ![containerruninggif](https://github.com/dattalab/moseq2-app/blob/release/media/docker/openbrowser.gif)
 
-Input "moseq" as the password when Jupyter prompts you to input a password.
+Input `moseq` as the password when Jupyter prompts you for one.
 
 ![jupyterpassword](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_jupyterpassword.jpg)
 
-After inputting the password "moseq", you should see:
-1. 4 MoSeq notebooks (files with the extension `.ipynb`) that were copied into your data folder
+After inputting the password `moseq`, you should see:
+1. 3 MoSeq notebooks (files with the extension `.ipynb`) that were copied into your data folder
 2. the contents of your local data folder. In the example shown below, the data folder contains 20 recording sessions from our [["small dataset" example|Download Test Data]].
 
 ![jupyterhome](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_jupyterhome.jpg)
 
-Click on one of the notebooks to start running it and to try using MoSeq2 package suite!
-## Step 8: [Optional] Use the command-line interface (CLI) from the container
-The container includes the CLI in the MoSeq2 package suite if you also want to use the CLI tools. Open a Command Prompt or a PowerShell and run the following command to start a `bash` shell from a running container:
+Open the extraction and modeling notebook to begin using the MoSeq2 package!
+
+## Step 8: [Optional] Using the command-line interface (CLI) from the container
+The container includes the MoSeq2 CLI if you prefer that mode of working with MoSeq.
+Open Command Prompt or PowerShell and run the following command to start a `bash` shell from a running container:
 ```bash
 docker exec -it <container name> /bin/bash
 ```
-In our example, we named our container "moseq", so we run the following command to start a `bash` shell:
+We previously named our container "moseq" in the example above, so we run the following command to start a `bash` shell in the "moseq" container:
 ```bash
 docker exec -it moseq /bin/bash
 ```
 
 ![cliterminal](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_cliterminal.png)
-Alternatively, you can hover over the running container and click the `CLI` button to open a `sh` shell.
+Alternatively, you can hover over the running container and click the `CLI` button to open a `sh` shell (`sh` has fewer convenient features so we recommend the approach above).
 
 ![cli](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_cli_button.jpg)
 
-You can verify that all the MoSeq2 related packages are in the container by checking the version number of each package. You can print the version number of each package by running the following commands:
+Although not necessary, you can verify that all the MoSeq2 related packages are in the container by printing the version number of each package in the CLI.
 ```bash
 moseq2-extract --version
 # moseq2-extract, version 1.0.1b0
@@ -181,4 +205,5 @@ You can pull the latest version of the MoSeq container image or delete the image
 ![Docker Image Overview](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_dockerimglist.jpg)
 
 ## Try out MoSeq with some test data
-Now you should have MoSeq installed in your environment. If you want to explore MoSeq functionalities, check out the guide for [[downloading test data|Download Test Data]]. 
+Now you should have MoSeq installed in your environment.
+If you want to explore MoSeq on your own, check out the guide for [[downloading test data|Download Test Data]]. 
