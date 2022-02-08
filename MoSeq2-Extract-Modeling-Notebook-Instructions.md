@@ -40,9 +40,10 @@ __Note: if your data was acquired using an Azure Kinect, you will not have `dept
     
 ```
 
-To run the notebooks, in Terminal, navigate to the directory with the notebooks, run `jupyter notebook` to start the Jupyter server. You can read more about how to run code in Juypter Notebooks in [the official documentation](https://jupyter-notebook.readthedocs.io/en/stable/examples/Notebook/Running%20Code.html).
+To run the notebooks, in Terminal, navigate to the directory with the notebooks, run `jupyter notebook` to start the Jupyter server.
+You can read more about how to run code in Juypter Notebooks in [the official documentation](https://jupyter-notebook.readthedocs.io/en/stable/examples/Notebook/Running%20Code.html).
 
-During project setup, the notebook generates or restores variables from `progress.yaml` ([more information](Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#progressyaml-file)]) and `config.yaml` ([more information](Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#configyaml-file)), and downloads the pre-trained flip classifier model file for extraction if the file doesn't exist yet.
+During project setup, the notebook generates or restores variables from `progress.yaml` ([more information](Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#progressyaml)) and `config.yaml` ([more information](Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#configyaml)), and downloads the pre-trained flip classifier model file for extraction if the file doesn't exist yet.
 
 # Raw Data Extraction
 There is no further action needed when you see the following warnings:
@@ -57,7 +58,7 @@ There is no further action needed when you see the following warnings:
 
 **Instructions:**
 - **Run the following cell** to initialize the Arena detection widget. The cell renders a control panel to configure parameters for detecting the arena.
-- By default the widget selects the first session in your dataset, sorted alphanumerically.
+- By default the widget selects the first session folder in your dataset, sorted alphanumerically.
 - Adjust the depth range for detecting the floor of the arena.
 - Adjust the dilation iterations to include more of the wall of the arena.
 - Click the `Compute arena mask` button to compute and display the mask for the detected floor given the parameters. The displayed mask won't recompute and refresh when you change the parameters unless you click the button.
@@ -152,6 +153,15 @@ If you want to re-extract or exclude the outlier sessions and you are not able t
 Fit PCA to your extracted data to determine the principal components (PCs) that explain the largest possible variance in your dataset.
 The PCs should look smooth and well-defined and should explain >90% of the variance in the dataset with 10 PCs.
 This is important because we want to distill most of the pose information present in our depth videos into a low-dimensional representation while also removing unwanted noise.
+
+**Note:** sometimes dask (the package we use for fitting PCA) will terminate unexpectedly during the PC fitting steps.
+This happens more frequently when any of the following conditions are met:
+- running PCA with very large datasets
+- using a lot of workers when running PCA locally. This isn't an issue when requesting workers on a SLURM cluster.
+- running PCA on your local computer
+- running PCA on a computer with low memory specifications
+
+If you encounter these issues locally, try running PCA again after adjusting some of your resource settings.
 
 ### PCA Parameters
 - `config_data['overwrite_pca']` is a boolean that specifies whether we overwrite the existing PCA results. `config_data['overwrite_pca'] = False` means no overwriting. 
@@ -273,15 +283,6 @@ alpha and gamma control the rate of dispersion for data in the Hierarchical Diri
 __Note: if loading a model checkpoint, ensure the modeling parameters (especially the selected groups) are identical to that of the checkpoint. Otherwise, the model will fail.__
 
 You can find the file structure after fitting the AR-HMM model [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-training-the-ar-hmm-model).
-
-## Finding Best Model Fit
-Get best model fit is used to determine whether the trained model has captured median syllable durations that match the principal components' changepoints. If there are more than one trained model in `progress_paths['base_model_path']`, the feature returns the best model that matches the principal components' changepoints from a list of models.
-
-The command supports comparison concerning two objectives: `duration` and `jsd`. `duration` finds the model where **the median syllable duration** best matches that of the principal components' changepoints. `jsd` finds the model where **the distribution of syllable durations** best match that of the principal components' changepoints.
-
-If there are multiple models in the inputted folder, then the outputted figure will plot multiple **dashed** distribution curves representing distributions of unselected models and 2 __solid__ distribution curves that show the "Best"/chosen model and the principal compoments' changepoint durations.
-
-![best model fit](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/best_model_fit.jpg)
 
 ## Continue to the analysis notebook
 

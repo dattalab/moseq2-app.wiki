@@ -40,6 +40,15 @@ To run the notebooks, in Terminal, navigate to the directory with the notebooks,
 
 **Note: this notebook uses `progress.yaml` to keep track of all the necessary paths.** Please ensure you run the `Load Progress` cell before running any analysis modules. If the PCA and modeling steps are done uing the Command Line Interface, set `init = True` and `overwrite = True` in `progress_paths = restore_progress_vars(progress_file=progress_filepath, init = False, overwrite = False)`.
 
+## Finding Best Model Fit
+Get best model fit is used to determine whether the trained model has captured median syllable durations that match the principal components' changepoints. If there are more than one trained model in `progress_paths['base_model_path']`, the feature returns the best model that matches the principal components' changepoints from a list of models.
+
+The command supports comparison concerning two objectives: `duration` and `jsd`. `duration` finds the model where **the median syllable duration** best matches that of the principal components' changepoints. `jsd` finds the model where **the distribution of syllable durations** best match that of the principal components' changepoints.
+
+If there are multiple models in the inputted folder, then the outputted figure will plot multiple **dashed** distribution curves representing distributions of unselected models and 2 __solid__ distribution curves that show the "Best"/chosen model and the principal compoments' changepoint durations.
+
+![best model fit](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/best_model_fit.jpg)
+
 # Compute Syllable Statistics
 Compute Syllable Statistics section produce 2 dataframes: `scalar_df` and `mean_df`. The two dataframes are used to generate the behavioral summary, which we call the fingerprint.
 
@@ -150,8 +159,10 @@ Find sequences of behavior,e.g. bigrams, at different usage/transition probabili
 
 **Note: Nodes outside the threshold will be hidden.**
 
-## Generate Behavioral Summary (Fingerprints)
-Fingerprints summarize behavior by showing distributions of MoSeq scalar values and MoSeq syllables. The plots are generated using `scalar_df` and `mean_df` above. The `n_bins` variables control the number of bins to bin the scalar values and the MoSeq column shows the values by syllables.
+# Fingerprint plots
+Fingerprint plots summarize behavior by showing distributions of MoSeq scalar values and MoSeq syllables.
+The plots are generated using `scalar_df` and `mean_df` above.
+The `n_bins` variables control the number of bins to bin the scalar values and the MoSeq column shows the values by syllables.
 
 If there is no `sklearn.preprocessing` object passed into the function, the unscaled raw percentage usages within each bin and each MoSeq syllable will be plotted, as shown below.
 ![Fingerprint no preprocessor](https://github.com/dattalab/moseq2-app/blob/release/media/fingerprint_noscale.png)
