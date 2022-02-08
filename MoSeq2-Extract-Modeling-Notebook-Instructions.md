@@ -42,7 +42,7 @@ __Note: if your data was acquired using an Azure Kinect, you will not have `dept
 
 To run the notebooks, in Terminal, navigate to the directory with the notebooks, run `jupyter notebook` to start the Jupyter server. You can read more about how to run code in Juypter Notebooks in [the official documentation](https://jupyter-notebook.readthedocs.io/en/stable/examples/Notebook/Running%20Code.html).
 
-During project setup, the notebook generates or restores variables from `progress.yaml` ([more information(https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#progressyaml-file)]) and `config.yaml` ([more information](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#configyaml-file)), and downloads the pre-trained flip classifier model file for extraction if the file doesn't exist yet.
+During project setup, the notebook generates or restores variables from `progress.yaml` ([more information](Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#progressyaml-file)]) and `config.yaml` ([more information](Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#configyaml-file)), and downloads the pre-trained flip classifier model file for extraction if the file doesn't exist yet.
 
 # Raw Data Extraction
 There is no further action needed when you see the following warnings:
@@ -50,7 +50,8 @@ There is no further action needed when you see the following warnings:
 ![sklearn2](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/warning3.png)
 
 ## Interactive Arena Detection Tool
-**Running IInteractive Arena Detection Tool is optional.** If the Interactive Arena Detection Tool is not run, the default parameters in `config.yaml` file will be used in the extraction step. You can find the file structure after running this tool [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-running-interactive-arena-detection-tool).
+<!-- what this tool is used for, and what it does -->
+**Running this tool is optional, but recommended.** If the Interactive Arena Detection Tool is not run, the default parameters in `config.yaml` file will be used in the extraction step. You can find the file structure after running this tool [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-running-interactive-arena-detection-tool).
 
 ![interactive arena](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/interactive_arena.gif)
 
