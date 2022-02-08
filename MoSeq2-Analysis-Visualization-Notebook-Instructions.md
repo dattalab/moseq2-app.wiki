@@ -97,6 +97,20 @@ This dataframe contains the following columns:
 | onset                | indicates the onset of a syllable (1/True = start of syllable)                        | NA           |
 | syllable index       | syllable index                                                                        | NA           |
 
+### Sorting syllable labels
+
+Syllables are arbitrarily labeled 0-100 (assuming the `max-states` parameter is set to 100).
+During the training process, the AR-HMM settles upon a random subset of of these 100 labels to describe the data it sees.
+After training and applying an AR-HMM model to mouse data, we generally re-label syllables so assign meaning to those 100 labels.
+
+We apply two re-labeling schemes to the original syllable labels:
+1. Usage sort: we re-label syllables by how many times a mouse instantiates them, regardless of the syllable's duration.
+For example, if we have the set of original labels applied to 20 frames: `[2, 2, 2, 2, 10, 10, 2, 2, 2, 5, 5, 5, 5, 5, 5, 10, 10, 2, 2, 2]` then the usage sort will say syllable 2 was instantiated 3 times, syllable 5 - 1 time, syllable 10 - 2 times.
+The new mapping would look like the following: 2 -> 0, 10 -> 1, 5 -> 2, and the new sequence would look like: `[0, 0, 0, 0, 1, 1, 0, 0, 0, 2, 2, 2, 2, 2, 2, 1, 1, 0, 0, 0]`.
+2. Frames sort: we re-label syllables by how many frames are assigned each label. Generally, the two sortings result in similar mappings.
+If we use the same set of original labels as in 1., syllable 2 is assigned to 10 frames, syllable 5 - 6 frames, syllable 10 - 4 frames.
+The new mapping: 2 -> 0, 5 -> 1, 10 -> 2. The new sequence: `[0, 0, 0, 0, 2, 2, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 0, 0, 0]`.
+
 ## `mean_df`
 `mean_df` is a dataframe of the average syllable-scalar values for all the features included in `scalar_df` grouped by the resorted syllable labels, model groups, and UUIDs. This dataframe will be used to plot mean syllable statistics and perform hypothesis testing. The cell output in the notebook shows a preview of the top 5 rows in the dataframe, with `mean_df.head()`.
 

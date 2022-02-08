@@ -44,6 +44,9 @@ To run the notebooks, in Terminal, navigate to the directory with the notebooks,
 You can read more about how to run code in Juypter Notebooks in [the official documentation](https://jupyter-notebook.readthedocs.io/en/stable/examples/Notebook/Running%20Code.html).
 
 During project setup, the notebook generates or restores variables from `progress.yaml` ([more information](Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#progressyaml)) and `config.yaml` ([more information](Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#configyaml)), and downloads the pre-trained flip classifier model file for extraction if the file doesn't exist yet.
+**NOTE:** if you upgrade MoSeq (either through `pip/conda` or through Docker), make sure you generate new `config.yaml` and `session-config.yaml` files.
+Any changes to parameter names or addition of new parameters may cause errors.
+Simply rename your old config files to something like `config-backup.yaml` or `config.yaml.backup` so that you don't lose preset parameters, and MoSeq will generate new configs.
 
 # Raw Data Extraction
 There is no further action needed when you see the following warnings:
@@ -52,22 +55,58 @@ There is no further action needed when you see the following warnings:
 
 ## Interactive Arena Detection Tool
 <!-- what this tool is used for, and what it does -->
-**Running this tool is optional, but recommended.** If the Interactive Arena Detection Tool is not run, the default parameters in `config.yaml` file will be used in the extraction step. You can find the file structure after running this tool [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-running-interactive-arena-detection-tool).
+**Running this tool is optional, but recommended.**
+If the Interactive Arena Detection Tool is not run, the default parameters in `config.yaml` file will be used in the extraction step.
+You can find the file structure after running this tool [here](Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-running-interactive-arena-detection-tool).
+
+This tool allows you to visualize how changing the parameters used in the extraction step affect the detection of the arena floor and mouse extraction.
+Once you have settled upon a combination of parameters that produce a good arena mask and extraction, you can save them to be used for this session during the actual extraction step.
 
 ![interactive arena](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/interactive_arena.gif)
 
+### Computing the arena mask
+
 **Instructions:**
-- **Run the following cell** to initialize the Arena detection widget. The cell renders a control panel to configure parameters for detecting the arena.
+- **Run the cell** to initialize the Arena detection widget. The cell renders a control panel to configure parameters for detecting the arena.
 - By default the widget selects the first session folder in your dataset, sorted alphanumerically.
 - Adjust the depth range for detecting the floor of the arena.
-- Adjust the dilation iterations to include more of the wall of the arena.
-- Click the `Compute arena mask` button to compute and display the mask for the detected floor given the parameters. The displayed mask won't recompute and refresh when you change the parameters unless you click the button.
+- Adjust the dilation iterations to expand or shrink the floor mask.
+- You must click the `Compute arena mask` button to apply any new parameter changes to computing the mask, as it doesn't automatically recompute the mask.
 - Check the "Show advanced arena mask parameters" checkbox to display more advanced arena mask parameters and you can find more information about the parameters by running the CLI `moseq2-extract extract --help`. You can find documentation for CLI [here](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#extract-data).
+
+### Computing a test extraction
+
 - If you like the arena mask, click the `Compute extraction` button to extract a subset of the data.
+
+### Saving parameters
+
 - Once you are satisfied with the extraction, click the `Save parameters...` button to move on to the next session and save this session's parameters.
 
 ## Extract sessions
-Each session could take a while to extract and when the data extraction is run in the notebook, the sessions are extracted serially. If you have access to high-performance computing clusters with Slurm, you can run data extraction for each session in parallel using Slurm to speed up the process. You can find the instructions [here](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#extract-data). However if you are running the data extraction locally and don't have access to Slurm, plan for a long waiting time in the extraction step.
+Each session takes a while to extract if the data is extracted locally, and each extraction is run serially.
+A 30-minute session typically takes about 10 minutes to extract using default settings.
+When running locally, extractions occur serially so plan to wait accordingly.
+
+However, if you are running MoSeq from a computing cluster that runs Slurm, you can extract sessions in parallel.
+
+### Extracting sessions in parallel with Slurm
+This section only applies to users running MoSeq on a computing cluster with Slurm.
+
+To extract data using Slurm, modify the following keys within the `config_data` dictionary:
+
+| key          | default   | description                                                                                                                          |
+|--------------|-----------|--------------------------------------------------------------------------------------------------------------------------------------|
+| cluster_type | 'local'   | can either be "local" or "slurm" if set to slurm, Moseq understands to submit extraction jobs to Slurm for parallel execution.       |
+| partition    | 'short'   | the partition on Slurm to submit your job to. This is specific to the Slurm cluster you're using.                                    |
+| memory       | '5GB'     | the amount of memory to request for an extraction job.                                                                               |
+| ncpus        | 1         | the number of CPUs to request for an extraction job. 1 CPU is enough, because the extraction runs on a single process.               |
+| wall_time    | '3:00:00' | the amount of time you expect the extraction job to run. You should request a bit more time than actual extraction time as a buffer. |
+| run_cmd      | False     | Flag used to automatically submit the Slurm jobs. Set to `True` to submit jobs within the notebook.                                  |
+| prefix       | ''        | A command to run before starting the extraction. For example, if MoSeq is installed on a specific conda environment, you should activate the conda environment first. In this case, `prefix` could be set to `'source ~/.bashrc; conda activate moseq2-app;'` |
+| extract_out_script | 'extract_out.sh' | File name to store the actual extraction commands used. |
+
+The `partition`, `memory`, `ncpus`, and `wall_time` keys are passed directly to Slurm, so should be formatted as such.
+Look at their documentation for more information about formatting.
 
 ### Run Extraction Validation Tests
 Below we show an example of the extaction validation test.
