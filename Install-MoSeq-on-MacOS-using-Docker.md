@@ -121,9 +121,12 @@ In the example below, the path points to `example_data` on the Desktop.
 ![dockercontainerconfig](https://github.com/dattalab/moseq2-app/blob/release/media/docker/containerrunsetting.jpg)
 
 Note:
-You can create multiple containers from the same Docker image, as long as they have different names.
-You can also have multiple containers from different MoSeq2 Docker images.
-Since each container is mapped to a specific data folder, we recommend that you **create a separate container for each MoSeq2 project**.
+- You can create multiple containers from the same Docker image, as long as they have different names.
+- You can also have multiple containers from different MoSeq2 Docker images.
+- Since each container is mapped to a specific data folder, we recommend that you **create a separate container for each MoSeq2 project**.
+- Multiple containers mapped to the same port **cannot** be running at the same time. If you create multiple containers, they must either:
+  - map to different, unique ports on your local computer (which allows you to use the containers simultaneously)
+  - be run individually, stopping one container to start the other
 
 ## Step 7: Open the Jupyter notebooks
 This step opens a browser to interact with the Jupyter notebooks and use the MoSeq2 package suite on your data.
