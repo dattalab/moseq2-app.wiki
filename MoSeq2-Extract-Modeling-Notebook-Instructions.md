@@ -287,4 +287,4 @@ If there are multiple models in the inputted folder, then the outputted figure w
 Congrats, you've just completed the extraction and modeling steps of the MoSeq pipeline!
 
 Once you have extracted and modeled your data, move on to the [MoSeq2 Analysis Visualization Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/MoSeq2-Extract-Modeling-Notebook.ipynb)
-and read instructuions on the [wiki](MoSeq2-Analysis-Visualization-Notebook-Instructions.md) to analyze and interpret your results.
+and read instructions on the [wiki](MoSeq2-Analysis-Visualization-Notebook-Instructions) to analyze and interpret your results.
