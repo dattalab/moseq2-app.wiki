@@ -1,7 +1,7 @@
 # Overview
 MoSeq2 Extract Modeling Notebook has 3 parts, extraction, PCA, and AR-HMM Modeling. These more detailed instructions are complementary to the instructions in the notebook. This notebook should be run linearly.
 
-**Note: Please use Chrome to interact with the Jupyter notebooks.**
+**Note: Please use Chrome to interact with the Jupyter notebooks. The widgets are not supported in other browsers.**
 
 # Project Setup
 If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your MoSeq container is running. The MoSeq2 package suite uses specific versions of Python packages so you will run into warnings when yourun certain cells. There is no further action needed when you see the warnings and you don't need to worry about them. When running the `Check MoSeq Versions` cell, the following warning can be ignored:
@@ -66,21 +66,39 @@ Once you have settled upon a combination of parameters that produce a good arena
 
 ### Computing the arena mask
 
-**Instructions:**
 - **Run the cell** to initialize the Arena detection widget. The cell renders a control panel to configure parameters for detecting the arena.
-- By default the widget selects the first session folder in your dataset, sorted alphanumerically.
+- By default the widget selects the first unextracted session folder in your dataset, sorted alphanumerically.
+
+The most common parameters are displayed in the arena mask section. 
+
 - Adjust the depth range for detecting the floor of the arena.
 - Adjust the dilation iterations to expand or shrink the floor mask.
-- You must click the `Compute arena mask` button to apply any new parameter changes to computing the mask, as it doesn't automatically recompute the mask.
-- Check the "Show advanced arena mask parameters" checkbox to display more advanced arena mask parameters and you can find more information about the parameters by running the CLI `moseq2-extract extract --help`. You can find documentation for CLI [here](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#extract-data).
+- Once finished adjusting parameters, click the `Compute arena mask` button to apply any new parameter changes and (re)compute the mask.
+
+If adjusting the common parameters didn't produce a satisfactory arena mask, you can display advanced parameters by clicking the "Show advanced arena mask parameters" checkbox.
+
+Adjust these parameters until the desired arena mask is produced.
+Note: the arena mask algorithm produces a selection of candidate arena masks, and sorts them based on mask size, shape, and distance to the center of the arena.
+If the desired mask isn't the first mask that is displayed, try cycling through some of the other candidate masks, using the `Mask Index` parameter.
 
 ### Computing a test extraction
 
-- If you like the arena mask, click the `Compute extraction` button to extract a subset of the data.
+If you like the arena mask, click the `Compute extraction` button to test extraction on a subset of the data.
+Use the `Display frame` slider to scroll through extracted frames from the test extraction.
+
+Generally the default parameters work well, but if you need to further adjust extraction parameters, click the `Show advanced extraction parameters` checkbox to reveal the other parameters you can fine tune.
 
 ### Saving parameters
 
-- Once you are satisfied with the extraction, click the `Save parameters...` button to move on to the next session and save this session's parameters.
+Once you are satisfied with the extraction, click the `Save parameters...` button to move on to the next session and save this session's parameters.
+Your session-specific parameter settings will be saved into the `session_config.yaml` file and are used during the extraction step.
+
+- Clicking the `Save session parameters` button writes the session-specific parameters to the `session_config.yaml` file only.
+The widget will remain on the current session.
+- Clicking the `Save sesssion parameters and move to next` writes the session-specific parameters to the `session_config.yaml` file, moves on to the next session, and computes the arena mask and sample extraction for the new session given the current parameters.
+
+**Note:** selecting a different session does not automatically compute the arena mask or extraction.
+You still must click either `Compute arena mask` or `Compute extraction`.
 
 ## Extract sessions
 Each session takes a while to extract if the data is extracted locally, and each extraction is run serially.
@@ -213,14 +231,17 @@ If you encounter these issues locally, try running PCA again after adjusting som
 - `config_data['dask_port']` is the port to which Dask send the Diagnostics Dashboard to. `config_data['dask_port'] = '8787'` means the port number is 8787 and we recommend you leave this parameter unchange.
 - `config_data['nworkers']` is the number of workers for computing PCA. `config_data['nworkers'] = 1` means there is 1 worker for computing PCA and we recommend using 1 worker when running PCA locally. When running PCA on Slurm, the number of workers represent the number of spawned Slurm jobs.
 
-# Slurm parameters
-- `config_data['cluster_type']` specifies the platform the modeling process runs on. `config_data['cluster_type'] = 'local'` means the training is run locally. We currently also supported `config_data['cluster_type'] = 'slurm'`.
-- `config_data['partition']` specifies the name of the partition. `config_data['partition'] = 'short'` means the "short" partition is used.
-- `config_data['memory']` specifies the memory to be requested per worker. `config_data['memory'] = '40GB'` requests 40GB of memory for each worker.
-- `config_data['cores']` specifies the number of cores per worker. `config_data['cores'] = 1` requests 1 CPU core for each worker.
-- `config_data['wall_time']` specifies the requested time of the process. `config_data['wall_time'] = '01:00:00'` requests 1 hour of computing time for each worker.
+### PCA Slurm parameters
 
-Note: You may see warning messages that say: `distributed.worker - WARNING - Memory use is high but worker has no data to store to disk. Perhaps some other process is leaking memory? Process memory: X GB -- Worker memory limit: Y GB`. This message doesn't mean there is an error and you can ignore the warning message as long as the kernel is still running. If you experience kernel death in the PCA step, we recommend you run the PCA step in the CLI and you can find the instructions [here](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#pca).
+Refer to the Slurm parameters in the [extraction section](#Extracting-sessions-in-parallel-with-Slurm), as they similarly apply here.
+The only difference is that the `nworkers` parameter refers to either the number of CPUs used locally, or the number of batched Slurm jobs when used via Slurm.
+
+Note: You may see warning messages that say: `distributed.worker - WARNING - Memory use is high but worker has no data to store to disk. Perhaps some other process is leaking memory? Process memory: X GB -- Worker memory limit: Y GB`.
+This message doesn't mean there is an error and you can ignore the warning message as long as the kernel is still running.
+
+PCA is a resource-intensive step and in some cases, the kernel in Jupyter may die before the PCA step finishes.
+If you continue to experience a dead kernel after adjusting your resources as described in the [wiki](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#pca), please run the Fitting PCA step and Computing Principal Component Scores step in the CLI.
+Find the CLI instructions in the wiki [here](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#pca).
 
 ![pca warning](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/memleak.png)
 

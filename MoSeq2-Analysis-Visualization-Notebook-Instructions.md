@@ -118,7 +118,11 @@ The new mapping: 2 -> 0, 5 -> 1, 10 -> 2. The new sequence: `[0, 0, 0, 0, 2, 2, 
  For example, for `00000 11110 11111`, when `count = 'usage'`, syllable 0 will be 0.5 and syllable 1 will be 0.5 because RLE for the sequence would be `0101`. When `count = 'frames'`, syllable 0 will be 0.4 and syllable 1 will be 0.6. 
 
 # Interactive Syllable Labelling
-Interactive Syllable Labelling is for assigning behavioral labels and short descriptions to syllables by observing the crowd movies and the Syllable Info table. This widget will automatically generate crowd movies and store them in a folder called `crowd_movies` in the model-specific subfolder, specified in `model_session_path` in the progress.yaml file. A `syll_info.yaml` will be generated in the model-specific subfolder to record the syllable names and short descriptions.
+Interactive Syllable Labelling is for assigning behavioral labels and short descriptions to syllables by observing the crowd movies and the Syllable Info table.
+This widget will automatically generate crowd movies and store them in a folder called `crowd_movies` in the model-specific subfolder, specified in `model_session_path` in the `progress.yaml` file.
+Note that syllables are relabeled by usage from here on out.
+A `syll_info.yaml` will be generated in the model-specific subfolder to record the syllable names and short descriptions.
+Use the contents of the `syll_info.yaml` file or the crowd movie file names to find the mapping from original syllable label to one relabeled by usage.
 
 ![Interactive Syllable Labeller](https://github.com/dattalab/moseq2-app/blob/release/media/photoisl.png)
 ### Instructions
@@ -130,7 +134,8 @@ Interactive Syllable Labelling is for assigning behavioral labels and short desc
 - Use `Next` and `Previous` to navigate between syllables and the syllable label and description will be automatically saved when using these buttons.
 
 # Interactive Syllable Statistics Graphing
-Interactive Syllable Statistics Graphing is for plotting different syllable statistics and their differences in the modeled groups. The dendrogram displayed below the statistics plot represents the hierarchically sorted pairwise distances between the given model's autoregressive matrices representing the syllables.
+Interactive Syllable Statistics Graphing is for plotting different syllable statistics and their differences in the modeled groups.
+The dendrogram displayed below the statistics plot represents the hierarchically sorted pairwise distances between the given model's autoregressive matrices representing the syllables.
 ![Interactive Stats Graphing](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/syll_usage.jpg)
 
 ### Instructions
@@ -155,6 +160,11 @@ Transitions between one syllable to another can also be referred to as bigrams.
 The row of the TM represents an incoming syllable, while the column represents the outgoing syllable.
 The value at a specific row and column position represents the frequency the incoming syllable transitions into the outgoing syllable, or the frequency of the bigram.
 
+TMs can be normalized in three ways:
+- bigram normalization: describes the absolute probability a bigram occurs within the dataset
+- row normalization: describes the probability that one syllable transitions into another (also known as outgoing probability)
+- column normalization: describes the probability that any syllable transitions into a specific syllable (also known as incoming probability)
+
 Transition analyses can help visualize gross changes in the structure of behavior between two experimental groups, especially when visualizing TMs in directed graph format.
 For example, certain syllables that frequently transition into one set of syllables in one experimental condition might transition into a completely different set in another experimental condition.
 
@@ -166,12 +176,11 @@ Find sequences of behavior,e.g. bigrams, at different usage/transition probabili
 ![Interactive Transition](https://github.com/dattalab/moseq2-app/blob/release/media/itrans.png)
 ### Instructions
 - Run the cell to launch the Interactive Syllable Transition Graphing Tool.
-- Use `Graph Layout` DropDown Menu to specify the graph layout and `Node Coloring` to specify the scalar value the node colors are based on.
+- Use `Graph Layout` dropdown menu to specify the graph layout.
 - Use the `Threshold Edge Weights` slider to select a range for syllable transition probabilities to display in the graphs.
 - Use the `Threshold Nodes by Usage` slider to select a range for syllable usages to display in the graphs.
-- Use the `Threshold Nodes by speed to select a range for syllable speed to display in the graphs. The slider below Node Coloring changes with the Node Coloring selection. 
 
-**Note: Nodes outside the threshold will be hidden.**
+Nodes outside these thresholds will be hidden.
 
 # Fingerprint plots
 Fingerprint plots summarize behavior by showing distributions of MoSeq scalar values and MoSeq syllables.
