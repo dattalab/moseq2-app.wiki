@@ -124,6 +124,9 @@ Note that syllables are relabeled by usage from here on out.
 A `syll_info.yaml` will be generated in the model-specific subfolder to record the syllable names and short descriptions.
 Use the contents of the `syll_info.yaml` file or the crowd movie file names to find the mapping from original syllable label to one relabeled by usage.
 
+**Note:** each time new crowd movies are created, the `syll_info.yaml` file get re-written.
+If you don't want this to happen, you must manually rename the `syll_info.yaml` file before re-running this widget. 
+
 ![Interactive Syllable Labeller](https://github.com/dattalab/moseq2-app/blob/release/media/photoisl.png)
 ### Instructions
 - Run the cell to launch the interactive Syllable Labelling Tool.
