@@ -3,6 +3,17 @@ MoSeq2 Extract Modeling Notebook has 3 parts, extraction, PCA, and AR-HMM Modeli
 These more detailed instructions are complementary to the instructions in the notebook.
 The notebook should be run linearly.
 
+The general process of using MoSeq is as follows:
+1. acquire data (depth video)
+2. organize data into a project-specific folder
+3. extract mouse from depth video
+4. aggregate data
+5. reduce dimensionality of data (PCA)
+6. model with AR-HMM
+7. analysis
+
+Each time you acquire and extract more data for a project after going through steps 1-7, we generally recommend re-doing steps 4-7.
+
 **Note: Please use Chrome to interact with the Jupyter notebooks. The widgets are not supported in other browsers.**
 
 # Project Setup
@@ -168,8 +179,16 @@ The video below is an example of a bad extraction. The mouse's head is not alway
 [[https://github.com/dattalab/moseq2-app/blob/release/media/bad_extraction.gif]]
 
 ## Aggregate extracted results
-Once all of your raw data recordings have been extracted and are of good quality, to simply keep track of all the training data, you should consolidate all the output files from extraction in a single folder called `aggregate_results/` and generate `moseq2-index.yaml` ([more information](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#moseq2-indexyaml-file)). You can find the file structure after aggregating results [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-aggregating-the-extraction-results).
+Once all of your raw data recordings have been extracted and are of good quality, to simply keep track of all the training data, you should consolidate all the output files from extraction in a single folder called `aggregate_results/` and generate `moseq2-index.yaml` ([more information](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#moseq2-indexyaml-file)).
+You can find the file structure after aggregating results [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-aggregating-the-extraction-results).
 
+If you add new sessions after running this step or any of the future steps, and you want to include them in your analyses, you will need to:
+- re-aggregate your data
+- re-run pca
+- train a new model
+
+**NOTE:** when aggregating data on this step, the `moseq2-index.yaml` file is re-genenerated if it is already present.
+If you have previously run the PCA step, you will need to re-supply the path to your pca scores file for use in future steps.
 
 ## Assign Groups
 The tool is intended for users to specify groups for the sessions interactively. The `group` field in the `moseq2-index.yaml` is used to store group labels, so the sessions can be grouped by experimental design for downstream analysis. Group labels in the `moseq2-index.yaml` can be used analyses comparing different cohorts or experimental conditions. Initially, all sessions are labeled "default" and the Group Setter tool below is used to assign group labels to sessions. This step requires that all your sessions have a metadata.json file containing a session name.
