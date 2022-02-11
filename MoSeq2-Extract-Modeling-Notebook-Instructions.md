@@ -1,5 +1,7 @@
 # Overview
-MoSeq2 Extract Modeling Notebook has 3 parts, extraction, PCA, and AR-HMM Modeling. These more detailed instructions are complementary to the instructions in the notebook. This notebook should be run linearly.
+MoSeq2 Extract Modeling Notebook has 3 parts, extraction, PCA, and AR-HMM Modeling.
+These more detailed instructions are complementary to the instructions in the notebook.
+The notebook should be run linearly.
 
 **Note: Please use Chrome to interact with the Jupyter notebooks. The widgets are not supported in other browsers.**
 
@@ -12,7 +14,7 @@ If you are using Conda, and the environment name is `moseq2-app`, please run `co
 We currently support `.dat`, `.tar.gz`, `.avi` and `.mkv`. You can read more about these depth data extensions [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#currently-supported-depth-file-extensions).
 
 ### Directory Structure
-Each MoSeq project is contained within a base directory and you can copy the MoSeq notebooks to the base directory and navigate to better organize the extraction, modeling, and analysis results. At this stage, the base directory should contain **separate subfolders** for each depth recording session, as shown below and you can read more about it [here](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#directory-structure):
+Each MoSeq project is contained within a base directory and you can copy the MoSeq notebooks to the base directory and navigate to better organize the extraction, modeling, and analysis results. At this stage, the base directory should contain **separate subfolders** for each depth recording session, as shown below (read more about it [here](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#directory-structure)):
 
 ```
 .                   
@@ -28,7 +30,7 @@ Each MoSeq project is contained within a base directory and you can copy the MoS
     └── └── metadata.json
 ```
 
-__Note: if your data was acquired using an Azure Kinect, you will not have `depth_ts.txt` or `metadata.json` in your session subfolders. MoSeq will automatically generate the necessary files.__ The directory structure would be the following:
+<!-- __Note: if your data was acquired using an Azure Kinect, you will not have `depth_ts.txt` or `metadata.json` in your session subfolders. MoSeq will automatically generate the necessary files.__ The directory structure would be the following:
 ```
 .
 └── <base_dir>/
@@ -38,7 +40,7 @@ __Note: if your data was acquired using an Azure Kinect, you will not have `dept
     ├── session_n/
     └── └── session_n.mkv
     
-```
+``` -->
 
 To run the notebooks, in Terminal, navigate to the directory with the notebooks, run `jupyter notebook` to start the Jupyter server.
 You can read more about how to run code in Juypter Notebooks in [the official documentation](https://jupyter-notebook.readthedocs.io/en/stable/examples/Notebook/Running%20Code.html).
