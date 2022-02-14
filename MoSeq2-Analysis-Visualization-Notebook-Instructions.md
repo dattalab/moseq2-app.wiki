@@ -201,7 +201,7 @@ The first plots the transition matrix itself
 
 while the second plots a representation of the transition matrix as a directed graph
 
-![tm graph](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/two_grouptm.jpg)
+![tm graph](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/two_grouptm.svg)
 
 ## Interpretation
 
