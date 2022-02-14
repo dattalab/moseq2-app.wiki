@@ -81,7 +81,7 @@ This dataframe contains the following columns:
 | velocity_2d_px       | mouse 2D velocity (x,y velocity)                                                      | pixels/frame |
 | velocity_3d_mm       | mouse 3D velocity (x,y,z velocity)                                                    | mm/frame     |
 | velocity_3d_px       | mouse 3D velocity (x,y,z velocity)                                                    | pixels/frame |
-| velocity_theta       | direction/angle of the velocity vector                                                | radians      | <!-- TODO: double-check this -->
+| velocity_theta       | direction/angle of the velocity vector                                                | radians      | <!-- TODO: double-check this. checked-->
 | width_mm             | mouse width                                                                           | mm           |
 | width_px             | mouse width                                                                           | pixels       |
 | dist_to_center_px    | distance between mouse center and arena center                                        | pixels       |
@@ -200,9 +200,10 @@ Find sequences of behavior,e.g. bigrams, at different usage/transition probabili
 - Use `Graph Layout` dropdown menu to specify the graph layout.
 - Use the `Threshold Edge Weights` slider to select a range for syllable transition probabilities to display in the graphs.
 - Use the `Threshold Nodes by Usage` slider to select a range for syllable usages to display in the graphs.
+- Hover over the nodes to display syllable information and the associated crowd movies.
 
 Nodes outside these thresholds will be hidden.
-<!-- TODO: are these all the instructions? -->
+<!-- TODO: are these all the instructions? yes -->
 
 # Fingerprint plots
 Fingerprint plots summarize behavior by showing distributions of MoSeq scalar values and MoSeq syllables.
@@ -226,7 +227,7 @@ If there is no `sklearn.preprocessing` object passed into the function, the unsc
 If an `sklearn.preprocessing` object such as `MinMaxScaler()`, the data will be scaled within a session, as shown below.
 ![fingerprint scaled minmax](https://github.com/dattalab/moseq2-app/blob/release/media/fingerprint_scaled_minmax.png)
 
-<!-- TODO: are there any more instructions for this widget here? -->
+<!-- TODO: are there any more instructions for this widget here? no. that all the params we expose to users-->
 
 <!-- 
 ## Linear Classifiers 

@@ -2,7 +2,6 @@
 - Demo with test datasets on [Google Colab](https://colab.research.google.com/drive/1WV97_Ko7qu6-l8sE03DCG6SRxcua_3eX?usp=sharing)
 - [Download test datasets](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data)
 
-<!-- TODO: update with Sherry's new video tutorials on youtube -->
 ## Video Tutorials
 **Installation**
 - Installing MoSeq on MacOS using Docker

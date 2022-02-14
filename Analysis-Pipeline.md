@@ -48,7 +48,7 @@ You don't have to choose just one, as they can be used interchangeably.
 | Can be used in bash scripts flexibly for automation and parallelization | Can be confusing for users that have never used a CLI |
 |                                                                         | Limited visualization and interactive capabilities    |
 
-<!-- TODO: are the following sentences true? -->
+<!-- TODO: are the following sentences true? yes, updated the CLI docs to improve clarity-->
 If you are interested in using the CLI for extraction and modeling, but using the interactive widgets in the Jupyter notebooks to find parameters and analyze results interactively, you can find more information in [extraction and modeling CLI documentation](Command-Line-Interface-for-Extraction-and-Modeling) and the [extraction and modeling](MoSeq2-Extract-Modeling-Notebook-Instructions) or [analysis](MoSeq2-Analysis-Visualization-Notebook-Instructions) notebook documentation.
 
 ## Useful Resources

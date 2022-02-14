@@ -33,7 +33,7 @@ Sign in to Docker Desktop as shown in the image below.
 ![docker sign in](https://github.com/dattalab/moseq2-app/blob/release/media/docker/docker_signin.jpg)
 
 ## Step 3: Configure Docker Resources
-<!---TODO: figure out minimum resource setting-->
+<!---TODO for later: figure out minimum resource setting-->
 Extraction and modeling steps in the MoSeq analysis pipeline can be resource-intensive.
 We recommend you configure the resources available to the container to maximize performance.
 It is possible to go to the next step if you don't want to configure resources, but we highly recommend it.
@@ -117,7 +117,7 @@ In the example below, the path points to `example_data` on the Desktop.
 - `Container Path`: specifies the folder within the container that the data folder connects to.
   - You **MUST** type "/data" into the input box like the example below, or the Docker container won't function correctly.
 
-<!-- TODO: add image showing plus button for ports -->
+![portplus](https://github.com/dattalab/moseq2-app/blob/release/media/docker/portplus.jpg)
 ![dockercontainerconfig](https://github.com/dattalab/moseq2-app/blob/release/media/docker/containerrunsetting.jpg)
 
 Note:
