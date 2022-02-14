@@ -337,7 +337,7 @@ Every Below we show the content in the progress.yaml file and what each field is
 | plot_path          | folder where most plots are saved, excluding the plots generated during the PCA step    |
 | session_config     | path to the session_config.yaml file (see below for description)                        |
 | syll_info          | path to the syll_info.yaml file (see below for description)                             |
-| df_info_path       | path to syllable statistics dataframe. Contains the same information as the [mean_df](Expected-Outputs-and-Interetation.md) but is saved in a different location and format. |
+| df_info_path       | path to syllable statistics dataframe. Contains the same information as the [mean_df](MoSeq2-Aanalysis-Visualization-Notebook-Instructions#mean_df) but is saved in a different location and format. |
 
 If your notebook kernel is shut down, you can load the progress file to 'restore' your progress. The progress file may **not** correctly track MoSeq pipeline operations that were executed outside this notebook (for example, if you were to run PCA using the command line interface). If necessary, you can manually modify the paths in the progress file or the corresponding `progress_paths` dictionary to access the output of these external operations.
 
