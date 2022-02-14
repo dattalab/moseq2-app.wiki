@@ -1,13 +1,11 @@
 # Overview
 <!-- This wiki page contains... -->
-MoSeq2 Analysis Visualization Notebook consists of interactive tools to analyze MoSeq model results.
-This notebook provides the following tools for analyzing behavior with MoSeq:
+The "MoSeq2 Analysis Visualization Notebook" contains interactive tools to analyze behavior via MoSeq, such
+- labeling syllables interactively
 - computing syllable statistics
-- interactive syllable labeling
-- interactive syllable statistics graphs
-- syllable transition analysis
+- visualizing how frequently syllables transition to one another
 
-This notebook doesn't have to be run linearly, but you must ALWAYS run the `Load Progress` section before running interactive tools in the notebook.
+You must ALWAYS run the `Load Progress` section before running interactive tools in the notebook.
 
 # Project Setup
 If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your MoSeq container is running. 
@@ -114,8 +112,10 @@ The new mapping: 2 -> 0, 5 -> 1, 10 -> 2. The new sequence: `[0, 0, 0, 0, 2, 2, 
 ## `mean_df`
 `mean_df` is a dataframe of the average syllable-scalar values for all the features included in `scalar_df` grouped by the resorted syllable labels, model groups, and UUIDs. This dataframe will be used to plot mean syllable statistics and perform hypothesis testing. The cell output in the notebook shows a preview of the top 5 rows in the dataframe, with `mean_df.head()`.
 
-**Notes:** In `compute_behavioral_statistics` function, `count` parameter can be either `'usage'` or `'frames'`. `'usage'` indicates that the syllables are computed by run-length encoding (RLE) and`'frames'` means syllables are counted by the number of frames.
- For example, for `00000 11110 11111`, when `count = 'usage'`, syllable 0 will be 0.5 and syllable 1 will be 0.5 because RLE for the sequence would be `0101`. When `count = 'frames'`, syllable 0 will be 0.4 and syllable 1 will be 0.6. 
+**Notes:** In the `compute_behavioral_statistics` function, the `count` parameter can be either set to `'usage'` or `'frames'`, which determines how syllables are re-labeled.
+See [above](#sorting-syllable-labels) for details on about each sorting.
+
+<!-- TODO: add columns and description of mean_df -->
 
 # Interactive Syllable Labelling
 Interactive Syllable Labelling is for assigning behavioral labels and short descriptions to syllables by observing the crowd movies and the Syllable Info table.
@@ -188,6 +188,17 @@ Nodes outside these thresholds will be hidden.
 # Fingerprint plots
 Fingerprint plots summarize behavior by showing distributions of MoSeq scalar values and MoSeq syllables.
 The plots are generated using `scalar_df` and `mean_df` above.
+
+## Interpretation
+
+These plots are useful for getting a gestalt of behavior across sessions, mice, and experimental groups, and can reveal general differences across experimental groups.
+The rows of each plot contain summary statistics for each session.
+The left-most plot indicates which experimental group each session is a part of.
+The four middle columns plot the distributions of scalar information, where larger numbers (brighter colors) indicate greater probability mass.
+The final right-most column plots syllable usage across all syllables (relabeled by usage or frames).
+
+## Instructions
+
 The `n_bins` variables control the number of bins to bin the scalar values and the MoSeq column shows the values by syllables.
 
 If there is no `sklearn.preprocessing` object passed into the function, the unscaled raw percentage usages within each bin and each MoSeq syllable will be plotted, as shown below.
@@ -195,6 +206,7 @@ If there is no `sklearn.preprocessing` object passed into the function, the unsc
 
 If an `sklearn.preprocessing` object such as `MinMaxScaler()`, the data will be scaled within a session, as shown below.
 ![fingerprint scaled minmax](https://github.com/dattalab/moseq2-app/blob/release/media/fingerprint_scaled_minmax.png)
+
 <!-- 
 ## Linear Classifiers 
 MoSeq syllables and MoSeq kinematic scalar values can be used to train linear classifiers to predict experimental groups. The linear classifier uses data from the summary dataframe in the fingerprint plot. If `n_bins` is set to `None`, the number of bins for the scalars matches the number of syllables, so that the scalar linear classifier and the MoSeq syllable classifier have compatible feature lengths. The `classifier_fingerprint` outputs a dictionary that stores the results from the linear classifier. 

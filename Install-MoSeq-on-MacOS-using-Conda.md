@@ -140,6 +140,19 @@ If you get an error and the commands do not print something similar as shown abo
 
 Additionally, refer to the [troubleshooting](Installation-Troubleshooting) section to see if we have a solution.
 
+## Step 9: (Optional) starting a Jupyter notebook
+
+Using Jupyter notebooks is optional if you prefer to use the command line interface (CLI), but is highly recommended because we provide interactive tools to aid in extraction or analysis.
+
+First, make sure you are in the MoSeq2 Conda environment:
+`conda activate moseq2-app`
+
+Next, copy the Jupyter notebooks provided in the `moseq2-app` repository to the project folder that contains data you would like to extract.
+For more information about how data should be organized for MoSeq, please see [this page](Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#Directory-Structures).
+
+Navigate to your project folder in the terminal, and run `jupyter notebook`.
+You should see a window pop up in your browser that lists the MoSeq notebooks and the folders that contain your data.
+
 ## Common failure modes
 **I input my GitHub password but I run into authentication errors**
 

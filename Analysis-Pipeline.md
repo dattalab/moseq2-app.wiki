@@ -48,11 +48,12 @@ You don't have to choose just one, as they can be used interchangably.
 |                                                                         | Limited visualization and interactive capabilities    |
 
 <!-- TODO: are the following sentences true? -->
-If you are interested in using the CLI for extraction and modeling, but using the interactive widgets in the Jupyter notebooks to find parameters and analyze results interactively, you can find more information in [CLI extraction and modeling documentation](Command-Line-Interface-for-Extraction-and-Modeling) and [Interactive Model Results Exploration Notebook documentation](Interactive-Model-Results-Exploration-Notebook-Instructions).
+If you are interested in using the CLI for extraction and modeling, but using the interactive widgets in the Jupyter notebooks to find parameters and analyze results interactively, you can find more information in [extraction and modeling CLI documentation](Command-Line-Interface-for-Extraction-and-Modeling) and the [extraction and modeling](MoSeq2-Extract-Modeling-Notebook-Instructions) or [analysis](MoSeq2-Analysis-Visualization-Notebook-Instructions) notebook documentation.
+
 ## Useful Resources
 - [Directory Structures and yaml Files in MoSeq Pipeline](Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline)
-  - [Directory Structures](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#directory-structures)
-  - [yaml Files in MoSeq Pipeline](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#yaml-files-in-moseq-pipeline)
+  - [Directory Structures](Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#directory-structures)
+  - [yaml Files in MoSeq Pipeline](Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#yaml-files-in-moseq-pipeline)
 - [Google Colab](https://colab.research.google.com/drive/1WV97_Ko7qu6-l8sE03DCG6SRxcua_3eX?usp=sharing)
   
 ## Try Our Test Data

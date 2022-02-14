@@ -10,6 +10,7 @@
 ## Overview
 
 Welcome to the MoSeq2 Wiki!
+MoSeq is a tool to extract mouse pose from depth video and model how pose evolves over time.
 The documentation should reflect the latest version of MoSeq2.
 If it does not, please [**submit an issue**](https://github.com/dattalab/moseq2-app/issues/new?assignees=&labels=bug&template=bug_report.md) describing where the documentation needs updating.
 Please [join our Slack channel](https://moseqworkspace.slack.com)! Once you join you'll be able to talk to the MoSeq team directly for help or information and talk to other community members about how you use MoSeq.
@@ -34,6 +35,9 @@ Many of MoSeq's interactive features require using a Jupyter notebook or Jupyter
 
 Read below for an overview of MoSeq2's documentation.
 You can find links for navigating the wiki in the sidebar too.
+
+**Note:** the current version of MoSeq works with depth video only.
+We hope to support other data types, such as keypoint tracking, in the future.
 
 # Hardware setup for data acquisition 
 
