@@ -8,7 +8,11 @@ The "MoSeq2 Analysis Visualization Notebook" contains interactive tools to analy
 You must ALWAYS run the `Load Progress` section before running interactive tools in the notebook.
 
 # Project Setup
-If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your MoSeq container is running. 
+
+<!-- do we need these lines? -->
+If you installed MoSeq2 via Conda, please activate the MoSeq environment and start a jupyter notebook in your project folder.
+If you are using the Docker container, please make sure your MoSeq container is running and connected to your project folder. 
+Make sure that the analysis notebook is copied into your project folder.
 
 To run this notebook, you need the following files in your data directory:
 - `progress.yaml` (the `progress.yaml` file that contains all the required MoSeq paths)
@@ -17,8 +21,6 @@ To run this notebook, you need the following files in your data directory:
 - `config.yaml` (configuration file that contains configured parameters throughout the MoSeq pipeline)
 - `_pca/` (PCA-related data generated from the PCA section)
 - `aggregate_results/` (aggregated session data)
-
-To better organize the extraction, modeling, and analysis results, you can copy the MoSeq notebooks to the base directory and navigate to the base directory using `cd`.
 
 At this stage, the base directory should contain the necessary files above, as shown below:
 ```
@@ -34,7 +36,6 @@ At this stage, the base directory should contain the necessary files above, as s
     └── aggregate_results/
 
 ```
-To run the notebooks, in Terminal, navigate to the directory with the notebooks, run `jupyter notebook` to start the Jupyter server. You can read more about how to run code in Juypter Notebooks in [the official documentation](https://jupyter-notebook.readthedocs.io/en/stable/examples/Notebook/Running%20Code.html).
 
 **Note: this notebook uses `progress.yaml` to keep track of all the necessary paths.** Please ensure you run the `Load Progress` cell before running any analysis modules. If the PCA and modeling steps are done uing the Command Line Interface, set `init = True` and `overwrite = True` in `progress_paths = restore_progress_vars(progress_file=progress_filepath, init = False, overwrite = False)`.
 
@@ -47,8 +48,11 @@ If there are multiple models in the inputted folder, then the outputted figure w
 
 ![best model fit](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/best_model_fit.jpg)
 
+<!-- Note about how this doesn't discriminate between models with the same kappa (i.e., model restarts)? -->
+
 # Compute Syllable Statistics
-Compute Syllable Statistics section produce 2 dataframes: `scalar_df` and `mean_df`. The two dataframes are used to generate the behavioral summary, which we call the fingerprint.
+This section produces two dataframes: `scalar_df` and `mean_df`.
+The two dataframes are used to generate behavioral summaries, which we call fingerprints, and are used generally for analysis.
 
 ## `scalar_df`
 `scalar_df` is a vertically stacked dataframe of scalar values measured during the extraction step, aligned with the model_labels and timestamps.
@@ -115,20 +119,24 @@ The new mapping: 2 -> 0, 5 -> 1, 10 -> 2. The new sequence: `[0, 0, 0, 0, 2, 2, 
 **Notes:** In the `compute_behavioral_statistics` function, the `count` parameter can be either set to `'usage'` or `'frames'`, which determines how syllables are re-labeled.
 See [above](#sorting-syllable-labels) for details on about each sorting.
 
-<!-- TODO: add columns and description of mean_df -->
+<!-- TODO: add columns and description of each column for mean_df -->
 
 # Interactive Syllable Labelling
+
 Interactive Syllable Labelling is for assigning behavioral labels and short descriptions to syllables by observing the crowd movies and the Syllable Info table.
 This widget will automatically generate crowd movies and store them in a folder called `crowd_movies` in the model-specific subfolder, specified in `model_session_path` in the `progress.yaml` file.
 Note that syllables are relabeled by usage from here on out.
 A `syll_info.yaml` will be generated in the model-specific subfolder to record the syllable names and short descriptions.
 Use the contents of the `syll_info.yaml` file or the crowd movie file names to find the mapping from original syllable label to one relabeled by usage.
 
+<!-- TODO: interpret crowd movies -->
+
 **Note:** each time new crowd movies are created, the `syll_info.yaml` file get re-written.
 If you don't want this to happen, you must manually rename the `syll_info.yaml` file before re-running this widget. 
 
 ![Interactive Syllable Labeller](https://github.com/dattalab/moseq2-app/blob/release/media/photoisl.png)
 ### Instructions
+
 - Run the cell to launch the interactive Syllable Labelling Tool.
 - Select a syllable from the `Syllable` dropdown menu to view the associated crowd movie and syllable info.
 - Use the `Playback Speed` slider to adjust the crowd movie playback speed to better observe the behavior associated with short/fast syllables.
@@ -136,10 +144,15 @@ If you don't want this to happen, you must manually rename the `syll_info.yaml` 
 - Click `Save Setting` to save the syllable label and description for later analysis.
 - Use `Next` and `Previous` to navigate between syllables and the syllable label and description will be automatically saved when using these buttons.
 
+<!-- TODO: talk about how we label syllables -->
+
 # Interactive Syllable Statistics Graphing
+
 Interactive Syllable Statistics Graphing is for plotting different syllable statistics and their differences in the modeled groups.
 The dendrogram displayed below the statistics plot represents the hierarchically sorted pairwise distances between the given model's autoregressive matrices representing the syllables.
 ![Interactive Stats Graphing](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/syll_usage.jpg)
+
+<!-- TODO: add interpretation of these plots -->
 
 ### Instructions
 - Run the cell to launch the Interactive Syllable Statistics Tool.
@@ -150,11 +163,14 @@ The dendrogram displayed below the statistics plot represents the hierarchically
     - If you have labeled the syllables, you can use specify the syllables you want to plot in the `Syllable to Display` field, such as "run", "walk" etc. The text input is not case-sensitive.
 - Select a threshold criterion from the "Threshold By" dropdown menu. Use the Thresholding Slider to include syllables with statistics within a specific value range.
 - Hover over the circle data points to display a pop-up window with additional syllable metadata.
+<!-- TODO: are these instructions accurate? -->
 
 # Syllable Transition Analysis
 
 The notebook contains two sections that display information on syllable transition statistics.
 The first plots the transition matrix itself **SHERRY ADD IMAGE OF TRANSITION MATRIX** while the second plots a representation of the transition matrix as a directed graph **SHERRY ADD IMAGE OF DIRECTED GRAPH TM**.
+
+<!-- TODO: sherry add images and replace text above pointing to image links -->
 
 ## Interpretation
 
@@ -171,6 +187,8 @@ TMs can be normalized in three ways:
 Transition analyses can help visualize gross changes in the structure of behavior between two experimental groups, especially when visualizing TMs in directed graph format.
 For example, certain syllables that frequently transition into one set of syllables in one experimental condition might transition into a completely different set in another experimental condition.
 
+<!-- TODO: add section about plotting the transition matrix itself -->
+
 ## Using the Syllable transition graph tool
 
 Interactive Syllable Transition Graph Tool is for exploring the behavioral transition space of your modeled groups.
@@ -184,6 +202,7 @@ Find sequences of behavior,e.g. bigrams, at different usage/transition probabili
 - Use the `Threshold Nodes by Usage` slider to select a range for syllable usages to display in the graphs.
 
 Nodes outside these thresholds will be hidden.
+<!-- TODO: are these all the instructions? -->
 
 # Fingerprint plots
 Fingerprint plots summarize behavior by showing distributions of MoSeq scalar values and MoSeq syllables.
@@ -206,6 +225,8 @@ If there is no `sklearn.preprocessing` object passed into the function, the unsc
 
 If an `sklearn.preprocessing` object such as `MinMaxScaler()`, the data will be scaled within a session, as shown below.
 ![fingerprint scaled minmax](https://github.com/dattalab/moseq2-app/blob/release/media/fingerprint_scaled_minmax.png)
+
+<!-- TODO: are there any more instructions for this widget here? -->
 
 <!-- 
 ## Linear Classifiers 
