@@ -119,7 +119,34 @@ The new mapping: 2 -> 0, 5 -> 1, 10 -> 2. The new sequence: `[0, 0, 0, 0, 2, 2, 
 **Notes:** In the `compute_behavioral_statistics` function, the `count` parameter can be either set to `'usage'` or `'frames'`, which determines how syllables are re-labeled.
 See [above](#sorting-syllable-labels) for details on about each sorting.
 
-<!-- TODO: add columns and description of each column for mean_df -->
+This dataframe contains the following columns:
+| column name          | description                                                                           | unit         |
+|----------------------|---------------------------------------------------------------------------------------|--------------|
+| angle                | the orientation of the mouse body                                                     | radians      |
+| area_mm              | the area of the mouse                                                                 | mm^2         |
+| area_px              | the area of the mouse                                                                 | pixels       |
+| centroid_x_mm        | center of the mouse (x coordinate)                                                    | mm           |
+| centroid_x_px        | center of the mouse (x coordinate)                                                    | pixels       |
+| centroid_y_mm        | center of the mouse (y coordinate)                                                    | mm           |
+| centroid_y_px        | center of the mouse (y coordinate)                                                    | pixels       |
+| height_ave_mm        | average height across the entire visible mouse                                        | mm           |
+| length_mm            | mouse length measured roughly across the spine                                        | mm           |
+| length_px            | mouse length measured roughly across the spine                                        | pixels       |
+| velocity_2d_mm       | mouse 2D velocity (x,y velocity)                                                      | mm/frame     |
+| velocity_2d_px       | mouse 2D velocity (x,y velocity)                                                      | pixels/frame |
+| velocity_3d_mm       | mouse 3D velocity (x,y,z velocity)                                                    | mm/frame     |
+| velocity_3d_px       | mouse 3D velocity (x,y,z velocity)                                                    | pixels/frame |
+| velocity_theta       | direction/angle of the velocity vector                                                | radians      | <!-- TODO: double-check this. checked-->
+| width_mm             | mouse width                                                                           | mm           |
+| width_px             | mouse width                                                                           | pixels       |
+| dist_to_center_px    | distance between mouse center and arena center                                        | pixels       |
+| timestamps           | averge frame timestamp in the syllable                                                | seconds      |
+| frame index          | average index of the frames in the syllable                                           | NA           |
+| usage                | syllable usage percentages                                                            | NA           |<!-- TODO-Win: could you double-check-->
+| duration             | syllable duration                                                                     | seconds      |<!-- TODO-Win: could you double-check-->
+| syllable key         | value the syllables are sorted by                                                     | NA           |
+| syllable             | syllable index                                                                        | NA           |
+
 
 # Interactive Syllable Labelling
 
@@ -163,14 +190,18 @@ The dendrogram displayed below the statistics plot represents the hierarchically
     - If you have labeled the syllables, you can use specify the syllables you want to plot in the `Syllable to Display` field, such as "run", "walk" etc. The text input is not case-sensitive.
 - Select a threshold criterion from the "Threshold By" dropdown menu. Use the Thresholding Slider to include syllables with statistics within a specific value range.
 - Hover over the circle data points to display a pop-up window with additional syllable metadata.
-<!-- TODO: are these instructions accurate? -->
+<!-- TODO: are these instructions accurate? yes -->
 
 # Syllable Transition Analysis
 
 The notebook contains two sections that display information on syllable transition statistics.
-The first plots the transition matrix itself **SHERRY ADD IMAGE OF TRANSITION MATRIX** while the second plots a representation of the transition matrix as a directed graph **SHERRY ADD IMAGE OF DIRECTED GRAPH TM**.
+The first plots the transition matrix itself
 
-<!-- TODO: sherry add images and replace text above pointing to image links -->
+![syllable transition](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/syll_transition_matrix.jpg)
+
+while the second plots a representation of the transition matrix as a directed graph
+
+![tm graph](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/amphetamine_tm_graph.jpg)
 
 ## Interpretation
 
