@@ -32,7 +32,6 @@
     - [[Analysis and visualization|Command-Line-Interface-for-Visualization]]
 
 - Troubleshooting and tips
-    - [[General troubleshooting|Troubleshooting-and-Tips]]
     - [Acquisition troubleshooting](https://github.com/dattalab/kinect2-nidaq/wiki/Troubleshooting)
     - [[Installation troubleshooting|Installation-Troubleshooting]]
     - [[Analysis troubleshooting|Analysis-Troubleshooting]]
