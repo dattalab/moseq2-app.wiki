@@ -6,6 +6,7 @@ Fitting the AR-HMM typically requires adjusting the `kappa` hyperparameter to ac
 
 Once you have a set of parameters for the model, for final model fitting, we recommend training 100 models with the same parameters and for ~1000 iterations. After all the models are trained, you can use get the best model fit to find the best model that matches the changepoints while capturing additional behavioral information.
 
+<!-- TODO: describe how to choose from the 100 model restarts here -->
 
 ## Get Best Model Fit
 
@@ -19,6 +20,4 @@ Below are examples of some comparative distributions that you can expect when us
 <img height=400 width=400 src="https://drive.google.com/uc?export=view&id=1B6R4AGsQHaddwJj-48Pbd_5ZHOZvpttp">
 
 <img height=400 width=400 src="https://drive.google.com/uc?export=view&id=1poLAAhNlAdM8T_1Ps6OMs6vNz03NGbgr">
-
-## Timing in Jupyter notebooks and CLI
-Extraction, PCA and modeling steps are slower in Jupyter notebook than CLI. Extraction in Jupyter notebooks are run serially and the extraction for multiple sessions can't be run in parallel. Similarly, PCA and modeling steps uses parallel computation that is on accessible in the CLI through high performance computing.
+<!-- TODO: is this section still necessary? -->

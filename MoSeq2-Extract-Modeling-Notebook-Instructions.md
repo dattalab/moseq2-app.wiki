@@ -8,11 +8,12 @@ The general process of using MoSeq is as follows:
 2. organize data into a project-specific folder
 3. extract mouse from depth video
 4. aggregate data
-5. reduce dimensionality of data (PCA)
-6. model with AR-HMM
-7. analysis
+5. assign group/experimental labels to each session
+6. reduce dimensionality of data (PCA)
+7. model with AR-HMM
+8. analysis
 
-Each time you acquire and extract more data for a project after going through steps 1-7, we generally recommend re-doing steps 4-7.
+Each time you acquire and extract more data for a project after going through steps 1-8, we generally recommend re-doing steps 4-8.
 
 **Note: Please use Chrome to interact with the Jupyter notebooks. The widgets are not supported in other browsers.**
 
@@ -101,6 +102,8 @@ Use the `Display frame` slider to scroll through extracted frames from the test 
 
 Generally the default parameters work well, but if you need to further adjust extraction parameters, click the `Show advanced extraction parameters` checkbox to reveal the other parameters you can fine tune.
 
+<!-- TODO: somewhere we need to enumerate and describe what each extraction parameter does -->
+
 ### Saving parameters
 
 Once you are satisfied with the extraction, click the `Save parameters...` button to move on to the next session and save this session's parameters.
@@ -149,15 +152,19 @@ Warning Interpretations:
 - size_anomaly: The session has over 5% of the total frames where the mouse area is smaller than 2 standard deviations of the mean mouse area.
 - dropped_frames: The session has over 5% of the total frames dropped. We recommend going through the extracted data to see if all the dropped frames are clustered together or scattered throughout the session. If all the dropped frames are clustered together, you may want to split the session into two to exclude the dropped frames.
 - corrupted: The session has over 5% of the total frames that have no extracted values. We recommend going through the extracted data to see if all the corrupted frames are clustered together or scattered throughout the session. If all the corrupted frames are clustered together, you may want to split the session into two to exclude the corrupted frames.
-- scalar_anomaly: Average scalar outliers are detected using [Elliptic Envelope alogirithm](https://scikit-learn.org/stable/modules/generated/sklearn.covariance.EllipticEnvelope.html) with 10% contamination. Sessions flagged with scalar_anomaly flag means that the average scalar values such as velocity, height, etc are not within the fitted elliptical envelop that contains 90% of the data. <!---I tried my best-->
+- scalar_anomaly: Average scalar outliers are detected using the [elliptic envelope algorithm](https://scikit-learn.org/stable/modules/generated/sklearn.covariance.EllipticEnvelope.html) with 10% contamination. Sessions flagged with scalar_anomaly flag means that the average scalar values such as velocity, height, etc are not within the fitted elliptical envelop that contains 90% of the data. <!---I tried my best-->
 
-When you see the warning flags, you may want to visually inspect the sessions in the [Review Extraction widget](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#optional-review-extraction-output) and look at the outliers in the [Scalar Summary widget]https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions#scalar-summary-for-further-extraction-diagnostics. You should check if these warnings, extraction results, and the scalar outliers match your expectation.
+Please note that these warnings **don't** mean something is wrong with your data.
+They are meant as a guide to show you potential issues with your data.
+It is up to your discretion on whether or not you want to exclude any sessions flagged by this module.
+You should visually inspect the sessions with the [Review Extraction widget](MoSeq2-Extract-Modeling-Notebook-Instructions#optional-review-extraction-output) and look at the outliers in the [Scalar Summary widget](MoSeq2-Extract-Modeling-Notebook-Instructions#scalar-summary-for-further-extraction-diagnostics) to learn more information.
+You should check if the warnings, extraction results, and scalar outliers match your expectation.
 
 ## [OPTIONAL] Review Extraction Output
 ![review extraction](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/extractreview.jpg)
 
 In addition to the extraction validation tests, visual inspection of the extracted videos can be useful to identify problems. 
-This interactive tool shows extraction videos for you to review the extracted output. You can find examples of a good and a bad extraction below. You can find the file structure after data extraction [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-extracting-the-data).
+This interactive tool shows extraction videos for you to review the extracted output. You can find examples of a good and a bad extraction below. You can find the file structure after data extraction [here](Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-extracting-the-data).
 
 **Instructions:**
 - **Run the cell** to launch the interactive widget to review extraction output.
@@ -179,8 +186,8 @@ The video below is an example of a bad extraction. The mouse's head is not alway
 [[https://github.com/dattalab/moseq2-app/blob/release/media/bad_extraction.gif]]
 
 ## Aggregate extracted results
-Once all of your raw data recordings have been extracted and are of good quality, to simply keep track of all the training data, you should consolidate all the output files from extraction in a single folder called `aggregate_results/` and generate `moseq2-index.yaml` ([more information](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#moseq2-indexyaml-file)).
-You can find the file structure after aggregating results [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-aggregating-the-extraction-results).
+Once all of your raw data recordings have been extracted and are of good quality, to simply keep track of all the training data, you should consolidate all the output files from extraction in a single folder called `aggregate_results/` and generate `moseq2-index.yaml` ([more information](Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#moseq2-indexyaml-file)).
+You can find the file structure after aggregating results [here](Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-aggregating-the-extraction-results).
 
 If you add new sessions after running this step or any of the future steps, and you want to include them in your analyses, you will need to:
 - re-aggregate your data
@@ -191,7 +198,10 @@ If you add new sessions after running this step or any of the future steps, and 
 If you have previously run the PCA step, you will need to re-supply the path to your pca scores file for use in future steps.
 
 ## Assign Groups
-The tool is intended for users to specify groups for the sessions interactively. The `group` field in the `moseq2-index.yaml` is used to store group labels, so the sessions can be grouped by experimental design for downstream analysis. Group labels in the `moseq2-index.yaml` can be used analyses comparing different cohorts or experimental conditions. Initially, all sessions are labeled "default" and the Group Setter tool below is used to assign group labels to sessions. This step requires that all your sessions have a metadata.json file containing a session name.
+The tool is intended for users to specify groups for the sessions interactively.
+The `group` field in the `moseq2-index.yaml` is used to store group labels, so the sessions can be grouped by experimental design for downstream analysis.
+Group labels in the `moseq2-index.yaml` can be used analyses comparing different cohorts or experimental conditions.
+Initially, all sessions are labeled "default" and the Group Setter tool below is used to assign group labels to sessions. This step requires that all your sessions have a metadata.json file containing a session name.
 ![Specify Groups](https://github.com/dattalab/moseq2-app/blob/release/media/groupsetter.png)
 
 ### Instructions
@@ -211,8 +221,9 @@ If you are modeling more than one group, **mouse sizes must be similar**.
 We typically use the `area_mm` scalar to inspect the distribution of mouse sizes in our dataset. 
 Additionally, you can look at the length, width, and height of the mouse across sessions and those metrics should also be similar. Otherwise, the data should be preprocessed before the modeling step.
 
-<!---need review-->
-MoSeq models pose dynamics so the model results may be inaccurate if the mice are stationary for a prolonged period. If you see sessions with very low average velocity, you may want to further examine the extracted data and/or exclude the sessions in the modeling step.
+If you see sessions with very low average velocity, you may want to further examine the extracted data and/or exclude the sessions in the modeling step.
+This only becomes an issue during the modeling step if you see the following error: `numpy.linalg.LinAlgError: Matrix is not positive definite`.
+This error is described in more detail [below](#Potential-errors-running-the-model).
 
 There are two columns of plots, one plotting the mean scalar value on the left, and one column plotting the standard deviation of the scalar value on the right.
 When looking for outliers, focus on the mean column.
@@ -225,6 +236,8 @@ If outlier sessions do exist, you can review the extraction video using the Prev
 If you want to re-extract or exclude the outlier sessions and you are not able to locate the session with the information provided in the tool above, you can use the `UUID Lookup` tool to look up additional information, such as file paths, session name, and subject name for a particular data point in the Scalar Summary.
 
 ![UUID Look Up](https://github.com/dattalab/moseq2-app/blob/release/media/notebook/uuid_lookup.png)
+
+<!-- TODO: also add instructions for UUID lookup here -->
 
 # PCA
 ## Fitting PCA
@@ -303,7 +316,11 @@ __Note: the default parameters are configured for C57 mouse data, and have not b
 
 # AR-HMM Modelling
 ## Fitting AR-HMM Model
-Fitting the AR-HMM typically requires adjusting the `kappa` hyperparameter to achieve a target syllable duration (higher values of `kappa` lead to longer syllable durations). The target duration can be determined using change-points analysis or set heuristically to 0.3-0.4 seconds based on prior literature. In the code below, set `kappa` to `'scan'` to run a family of models with different `kappa` values and use the "Get Best Model Fit" cell to pick a value automatically. We recommend fitting for 100-200 iterations to pick `kappa`. You can find more information on scanning kappa and best practices running models in the [analysis tips](https://github.com/dattalab/moseq2-app/wiki/Analysis-Tips).
+Fitting the AR-HMM typically requires adjusting the `kappa` hyperparameter to achieve a target syllable duration (higher values of `kappa` lead to longer syllable durations).
+The target duration can be determined using changepoint analysis or set heuristically to 0.3-0.4 seconds based on work from our lab.
+In the code below, set `kappa` to `'scan'` to run a family of models with different `kappa` values and use the "Get Best Model Fit" cell to pick a value automatically based on the changepoint duration distribution computed on your data..
+We recommend fitting for 100-200 iterations to pick `kappa`.
+You can find more information on scanning kappa and best practices running models in the [analysis tips](Analysis-Tips).
 
 For final model fitting, set `kappa` to the chosen value and fit for ~1000 iterations. We recommend that you run ~100 models and use the "Get Best Model Fit" cell to pick the model that best fits the PC changepoints. You can configure the parameter for the modeling step by modifying the parameters in the Model Parameters block of code in the AR-HMM Modeling section. We describe the parameters in detail below:
 
@@ -313,6 +330,7 @@ For final model fitting, set `kappa` to the chosen value and fit for ~1000 itera
 - `config_data['use_checkpoint']` is a boolean that specifies whether the program resumes training from the latest saved checkpoint. `config_data['use_checkpoint'] = False` means the training doesn't resume from saved checkpoints.
 
 - `config_data['npcs']` is the number of PCs being used to represent the pose dynamics and they are the observations to train the AR-HMM. In our lab, we tend to set `config_data['npcs'] = 10` to include the top 10 PCs. The number of PCs included should explain variance >= ~90%.
+
 - `config_data['max_states']` number of maximum states (syllables) the AR-HMM can end up with. In our lab, we tend to set `config_data['max_states'] = 100`.
 
 - `config_data['robust']` is a boolean that specifies whether the noise in the AR-HMM is sampled from a t-distribution. `config_data['robust'] = True` means the modeling step uses robust-AR-HMM with a t-distribution. Robust AR-HMM can tolerate more noise and the model yields fewer syllables. `config_data['robust'] = False` means the modeling step uses non-robust AR-HMM with a z-distribution and the model yields more syllables than robust AR-HMM. In our lab, we tend to set `config_data['robust'] = True` in exploratory analysis because few syllables are useful to gauge the general behavioral patterns.
@@ -327,12 +345,16 @@ For final model fitting, set `kappa` to the chosen value and fit for ~1000 itera
 
 - `config_data['cluster_type']` specifies the platform the modeling process runs on. `config_data['cluster_type'] = 'local'` means the training is run locally. We currently also supported `config_data['cluster_type'] = 'slurm'`.
 - `config_data['ncpus']`  specifies the number of cpus used in the model training. `config_data['ncpus'] = 0` means all the CPU cores will be used.
+
+<!-- TODO: turn into table and break out some of the more wordy sections into their own paragraph beneath the table -->
 ### Advanced model parameters - hold out parameters
 - `config_data['hold_out']` is a boolean that specifies whether a subset of data is held out during the training process. `config_data['hold_out'] = False` means there is no data subset to hold out during the traing process.
 
 - `config_data['nfolds']` specifies the number of folds to hold out during training if `config_data['hold_out'] = True`. `config_data['nfolds'] = 2` means 2 folds to hold out during training.
 
 - `config_data['percent_split']` specifies the training-validation split percentage when `config_data['hold_out'] = False`. `config_data['percent_split'] = 0` means no data is reserved is for validation during training. 
+
+<!-- TODO: turn into table -->
 
 ### Advanced model parameters - Kappa scan parameters 
 
@@ -343,9 +365,12 @@ For final model fitting, set `kappa` to the chosen value and fit for ~1000 itera
 - `config_data['max_kappa']` specifies the maximum kappa value.`config_data['max_kappa'] = None` means the maximum kappa value will be automatically set with respect to the total number of frames. `config_data['max_kappa'] = 1000000` means the maximum kappa value is 1,000,000.
 - `config_data['n_models']` specifies the total number of models to scan through. `config_data['n_models'] = 15` means 15 models with different kappa values will be run.
 - `config_data['out_script']` specifies the name of the file to save the script to run  kappa scan learn model commands. `config_data['out_script'] = 'train_out.sh'` means the file saved is train_out.sh in the base directory.
+<!-- TODO: reorganize into a table -->
 
 ### Advanced model parameters - scaling parameter for Hierarchical Dirichlet Process
-alpha and gamma control the rate of dispersion for data in the Hierarchical Dirichlet Process. We recommend you leave the two parameters alone therefore the details for these parameters are not discussed here. In our lab, we tend to set `config_data['alpha'] = 5.7` and `config_data['gamma'] = 1e3`.
+`alpha` and `gamma` control the rate of dispersion for data in the Hierarchical Dirichlet Process.
+We recommend you leave the two parameters alone therefore the details for these parameters are not discussed here. 
+In our lab, we tend to set `config_data['alpha'] = 5.7` and `config_data['gamma'] = 1e3`.
 
 ***
 ### SLURM PARAMETERS
@@ -358,12 +383,17 @@ alpha and gamma control the rate of dispersion for data in the Hierarchical Diri
 - `config_data['wall_time']` specifies the requested time of the process. `config_data['wall_time'] = '3:00:00'` requests 3 hours of computing time.
 - `config_data['partition']` specifies the name of the partition. `config_data['partition'] = 'short'` means the "short" partition is used.
 - `config_data['run_cmd']` is a boolean that specifies whether the kappa scan script is the commands via os.system(...). `config_data['run_cmd'] = False` means the script is run mannually.
+<!-- TODO: either link to extraction table above or reorganize into a table -->
 
 ***
 
 __Note: if loading a model checkpoint, ensure the modeling parameters (especially the selected groups) are identical to that of the checkpoint. Otherwise, the model will fail.__
 
 You can find the file structure after fitting the AR-HMM model [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-training-the-ar-hmm-model).
+
+### Potential errors running the model
+
+`numpy.linalg.LinAlgError: Matrix is not positive definite`: this error can sometimes occur if a mouse is too still in some of the sessions, or if it isn't detected in a significant number of frames, and thus is trying to fit the AR-HMM to sections of data that display no change.
 
 ## Continue to the analysis notebook
 
