@@ -167,13 +167,13 @@ Alternatively, you can hover over the running container and click the `CLI` butt
 Although not necessary, you can verify that all the MoSeq2 related packages are in the container by printing the version number of each package in the CLI.
 ```bash
 moseq2-extract --version
-# moseq2-extract, version 1.0.1b0
+# moseq2-extract, version 1.1.1b0
 moseq2-pca --version
-# moseq2-pca, version 1.0.1b0
+# moseq2-pca, version 1.1.1b0
 moseq2-model --version
-# moseq2-model, version 1.0.1b0
+# moseq2-model, version 1.1.1b0
 moseq2-viz --version
-# moseq2-viz, version 1.0.2b0
+# moseq2-viz, version 1.1.1b0
 ```
 
 ## Step 9: Stopping the container

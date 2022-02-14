@@ -61,7 +61,7 @@ This dataframe can be used to plot the scalar feature values for any session ove
 The cell output in the notebook shows a preview of the top 5 rows in the dataframe, with `scalar_df.head()`.
 
 **Note:** the rows in the `labels` columns contain `-5` for the first 3 frames of each session's recordings.
-This is because we use the first 3 frames to initialize the AR-HMM, and thus cannot supply a syllable label to them. We generally remove these frames from analysis.
+This is because we use the first 3 frames to initialize the AR-HMM, and thus cannot supply a syllable label to them. We generally remove these frames from the analysis.
 
 
 This dataframe contains the following columns:
@@ -127,11 +127,11 @@ Interactive Syllable Labelling is for assigning behavioral labels and short desc
 This widget will automatically generate crowd movies and store them in a folder called `crowd_movies` in the model-specific subfolder, specified in `model_session_path` in the `progress.yaml` file.
 Note that syllables are relabeled by usage from here on out.
 A `syll_info.yaml` will be generated in the model-specific subfolder to record the syllable names and short descriptions.
-Use the contents of the `syll_info.yaml` file or the crowd movie file names to find the mapping from original syllable label to one relabeled by usage.
+Use the contents of the `syll_info.yaml` file or the crowd movie file names to find the mapping from the original syllable label to one relabeled by usage.
 
 <!-- TODO: interpret crowd movies -->
 
-**Note:** each time new crowd movies are created, the `syll_info.yaml` file get re-written.
+**Note:** each time new crowd movies are created, the `syll_info.yaml` file gets re-written.
 If you don't want this to happen, you must manually rename the `syll_info.yaml` file before re-running this widget. 
 
 ![Interactive Syllable Labeller](https://github.com/dattalab/moseq2-app/blob/release/media/photoisl.png)
@@ -174,10 +174,10 @@ The first plots the transition matrix itself **SHERRY ADD IMAGE OF TRANSITION MA
 
 ## Interpretation
 
-Transition matrices (TMs) compactly represent the frequency that any syllable transitions into any other syllable. It is one way to describe average structure in behavior.
+Transition matrices (TMs) compactly represent the frequency that any syllable transitions into any other syllable. It is one way to describe the average structure in behavior.
 Transitions between one syllable to another can also be referred to as bigrams.
 The row of the TM represents an incoming syllable, while the column represents the outgoing syllable.
-The value at a specific row and column position represents the frequency the incoming syllable transitions into the outgoing syllable, or the frequency of the bigram.
+The value at a specific row and column position represents the frequency the incoming syllable transitions into the outgoing syllable or the frequency of the bigram.
 
 TMs can be normalized in three ways:
 - bigram normalization: describes the absolute probability a bigram occurs within the dataset

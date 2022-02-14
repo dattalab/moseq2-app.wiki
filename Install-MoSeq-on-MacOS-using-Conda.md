@@ -2,12 +2,12 @@ Follow this step-by-step guide to install MoSeq via [Anaconda](https://www.anaco
 
 At the end of this tutorial, you will have a working version of MoSeq2 installed in a virtual environment managed by Conda.
 
-:exclamation: Note: Installing Conda on MacBook with M1 chip (You can find what chip you MacBook has by going to About This Mac - Overview) is not supported. We recommand that you use a MacBook with Intel chip or [install MoSeq on Linux in remote computing environment using Conda](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Linux-using-Conda).
+:exclamation: Note: Installing Conda on MacBook with M1 chip (You can find what chip your MacBook has by going to About This Mac - Overview) is not supported. We recommend that you use a MacBook with an Intel chip or [install MoSeq on Linux in a remote computing environment using Conda](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Linux-using-Conda).
 
 ## Step 0: Open your Terminal application
 **The following steps all take place within the terminal.** 
 
-MacOS comes with the Terminal app and you can find it by searching for "Terminal" in the search box in your Launchpad. If you can't figure out how to open up Terminal, you can check out [this documentation](https://support.apple.com/guide/terminal/open-or-quit-terminal-apd5265185d-f365-44cb-8b09-71a064a42125/mac) or a quick Google search will have the information you're looking for.
+macOS comes with the Terminal app and you can find it by searching for "Terminal" in the search box in your Launchpad. If you can't figure out how to open up Terminal, you can check out [this documentation](https://support.apple.com/guide/terminal/open-or-quit-terminal-apd5265185d-f365-44cb-8b09-71a064a42125/mac) or a quick Google search will have the information you're looking for.
 
 ## Step 1: Install `curl`
 `curl` is used to download Anaconda and (optionally) the test data. You can skip this step if `curl` is already installed.
@@ -16,7 +16,7 @@ Check if you have `curl` installed in the environment by running the following c
 ```bash
 which curl
 ```
-If you have `curl`, it should print out a path like `/usr/bin/curl` and you can go to the next step. Otherwise, you will see `curl not found`, and will need to install `curl`. macOS should come with `curl` so if the command is not found, you may need additional resources such as Google search, IT support, and Apple Support, etc.
+If you have `curl`, it should print out a path like `/usr/bin/curl` and you can go to the next step. Otherwise, you will see `curl not found`, and will need to install `curl`. macOS should come with `curl` so if the command is not found, you may need additional resources such as Google search, IT support, Apple Support, etc.
 
 ## Step 2: Install and configure `git`
 `git` is used to download the `moseq2-app` repository and the other MoSeq related repositories from GitHub. You can skip to the ["remember" username and password step](#exclamation-important-exclamation-you-must-run-the-following-git-command-to-remember-the-username-and-password-to-avoid-installation-failure-due-to-github-authentication) if `git` is already installed.
@@ -128,13 +128,13 @@ conda activate moseq2-app
 Finally, verify that all the MoSeq2 related packages are installed by checking the version number of each package. You can print the version number of each package by running the following commands:
 ```bash
 moseq2-extract --version
-# moseq2-extract, version 1.0.1b0
+# moseq2-extract, version 1.1.1b0
 moseq2-pca --version
-# moseq2-pca, version 1.0.1b0
+# moseq2-pca, version 1.1.1b0
 moseq2-model --version
-# moseq2-model, version 1.0.1b0
+# moseq2-model, version 1.1.1b0
 moseq2-viz --version
-# moseq2-viz, version 1.0.2b0
+# moseq2-viz, version 1.1.1b0
 ```
 If you get an error and the commands do not print something similar as shown above, you may have to restart the installation process.
 
@@ -142,7 +142,7 @@ Additionally, refer to the [troubleshooting](Installation-Troubleshooting) secti
 
 ## Step 9: (Optional) starting a Jupyter notebook
 
-Using Jupyter notebooks is optional if you prefer to use the command line interface (CLI), but is highly recommended because we provide interactive tools to aid in extraction or analysis.
+Using Jupyter notebooks is optional if you prefer to use the command-line interface (CLI), but is highly recommended because we provide interactive tools to aid in extraction or analysis.
 
 First, make sure you are in the MoSeq2 Conda environment:
 `conda activate moseq2-app`

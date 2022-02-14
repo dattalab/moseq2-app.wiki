@@ -160,7 +160,7 @@ Additionally, refer to the [troubleshooting](Installation-Troubleshooting) secti
 
 ## Step 9: (Optional) starting a Jupyter notebook
 
-Using Jupyter notebooks is optional if you prefer to use the command line interface (CLI), but is highly recommended because we provide interactive tools to aid in extraction or analysis.
+Using Jupyter notebooks is optional if you prefer to use the command-line interface (CLI), but is highly recommended because we provide interactive tools to aid in extraction or analysis.
 
 First, make sure you are in the MoSeq2 Conda environment:
 `conda activate moseq2-app`

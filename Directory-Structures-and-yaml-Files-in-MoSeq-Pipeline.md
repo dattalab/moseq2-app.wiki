@@ -18,10 +18,10 @@ The `kinect2nidaq` acquisition software produces 3-5 files after a recording:
 - (optionally, depending on if the RGB stream box is checked) RGB.mp4
 
 #### Contents of the depth.dat file
-The depth.dat file is a 3D depth video stored in raw byte form. Each pixel of each movie frame is a little endian unsigned 16-bit integer (uint16) representing distance from the camera, in millimeters.
+The depth.dat file is a 3D depth video stored in raw byte form. Each pixel of each movie frame is a little-endian unsigned 16-bit integer (uint16) representing the distance from the camera, in millimeters.
 
 #### Contents of the depth_ts.txt file
-The depth_ts.txt file records the timestamps of each video frame in plain text format. The file has 2 columns separated by single whitespace.
+The depth_ts.txt file records the timestamps of each video frame in plain text format. The file has 2 columns separated by a single whitespace.
 The first column contains the hardware timestamps of the camera in ms while the second column contains timestamps from the NIDAQ, if you enabled data capture from it.
 Otherwise, the second column will be populated with zeros. The MoSeq analysis pipeline only uses the first column.
 
@@ -30,7 +30,7 @@ The metadata.json file contains the following information in JSON format:
 - mouse name
 - session name
 - time of the recording
-- NIDAQ-specific parameters (not imporant for typical behavioral recordings)
+- NIDAQ-specific parameters (not important for typical behavioral recordings)
 - video-specific parameters (i.e., resolution, data type)
 
 **We recommend recording more than 10 hours of depth video (~1 million frames at 30 frames per second) to ensure quality MoSeq models**
@@ -42,7 +42,7 @@ To better organize the extraction, modeling, and analysis results, you can copy 
 
 You should see the base directory using  `ls` in your current working directory and `cd` to change the directory when you use the CLI. To better organize the output, you may want to specify `<base_dir>` as your input directory and output directory in the CLI commands, if your working directory is not `<base_dir>`. 
 
-At the begining of the MoSeq pipeline, the base directory should contain **separate subfolders** for each depth recording session. The directory stucture is as shown below:
+At the beginning of the MoSeq pipeline, the base directory should contain **separate subfolders** for each depth recording session. The directory structure is as shown below:
 
 ```
 .                   ** current working directory
@@ -77,9 +77,9 @@ After running the generate `progress.yaml` cell, a `progress.yaml` file will be 
 
 MoSeq uses a `config.yaml file` to hold all the configurable parameters in the pipeline. After running the generate `config.yaml` cell, a `config.yaml` file will be added to the base directory.
 
-MoSeq uses a filp classifier to orient the mouse's head to always pointing right during the extraction. After running the download flip classifier cell, a file with `.pkl` extension will be added to the base directory. 
+MoSeq uses a flip classifier to orient the mouse's head to always point right during the extraction. After running the download flip classifier cell, a file with `.pkl` extension will be added to the base directory. 
 
-After running generating `progress.yaml`, `config.yaml`, and downloading the `Flip Classifier File` cells, the directory structure is as shown below:
+After running generate `progress.yaml`, `config.yaml`, and download the `Flip Classifier File` cells, the directory structure is as shown below:
 ```
 .                   ** current working directory
 └── <base_dir>/
@@ -152,7 +152,7 @@ A folder called `proc` that contains all the extraction results is generated wit
 ### After aggregating the extraction results
 The following cell will search for the `proc/` subfolders containing the extraction output, and copy them to a single `aggregate_results/` folder. An index file called `moseq2-index.yaml` will also be generated with metadata for all extracted sessions. 
 
-After running aggregate results cell, a folder called `aggregate_results` will be generated in the base directory. The `aggregate_results/` folder contains all the data you need to run the rest of the pipeline. The PCA and modeling step will use data in this folder.
+After running the aggregate results cell, a folder called `aggregate_results` will be generated in the base directory. The `aggregate_results/` folder contains all the data you need to run the rest of the pipeline. The PCA and modeling step will use data in this folder.
 ```
 .                   ** current working directory
 └── <base_dir>/.
@@ -286,8 +286,8 @@ The Setup Directory Structure for Analyzing Model(s) cell in MoSeq2-Analysis-Vis
     └── session_n/
 ```
 
-### After running syllable labeller
-After running syllable labeller tool, syllable crowd movies based on the model of interest will be generated in its model-specific folder. In this example, there are three models in `base_model_path` (`model1.p`, `model2.p` and `model3.p`), and `model1.p` is the model of interest.
+### After running syllable labeler
+After running the syllable labeler tool, syllable crowd movies based on the model of interest will be generated in its model-specific folder. In this example, there are three models in `base_model_path` (`model1.p`, `model2.p` and `model3.p`), and `model1.p` is the model of interest.
 ```
 .                   ** current working directory
 └── <base_dir>/.
@@ -313,7 +313,7 @@ After running syllable labeller tool, syllable crowd movies based on the model o
 
 ## Yaml files in the MoSeq Pipeline
 
-Generally these files store metadata, configuration parameters, or file paths.
+Generally, these files store metadata, configuration parameters, or file paths.
 
 ### progress.yaml
 
@@ -341,7 +341,7 @@ Every Below we show the content in the progress.yaml file and what each field is
 
 If your notebook kernel is shut down, you can load the progress file to 'restore' your progress. The progress file may **not** correctly track MoSeq pipeline operations that were executed outside this notebook (for example, if you were to run PCA using the command line interface). If necessary, you can manually modify the paths in the progress file or the corresponding `progress_paths` dictionary to access the output of these external operations.
 
-We recommend running the notebooks from the folder where your data is located so the results are better organized. In that case, you can specify the `base_dir` as `./` (or the current folder). 
+We recommend running the notebooks from the folder where your data is located so the results are better organized. In that case, you can specify the `base_dir` like `./` (or the current folder). 
 
 If you run the MoSeq2 Extract Modeling Notebook to initialize or restore a `progress.yaml` file, `progress.yaml` file will be generated if there is not such a file in the base directory. When generating the `progress.yaml` file, the program will scan through the folder that stores all the depth recordings, the base directory, and determine the progress of the analysis pipeline. Otherwise, the program will try to find the `progress.yaml` file or the last saved checkpoint to determine the progress of the analysis pipeline.
 
@@ -401,7 +401,7 @@ The contents of the file look like the following:
    original_id: 75
 ```
 
-Where the first number denotes the syllable label, and the indented data contain the syllable description and crowd movie links.
+Where the first number denotes the syllable label and the indented data contain the syllable description and crowd movie links.
 
 ### Extraction hdf5 file contents
 
