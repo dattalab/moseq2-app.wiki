@@ -81,7 +81,7 @@ This dataframe contains the following columns:
 | velocity_2d_px       | mouse 2D velocity (x,y velocity)                                                      | pixels/frame |
 | velocity_3d_mm       | mouse 3D velocity (x,y,z velocity)                                                    | mm/frame     |
 | velocity_3d_px       | mouse 3D velocity (x,y,z velocity)                                                    | pixels/frame |
-| velocity_theta       | direction/angle of the velocity vector                                                | radians      | <!-- TODO: double-check this. checked-->
+| velocity_theta       | direction/angle of the velocity vector                                                | radians      |
 | width_mm             | mouse width                                                                           | mm           |
 | width_px             | mouse width                                                                           | pixels       |
 | dist_to_center_px    | distance between mouse center and arena center                                        | pixels       |
@@ -114,39 +114,40 @@ If we use the same set of original labels as in 1., syllable 2 is assigned to 10
 The new mapping: 2 -> 0, 5 -> 1, 10 -> 2. The new sequence: `[0, 0, 0, 0, 2, 2, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 0, 0, 0]`.
 
 ## `mean_df`
-`mean_df` is a dataframe of the average syllable-scalar values for all the features included in `scalar_df` grouped by the resorted syllable labels, model groups, and UUIDs. This dataframe will be used to plot mean syllable statistics and perform hypothesis testing. The cell output in the notebook shows a preview of the top 5 rows in the dataframe, with `mean_df.head()`.
+`mean_df` is a dataframe of the average syllable/scalar values for all the features included in `scalar_df` grouped by the resorted syllable labels, model groups, and UUIDs.
+This dataframe will be used to plot mean syllable statistics and perform hypothesis testing.
+The cell output in the notebook shows a preview of the top 5 rows in the dataframe, with `mean_df.head()`.
 
 **Notes:** In the `compute_behavioral_statistics` function, the `count` parameter can be either set to `'usage'` or `'frames'`, which determines how syllables are re-labeled.
 See [above](#sorting-syllable-labels) for details on about each sorting.
 
 This dataframe contains the following columns:
-| column name          | description                                                                           | unit         |
-|----------------------|---------------------------------------------------------------------------------------|--------------|
-| angle                | the orientation of the mouse body                                                     | radians      |
-| area_mm              | the area of the mouse                                                                 | mm^2         |
-| area_px              | the area of the mouse                                                                 | pixels       |
-| centroid_x_mm        | center of the mouse (x coordinate)                                                    | mm           |
-| centroid_x_px        | center of the mouse (x coordinate)                                                    | pixels       |
-| centroid_y_mm        | center of the mouse (y coordinate)                                                    | mm           |
-| centroid_y_px        | center of the mouse (y coordinate)                                                    | pixels       |
-| height_ave_mm        | average height across the entire visible mouse                                        | mm           |
-| length_mm            | mouse length measured roughly across the spine                                        | mm           |
-| length_px            | mouse length measured roughly across the spine                                        | pixels       |
-| velocity_2d_mm       | mouse 2D velocity (x,y velocity)                                                      | mm/frame     |
-| velocity_2d_px       | mouse 2D velocity (x,y velocity)                                                      | pixels/frame |
-| velocity_3d_mm       | mouse 3D velocity (x,y,z velocity)                                                    | mm/frame     |
-| velocity_3d_px       | mouse 3D velocity (x,y,z velocity)                                                    | pixels/frame |
-| velocity_theta       | direction/angle of the velocity vector                                                | radians      | <!-- TODO: double-check this. checked-->
-| width_mm             | mouse width                                                                           | mm           |
-| width_px             | mouse width                                                                           | pixels       |
-| dist_to_center_px    | distance between mouse center and arena center                                        | pixels       |
-| timestamps           | averge frame timestamp in the syllable                                                | seconds      |
-| frame index          | average index of the frames in the syllable                                           | NA           |
-| usage                | syllable usage percentages                                                            | NA           |<!-- TODO-Win: could you double-check-->
-| duration             | syllable duration                                                                     | seconds      |<!-- TODO-Win: could you double-check-->
-| syllable key         | value the syllables are sorted by                                                     | NA           |
-| syllable             | syllable index                                                                        | NA           |
-
+| column name       | description                                                      | unit         |
+|-------------------|------------------------------------------------------------------|--------------|
+| angle             | the orientation of the mouse body                                | radians      |
+| area_mm           | the area of the mouse                                            | mm^2         |
+| area_px           | the area of the mouse                                            | pixels       |
+| centroid_x_mm     | center of the mouse (x coordinate)                               | mm           |
+| centroid_x_px     | center of the mouse (x coordinate)                               | pixels       |
+| centroid_y_mm     | center of the mouse (y coordinate)                               | mm           |
+| centroid_y_px     | center of the mouse (y coordinate)                               | pixels       |
+| height_ave_mm     | average height across the entire visible mouse                   | mm           |
+| length_mm         | mouse length measured roughly across the spine                   | mm           |
+| length_px         | mouse length measured roughly across the spine                   | pixels       |
+| velocity_2d_mm    | mouse 2D velocity (x,y velocity)                                 | mm/frame     |
+| velocity_2d_px    | mouse 2D velocity (x,y velocity)                                 | pixels/frame |
+| velocity_3d_mm    | mouse 3D velocity (x,y,z velocity)                               | mm/frame     |
+| velocity_3d_px    | mouse 3D velocity (x,y,z velocity)                               | pixels/frame |
+| velocity_theta    | direction/angle of the velocity vector                           | radians      |
+| width_mm          | mouse width                                                      | mm           |
+| width_px          | mouse width                                                      | pixels       |
+| dist_to_center_px | distance between mouse center and arena center                   | pixels       |
+| timestamps        | averge frame timestamp in the syllable                           | seconds      |
+| frame index       | average index of the frames in the syllable                      | NA           |
+| usage             | the probability a syllable is used                               | NA           |
+| duration          | average syllable duration                                        | seconds      |
+| syllable key      | sorting of the syllables (see [above](#sorting-syllable-labels)) | NA           |
+| syllable          | syllable label                                                   | NA           |
 
 # Interactive Syllable Labelling
 
@@ -180,6 +181,8 @@ The dendrogram displayed below the statistics plot represents the hierarchically
 ![Interactive Stats Graphing](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/syll_usage.jpg)
 
 <!-- TODO: add interpretation of these plots -->
+
+<!-- TODO: add iterpretation of the behavioral distance dendrogram -->
 
 ### Instructions
 - Run the cell to launch the Interactive Syllable Statistics Tool.
@@ -234,7 +237,6 @@ Find sequences of behavior,e.g. bigrams, at different usage/transition probabili
 - Hover over the nodes to display syllable information and the associated crowd movies.
 
 Nodes outside these thresholds will be hidden.
-<!-- TODO: are these all the instructions? yes -->
 
 # Fingerprint plots
 Fingerprint plots summarize behavior by showing distributions of MoSeq scalar values and MoSeq syllables.
@@ -258,7 +260,6 @@ If there is no `sklearn.preprocessing` object passed into the function, the unsc
 If an `sklearn.preprocessing` object such as `MinMaxScaler()`, the data will be scaled within a session, as shown below.
 ![fingerprint scaled minmax](https://github.com/dattalab/moseq2-app/blob/release/media/fingerprint_scaled_minmax.png)
 
-<!-- TODO: are there any more instructions for this widget here? no. that all the params we expose to users-->
 
 <!-- 
 ## Linear Classifiers 

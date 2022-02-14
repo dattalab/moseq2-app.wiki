@@ -20,4 +20,4 @@ Below are examples of some comparative distributions that you can expect when us
 <img height=400 width=400 src="https://drive.google.com/uc?export=view&id=1B6R4AGsQHaddwJj-48Pbd_5ZHOZvpttp">
 
 <img height=400 width=400 src="https://drive.google.com/uc?export=view&id=1poLAAhNlAdM8T_1Ps6OMs6vNz03NGbgr">
-<!-- TODO: is this section still necessary? -->
+<!-- TODO: is the get best model fit section above still necessary? -->

@@ -79,7 +79,7 @@ This means that once Docker is installed and you download the MoSeq2 Docker imag
 - [Windows](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Windows-using-Docker)
 
 ## Installation via Anaconda
-<!-- TODO: paragraph format for anaconda installation recommendations is this what you mean?-->
+
 We recommend the Anaconda installation route for users who have more experience with the command line, python, and virtual environments or users using a high-performance computing cluster.
 
 This installation route uses the Anaconda environment and package manager to install a MoSeq2 environment.
