@@ -3,7 +3,7 @@ We have curated 4 datasets so that you can try out MoSeq without your own data o
 2. through bash scripts (requires more effort, but downloads are slightly more robust)
 
 ## Datasets
-Each of the datasets we provide contain two experimental cohorts with equal numbers of mice.
+Each of the datasets we provide contains two experimental cohorts with equal numbers of mice.
 One cohort was injected with amphetamine (2 mg/kg) while the other was injected with saline as a control.
 Each mouse was recorded using MoSeq2 for one 30-minute session.
 Our tutorials in this wiki focus on analyzing and distinguishing patterns of behavior unique to each experimental cohort.
@@ -13,7 +13,7 @@ Our tutorials in this wiki focus on analyzing and distinguishing patterns of beh
 - If you want to compare your experimental results/data with ours, download the **full dataset** or **full dataset + extraction**.
 
 ## 1. Download links
-Click any of the links below to download a zip file with example data we provide. Once the zip file is downloaded, decompress the file. A folder should appear containing folders for raw depth recordings if they are present and/or folders and files for extractions, PCA, and models. See [[Directory Structures and yaml Files in MoSeq Pipeline]] for more information about how data is organized for MoSeq.
+Click any of the links below to download a zip file with the example data we provide. Once the zip file is downloaded, decompress the file. A folder should appear containing folders for raw depth recordings if they are present and/or folders and files for extractions, PCA, and models. See [[Directory Structures and yaml Files in MoSeq Pipeline]] for more information about how data is organized for MoSeq.
 
 - [small dataset](https://moseq-data.s3.amazonaws.com/small_test_ds.zip) (20 raw depth recordings; zip file 27.9GB, uncompressed 30.2GB)
   - approximate download time: 6-13 minutes (assuming an internet speed of 300-800Mb/s)
@@ -25,7 +25,7 @@ Click any of the links below to download a zip file with example data we provide
   - approximate download time: 13-33 minutes
 
 ## 2. `bash` scripts
-**Note:** If you are on **WSL2 or linux (Ubuntu/Debian)**, you might need to install the `unzip` package before you run the download scripts:
+**Note:** If you are on **WSL2 or Linux (Ubuntu/Debian)**, you might need to install the `unzip` package before you run the download scripts:
 ```bash
 sudo apt install unzip
 ```
@@ -55,7 +55,7 @@ If `moseq2-app` is in the same directory as the one you want to keep the test da
 ```
 
 ### Full Dataset + Extraction
-The extracted full dataset contains the same 48 sessions as the full dataset. Processing depth videos, extract the regions of interest, and running the model could be resource-intensive and time-consuming so this dataset contains pre-extracted and pre-computed models for users to explore the interactive results widgets.
+The extracted full dataset contains the same 48 sessions as the full dataset. Processing depth videos, extracting the regions of interest, and running the model could be resource-intensive and time-consuming so this dataset contains pre-extracted and pre-computed models for users to explore the interactive results widgets.
 
 You can download the extracted full dataset using [this download script](https://github.com/dattalab/moseq2-app/blob/release/scripts/download_extracted_full_dataset.sh). This script is also available in the `scripts` folder in the `moseq2-app` folder when you clone the repository. Put the script in your desired location where you want to store the test data. In your Terminal, navigate to the directory where you want to keep the test data using `cd` (eg. `cd ./Desktop`). Then run:
 ```bash
@@ -67,7 +67,7 @@ If `moseq2-app` is in the same directory as the one you want to keep the test da
 ```
 
 ### Extraction + Model Results Only
-The extracted full dataset contains the same 48 sessions as the full dataset but **the raw depth videos are not included**. This dataset doesn't include the raw depth vieos so it is much smaller. Processing depth videos, extract the regions of interest, and running the model could be resource-intensive and time-consuming so this dataset contains pre-extracted and pre-computed models for users to explore the interactive results widgets in the Analysis Visualization notebook.
+The extracted full dataset contains the same 48 sessions as the full dataset but **the raw depth videos are not included**. This dataset doesn't include the raw depth videos so it is much smaller. Processing depth videos, extracting the regions of interest, and running the model could be resource-intensive and time-consuming so this dataset contains pre-extracted and pre-computed models for users to explore the interactive results widgets in the Analysis Visualization notebook.
 
 You can download the extracted full dataset using [this download script](https://github.com/dattalab/moseq2-app/blob/release/scripts/download_extracted_model_results.sh). This script is also available in the `scripts` folder in the `moseq2-app` folder when you clone the repository. Put the script in your desired location where you want to store the test data. In your Terminal, navigate to the directory where you want to keep the test data using `cd` (eg. `cd ./Desktop`). Then run:
 ```bash

@@ -7,13 +7,13 @@ If you are using Conda, and the environment name is `moseq2-app`, please run `co
 You can verify that all MoSeq modules by running
 ```bash
 moseq2-extract --version
-# moseq2-extract, version 1.0.1b0
+# moseq2-extract, version 1.1.1b0
 moseq2-pca --version
-# moseq2-pca, version 1.0.1b0
+# moseq2-pca, version 1.1.1b0
 moseq2-model --version
-# moseq2-model, version 1.0.1b0
+# moseq2-model, version 1.1.1b0
 moseq2-viz --version
-# moseq2-viz, version 1.0.2b0
+# moseq2-viz, version 1.1.1b0
 ```
 
 ## Currently Supported Depth File Extensions
@@ -100,7 +100,8 @@ You can use the Interactive Arena Detection Tool in the [MoSeq2 Extract Modeling
 
 ## Extract Data
 
-To extract data, pass path to any `depth.dat` file in a session subfolder and specify the path to `config.yaml` using `--config-file` option. The extraction step uses parameters specified in `config.yaml` and the the path to the flip classifier.
+To extract data, pass path to any `depth.dat` file in a session subfolder and specify the path to `config.yaml` using `--config-file` option. The extraction step uses parameters specified in `config.yaml` and the the path to the flip classifier. If you use the interactive arena detection tool to find the parameters for each sessions, use `--config-file ./<base_dir>/session_config.yaml` instead of `--config-file ./<base_dir>/config.yaml`.
+
 ```sh
 moseq2-extract extract ./<base_dir>/session_1/depth.dat --config-file ./<base_dir>/config.yaml 
 ```
@@ -109,7 +110,8 @@ If everything worked, you should see an extraction movie that looks like the fol
 [[https://github.com/dattalab/moseq2-docs/blob/master/media/videos/good_recording.gif]]
 
 
-You can run the following command to extract the sessions sequentially. If your depth file extension is not `.dat`, you can specify your file extension using `--extensions` flag, eg `--extensions .avi`.
+You can run the following command to extract the sessions sequentially. If your depth file extension is not `.dat`, you can specify your file extension using `--extensions` flag, eg `--extensions .avi`. If you use the interactive arena detection tool to find the parameters for each sessions, use `--config-file ./<base_dir>/session_config.yaml` instead of `--config-file ./<base_dir>/config.yaml`.
+
 ```
 moseq2-extract batch-extract <base_dir> --config-file ./<base_dir>/config.yaml
 ```

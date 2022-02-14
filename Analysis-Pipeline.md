@@ -18,7 +18,7 @@ There are three ways to run the MoSeq analysis pipeline, which are Jupyter noteb
   - [Interactive Syllable Statistics Graphing](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions#interactive-syllable-statistics-graphing)
   - [Syllable Transition Analysis](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions#syllable-transition-analysis)
 
-### [Flip Classifier Training Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/Flip%20Classifier%20Training%20Notebook.ipynb)
+### [Flip Classifier Training Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/Flip-Classifier-Training-Notebook.ipynb)
 
 ## Command Line Interface Instructions
 - [Command Line Interface for Extraction and Modeling](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling)
@@ -32,8 +32,8 @@ There are three ways to run the MoSeq analysis pipeline, which are Jupyter noteb
   - [Plot Syllable Transition Graphs](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Visualization#plot-syllable-transition-graphs)
 ## Which one do I use?
 
-Below is a comparison of the two main MoSeq2 interfaces: the command line interface, and the Jupyter notebook.
-You don't have to choose just one, as they can be used interchangably.
+Below is a comparison of the two main MoSeq2 interfaces: the command-line interface, and the Jupyter notebook.
+You don't have to choose just one, as they can be used interchangeably.
 
 **Jupyter Notebook**
 | Pros                                                    | Cons                       |
@@ -41,19 +41,20 @@ You don't have to choose just one, as they can be used interchangably.
 | Easy to use                                             | Doesn't support automation |
 | Shows both the code blocks and the output               |                            |
 | Comes with interactive widgets to analyze model results |                            |
+
 **Command Line Interface (CLI)**
-| Pros                                                                    | Cons                                                  |
-|-------------------------------------------------------------------------|-------------------------------------------------------|
+| Pros                                                    | Cons                       |
+|---------------------------------------------------------|----------------------------|
 | Can be used in bash scripts flexibly for automation and parallelization | Can be confusing for users that have never used a CLI |
 |                                                                         | Limited visualization and interactive capabilities    |
 
-<!-- TODO: are the following sentences true? -->
+<!-- TODO: are the following sentences true? yes, updated the CLI docs to improve clarity-->
 If you are interested in using the CLI for extraction and modeling, but using the interactive widgets in the Jupyter notebooks to find parameters and analyze results interactively, you can find more information in [extraction and modeling CLI documentation](Command-Line-Interface-for-Extraction-and-Modeling) and the [extraction and modeling](MoSeq2-Extract-Modeling-Notebook-Instructions) or [analysis](MoSeq2-Analysis-Visualization-Notebook-Instructions) notebook documentation.
 
 ## Useful Resources
 - [Directory Structures and yaml Files in MoSeq Pipeline](Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline)
   - [Directory Structures](Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#directory-structures)
-  - [yaml Files in MoSeq Pipeline](Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#yaml-files-in-moseq-pipeline)
+  - [yaml Files in MoSeq Pipeline](Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#yaml-files-in-the-moseq-pipeline)
 - [Google Colab](https://colab.research.google.com/drive/1WV97_Ko7qu6-l8sE03DCG6SRxcua_3eX?usp=sharing)
   
 ## Try Our Test Data

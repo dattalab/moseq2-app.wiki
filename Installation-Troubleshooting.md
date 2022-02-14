@@ -125,5 +125,5 @@ wsl --set-version Ubuntu 2 #ensure ubuntu is using it...no need to
 specify which ubuntu is currently had 
 wsl --list --verbose # check if Ubuntu is indeed running on wsl 2
 ```
-Check out [this link](https://winaero.com/set-linux-distro-version-to-wsl-1-or-wsl-2-in-windows-10/#:~:text=1%20Open%20PowerShell%20as%20Administrator.%202%20To%20set,e.g.%20for%20Ubuntu%20run%3A%20wsl%20--set-version%20Ubuntu%201.) for more infomation.
+Check out [this link](https://winaero.com/set-linux-distro-version-to-wsl-1-or-wsl-2-in-windows-10/#:~:text=1%20Open%20PowerShell%20as%20Administrator.%202%20To%20set,e.g.%20for%20Ubuntu%20run%3A%20wsl%20--set-version%20Ubuntu%201.) for more information.
 ***

@@ -61,7 +61,7 @@ This dataframe can be used to plot the scalar feature values for any session ove
 The cell output in the notebook shows a preview of the top 5 rows in the dataframe, with `scalar_df.head()`.
 
 **Note:** the rows in the `labels` columns contain `-5` for the first 3 frames of each session's recordings.
-This is because we use the first 3 frames to initialize the AR-HMM, and thus cannot supply a syllable label to them. We generally remove these frames from analysis.
+This is because we use the first 3 frames to initialize the AR-HMM, and thus cannot supply a syllable label to them. We generally remove these frames from the analysis.
 
 
 This dataframe contains the following columns:
@@ -81,7 +81,7 @@ This dataframe contains the following columns:
 | velocity_2d_px       | mouse 2D velocity (x,y velocity)                                                      | pixels/frame |
 | velocity_3d_mm       | mouse 3D velocity (x,y,z velocity)                                                    | mm/frame     |
 | velocity_3d_px       | mouse 3D velocity (x,y,z velocity)                                                    | pixels/frame |
-| velocity_theta       | direction/angle of the velocity vector                                                | radians      | <!-- TODO: double-check this -->
+| velocity_theta       | direction/angle of the velocity vector                                                | radians      | <!-- TODO: double-check this. checked-->
 | width_mm             | mouse width                                                                           | mm           |
 | width_px             | mouse width                                                                           | pixels       |
 | dist_to_center_px    | distance between mouse center and arena center                                        | pixels       |
@@ -119,7 +119,34 @@ The new mapping: 2 -> 0, 5 -> 1, 10 -> 2. The new sequence: `[0, 0, 0, 0, 2, 2, 
 **Notes:** In the `compute_behavioral_statistics` function, the `count` parameter can be either set to `'usage'` or `'frames'`, which determines how syllables are re-labeled.
 See [above](#sorting-syllable-labels) for details on about each sorting.
 
-<!-- TODO: add columns and description of each column for mean_df -->
+This dataframe contains the following columns:
+| column name          | description                                                                           | unit         |
+|----------------------|---------------------------------------------------------------------------------------|--------------|
+| angle                | the orientation of the mouse body                                                     | radians      |
+| area_mm              | the area of the mouse                                                                 | mm^2         |
+| area_px              | the area of the mouse                                                                 | pixels       |
+| centroid_x_mm        | center of the mouse (x coordinate)                                                    | mm           |
+| centroid_x_px        | center of the mouse (x coordinate)                                                    | pixels       |
+| centroid_y_mm        | center of the mouse (y coordinate)                                                    | mm           |
+| centroid_y_px        | center of the mouse (y coordinate)                                                    | pixels       |
+| height_ave_mm        | average height across the entire visible mouse                                        | mm           |
+| length_mm            | mouse length measured roughly across the spine                                        | mm           |
+| length_px            | mouse length measured roughly across the spine                                        | pixels       |
+| velocity_2d_mm       | mouse 2D velocity (x,y velocity)                                                      | mm/frame     |
+| velocity_2d_px       | mouse 2D velocity (x,y velocity)                                                      | pixels/frame |
+| velocity_3d_mm       | mouse 3D velocity (x,y,z velocity)                                                    | mm/frame     |
+| velocity_3d_px       | mouse 3D velocity (x,y,z velocity)                                                    | pixels/frame |
+| velocity_theta       | direction/angle of the velocity vector                                                | radians      | <!-- TODO: double-check this. checked-->
+| width_mm             | mouse width                                                                           | mm           |
+| width_px             | mouse width                                                                           | pixels       |
+| dist_to_center_px    | distance between mouse center and arena center                                        | pixels       |
+| timestamps           | averge frame timestamp in the syllable                                                | seconds      |
+| frame index          | average index of the frames in the syllable                                           | NA           |
+| usage                | syllable usage percentages                                                            | NA           |<!-- TODO-Win: could you double-check-->
+| duration             | syllable duration                                                                     | seconds      |<!-- TODO-Win: could you double-check-->
+| syllable key         | value the syllables are sorted by                                                     | NA           |
+| syllable             | syllable index                                                                        | NA           |
+
 
 # Interactive Syllable Labelling
 
@@ -127,11 +154,11 @@ Interactive Syllable Labelling is for assigning behavioral labels and short desc
 This widget will automatically generate crowd movies and store them in a folder called `crowd_movies` in the model-specific subfolder, specified in `model_session_path` in the `progress.yaml` file.
 Note that syllables are relabeled by usage from here on out.
 A `syll_info.yaml` will be generated in the model-specific subfolder to record the syllable names and short descriptions.
-Use the contents of the `syll_info.yaml` file or the crowd movie file names to find the mapping from original syllable label to one relabeled by usage.
+Use the contents of the `syll_info.yaml` file or the crowd movie file names to find the mapping from the original syllable label to one relabeled by usage.
 
 <!-- TODO: interpret crowd movies -->
 
-**Note:** each time new crowd movies are created, the `syll_info.yaml` file get re-written.
+**Note:** each time new crowd movies are created, the `syll_info.yaml` file gets re-written.
 If you don't want this to happen, you must manually rename the `syll_info.yaml` file before re-running this widget. 
 
 ![Interactive Syllable Labeller](https://github.com/dattalab/moseq2-app/blob/release/media/photoisl.png)
@@ -163,21 +190,25 @@ The dendrogram displayed below the statistics plot represents the hierarchically
     - If you have labeled the syllables, you can use specify the syllables you want to plot in the `Syllable to Display` field, such as "run", "walk" etc. The text input is not case-sensitive.
 - Select a threshold criterion from the "Threshold By" dropdown menu. Use the Thresholding Slider to include syllables with statistics within a specific value range.
 - Hover over the circle data points to display a pop-up window with additional syllable metadata.
-<!-- TODO: are these instructions accurate? -->
+<!-- TODO: are these instructions accurate? yes -->
 
 # Syllable Transition Analysis
 
 The notebook contains two sections that display information on syllable transition statistics.
-The first plots the transition matrix itself **SHERRY ADD IMAGE OF TRANSITION MATRIX** while the second plots a representation of the transition matrix as a directed graph **SHERRY ADD IMAGE OF DIRECTED GRAPH TM**.
+The first plots the transition matrix itself
 
-<!-- TODO: sherry add images and replace text above pointing to image links -->
+![syllable transition](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/syll_transition_matrix.jpg)
+
+while the second plots a representation of the transition matrix as a directed graph
+
+![tm graph](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/two_grouptm.svg)
 
 ## Interpretation
 
-Transition matrices (TMs) compactly represent the frequency that any syllable transitions into any other syllable. It is one way to describe average structure in behavior.
+Transition matrices (TMs) compactly represent the frequency that any syllable transitions into any other syllable. It is one way to describe the average structure in behavior.
 Transitions between one syllable to another can also be referred to as bigrams.
 The row of the TM represents an incoming syllable, while the column represents the outgoing syllable.
-The value at a specific row and column position represents the frequency the incoming syllable transitions into the outgoing syllable, or the frequency of the bigram.
+The value at a specific row and column position represents the frequency the incoming syllable transitions into the outgoing syllable or the frequency of the bigram.
 
 TMs can be normalized in three ways:
 - bigram normalization: describes the absolute probability a bigram occurs within the dataset
@@ -200,9 +231,10 @@ Find sequences of behavior,e.g. bigrams, at different usage/transition probabili
 - Use `Graph Layout` dropdown menu to specify the graph layout.
 - Use the `Threshold Edge Weights` slider to select a range for syllable transition probabilities to display in the graphs.
 - Use the `Threshold Nodes by Usage` slider to select a range for syllable usages to display in the graphs.
+- Hover over the nodes to display syllable information and the associated crowd movies.
 
 Nodes outside these thresholds will be hidden.
-<!-- TODO: are these all the instructions? -->
+<!-- TODO: are these all the instructions? yes -->
 
 # Fingerprint plots
 Fingerprint plots summarize behavior by showing distributions of MoSeq scalar values and MoSeq syllables.
@@ -226,7 +258,7 @@ If there is no `sklearn.preprocessing` object passed into the function, the unsc
 If an `sklearn.preprocessing` object such as `MinMaxScaler()`, the data will be scaled within a session, as shown below.
 ![fingerprint scaled minmax](https://github.com/dattalab/moseq2-app/blob/release/media/fingerprint_scaled_minmax.png)
 
-<!-- TODO: are there any more instructions for this widget here? -->
+<!-- TODO: are there any more instructions for this widget here? no. that all the params we expose to users-->
 
 <!-- 
 ## Linear Classifiers 

@@ -1,6 +1,6 @@
 - [**MoSeq2 Home**](https://github.com/dattalab/moseq2-app/wiki)
     - [Pipeline home](https://github.com/dattalab/moseq2-app/wiki/Analysis-Pipeline)
-- [**Acquisition**](https://github.com/dattalab/moseq2-app/wiki#experiment-setup)
+- [**Acquisition**](https://github.com/dattalab/moseq2-app/wiki/Experimental-Setup)
     - [[Experimental setup|Experimental Setup]]
     - [Acquisition user interface](https://github.com/dattalab/kinect2-nidaq/wiki)
 
@@ -25,7 +25,7 @@
     - [Plotting syllable statistics](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions#interactive-syllable-statistics-graphing)
     - [Syllable transition analysis](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions#syllable-transition-analysis)
 
-- **[[Expected Outputs and Interpretation|Expected Outputs and Interpretation]]**
+<!-- - **[[Expected Outputs and Interpretation|Expected Outputs and Interpretation]]** -->
 
 - Command-line alternatives
     - [[Extraction and modeling|Command-Line-Interface-for-Extraction-and-Modeling]]

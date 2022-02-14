@@ -61,14 +61,14 @@ There are 3 options for using MoSeq:
 - [Docker](#installation-via-docker) (recommended installation route)
 - [Anaconda](#installation-via-anaconda) (recommended for experienced python users or HPC/SLURM users)
 
-Pick out the option that is most suitible for your needs.
+Pick out the option that is most suitable for your needs.
 However, we _strongly_ urge first-time users to install MoSeq2 via [Docker](#installation-via-docker).
 You can also find this information on the [**MoSeq2 installation**](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Installation) page.
 
 ## Colab notebooks
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1WV97_Ko7qu6-l8sE03DCG6SRxcua_3eX?usp=sharing)
 
-This option is preferrable for people just looking to play with MoSeq and get a feel for the pipeline. The colab notebooks are set up with some test data so that you can explore how data extraction and processing work.
+This option is preferable for people just looking to play with MoSeq and get a feel for the pipeline. The colab notebooks are set up with some test data so that you can explore how data extraction and processing work.
 Click the button above or follow [**this link**](https://colab.research.google.com/drive/1WV97_Ko7qu6-l8sE03DCG6SRxcua_3eX?usp=sharing) to get started.
 
 ## Installation via Docker
@@ -79,18 +79,21 @@ This means that once Docker is installed and you download the MoSeq2 Docker imag
 - [Windows](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Windows-using-Docker)
 
 ## Installation via Anaconda
-<!-- TODO: paragraph format for anaconda installation recommendations -->
+<!-- TODO: paragraph format for anaconda installation recommendations is this what you mean?-->
 We recommend the Anaconda installation route for users who have more experience with the command line, python, and virtual environments or users using a high-performance computing cluster.
+
 This installation route uses the Anaconda environment and package manager to install a MoSeq2 environment.
-Users have more flexibility with this method. Links for platform-specific installation steps found here:
+Users have more flexibility with this method. 
+
+Links for platform-specific installation steps are found here:
 - [MacOS](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Conda)
 - [Windows (via WSL2)](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq2-on-Windows-using-Conda)
 - [Linux](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Linux-using-Conda)
 
 # Guides for running the MoSeq2 pipeline
 After successfully installing MoSeq2, head on over to the [**pipeline documentation**](https://github.com/dattalab/moseq2-app/wiki/Analysis-Pipeline) to get familiar with the two main components of the MoSeq2 pipeline:
-- extraction and modeling: via [**Jupyter notebooks**](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions) or the [**command line interface**](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling)
-- analysis: via [**Jupyter notebooks**](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions) or the [**command line interface**](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling)
+- extraction and modeling: via [**Jupyter notebooks**](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions) or the [**command-line interface**](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling)
+- analysis: via [**Jupyter notebooks**](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions) or the [**command-line interface**](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling)
 
 
 ## Other tutorials and Resources
@@ -108,11 +111,11 @@ Resources:
 
 ---
 **Latest versions**
- - `moseq2-extract==1.0.1beta`
- - `moseq2-pca==1.0.1beta`
- - `moseq2-model==1.0.1beta`
- - `moseq2-viz==1.0.2beta`
- - `moseq2-app==1.0.2beta`
+ - `moseq2-extract==1.1.1beta`
+ - `moseq2-pca==1.1.1beta`
+ - `moseq2-model==1.1.1beta`
+ - `moseq2-viz==1.1.1beta`
+ - `moseq2-app==1.1.1beta`
 
 ***
 

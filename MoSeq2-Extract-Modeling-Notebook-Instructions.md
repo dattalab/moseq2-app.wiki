@@ -18,7 +18,7 @@ Each time you acquire and extract more data for a project after going through st
 **Note: Please use Chrome to interact with the Jupyter notebooks. The widgets are not supported in other browsers.**
 
 # Project Setup
-If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your MoSeq container is running. The MoSeq2 package suite uses specific versions of Python packages so you will run into warnings when yourun certain cells. There is no further action needed when you see the warnings and you don't need to worry about them. When running the `Check MoSeq Versions` cell, the following warning can be ignored:
+If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your MoSeq container is running. The MoSeq2 package suite uses specific versions of Python packages so you will run into warnings when you run certain cells. There is no further action needed when you see the warnings and you don't need to worry about them. When running the `Check MoSeq Versions` cell, the following warning can be ignored:
 ![pandaswarning](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/warning1.png)
 
 ## Files and Directory Structure
@@ -59,7 +59,7 @@ You can read more about how to run code in Juypter Notebooks in [the official do
 
 During project setup, the notebook generates or restores variables from `progress.yaml` ([more information](Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#progressyaml)) and `config.yaml` ([more information](Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#configyaml)), and downloads the pre-trained flip classifier model file for extraction if the file doesn't exist yet.
 **NOTE:** if you upgrade MoSeq (either through `pip/conda` or through Docker), make sure you generate new `config.yaml` and `session-config.yaml` files.
-Any changes to parameter names or addition of new parameters may cause errors.
+Any changes to parameter names or the addition of new parameters may cause errors.
 Simply rename your old config files to something like `config-backup.yaml` or `config.yaml.backup` so that you don't lose preset parameters, and MoSeq will generate new configs.
 
 # Raw Data Extraction
@@ -73,7 +73,7 @@ There is no further action needed when you see the following warnings:
 If the Interactive Arena Detection Tool is not run, the default parameters in `config.yaml` file will be used in the extraction step.
 You can find the file structure after running this tool [here](Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-running-interactive-arena-detection-tool).
 
-This tool allows you to visualize how changing the parameters used in the extraction step affect the detection of the arena floor and mouse extraction.
+This tool allows you to visualize how changing the parameters used in the extraction step affects the detection of the arena floor and mouse extraction.
 Once you have settled upon a combination of parameters that produce a good arena mask and extraction, you can save them to be used for this session during the actual extraction step.
 
 ![interactive arena](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/interactive_arena.gif)
@@ -100,7 +100,7 @@ If the desired mask isn't the first mask that is displayed, try cycling through 
 If you like the arena mask, click the `Compute extraction` button to test extraction on a subset of the data.
 Use the `Display frame` slider to scroll through extracted frames from the test extraction.
 
-Generally the default parameters work well, but if you need to further adjust extraction parameters, click the `Show advanced extraction parameters` checkbox to reveal the other parameters you can fine tune.
+Generally, the default parameters work well, but if you need to further adjust extraction parameters, click the `Show advanced extraction parameters` checkbox to reveal the other parameters you can fine-tune.
 
 <!-- TODO: somewhere we need to enumerate and describe what each extraction parameter does -->
 
@@ -111,7 +111,7 @@ Your session-specific parameter settings will be saved into the `session_config.
 
 - Clicking the `Save session parameters` button writes the session-specific parameters to the `session_config.yaml` file only.
 The widget will remain on the current session.
-- Clicking the `Save sesssion parameters and move to next` writes the session-specific parameters to the `session_config.yaml` file, moves on to the next session, and computes the arena mask and sample extraction for the new session given the current parameters.
+- Clicking the `Save session parameters and move to next` writes the session-specific parameters to the `session_config.yaml` file, moves on to the next session, and computes the arena mask and sample extraction for the new session given the current parameters.
 
 **Note:** selecting a different session does not automatically compute the arena mask or extraction.
 You still must click either `Compute arena mask` or `Compute extraction`.
@@ -133,8 +133,8 @@ To extract data using Slurm, modify the following keys within the `config_data` 
 | cluster_type | 'local'   | can either be "local" or "slurm" if set to slurm, Moseq understands to submit extraction jobs to Slurm for parallel execution.       |
 | partition    | 'short'   | the partition on Slurm to submit your job to. This is specific to the Slurm cluster you're using.                                    |
 | memory       | '5GB'     | the amount of memory to request for an extraction job.                                                                               |
-| ncpus        | 1         | the number of CPUs to request for an extraction job. 1 CPU is enough, because the extraction runs on a single process.               |
-| wall_time    | '3:00:00' | the amount of time you expect the extraction job to run. You should request a bit more time than actual extraction time as a buffer. |
+| ncpus        | 1         | the number of CPUs to request for an extraction job. 1 CPU is enough because the extraction runs on a single process.               |
+| wall_time    | '3:00:00' | the amount of time you expect the extraction job to run. You should request a bit more time than the actual extraction time as a buffer. |
 | run_cmd      | False     | Flag used to automatically submit the Slurm jobs. Set to `True` to submit jobs within the notebook.                                  |
 | prefix       | ''        | A command to run before starting the extraction. For example, if MoSeq is installed on a specific conda environment, you should activate the conda environment first. In this case, `prefix` could be set to `'source ~/.bashrc; conda activate moseq2-app;'` |
 | extract_out_script | 'extract_out.sh' | File name to store the actual extraction commands used. |
@@ -194,7 +194,7 @@ If you add new sessions after running this step or any of the future steps, and 
 - re-run pca
 - train a new model
 
-**NOTE:** when aggregating data on this step, the `moseq2-index.yaml` file is re-genenerated if it is already present.
+**NOTE:** when aggregating data on this step, the `moseq2-index.yaml` file is re-generated if it is already present.
 If you have previously run the PCA step, you will need to re-supply the path to your pca scores file for use in future steps.
 
 ## Assign Groups
@@ -268,7 +268,7 @@ If you encounter these issues locally, try running PCA again after adjusting som
 ### PCA Slurm parameters
 
 Refer to the Slurm parameters in the [extraction section](#Extracting-sessions-in-parallel-with-Slurm), as they similarly apply here.
-The only difference is that the `nworkers` parameter refers to either the number of CPUs used locally, or the number of batched Slurm jobs when used via Slurm.
+The only difference is that the `nworkers` parameter refers to either the number of CPUs used locally or the number of batched Slurm jobs when used via Slurm.
 
 Note: You may see warning messages that say: `distributed.worker - WARNING - Memory use is high but worker has no data to store to disk. Perhaps some other process is leaking memory? Process memory: X GB -- Worker memory limit: Y GB`.
 This message doesn't mean there is an error and you can ignore the warning message as long as the kernel is still running.
@@ -339,7 +339,7 @@ For final model fitting, set `kappa` to the chosen value and fit for ~1000 itera
 
 - `config_data['num_iter']` sets the number of the iterations to train the model (the number of iterations of Gibbs sampling). `config_data['num_iter'] = 100` means the model parameters are updated through 100 iterations of Gibbs sampling. A higher number of iterations yields more accurate models but it may increase the computation cost. In our lab, we tend to set `config_data['num_iter'] = 100` in the exploratory step and `config_data['num_iter'] = 1000` when we are satisfied with the model parameters and move on to in-depth behavioral analysis.
 
-- `config_data['kappa']` specifies the kappa setting in AR-HMM. Kappa setting affects the length (duration) probability distribution prior for the learned states (syllables). Higher `kappa` value results in longer average syllable durations. If `config_data['kappa'] = None`, the kappa will be automatically set to equal the number of total frames. If `config_data['kappa'] = 'scan'`, models with different kappa values are trained and you can use [Find best model fit](#finding-best-model-fit). You can find more information about kappa scan in the documentation [here](https://github.com/dattalab/moseq2-app/wiki/Analysis-Tips#recommended-practice-for-modeling).
+- `config_data['kappa']` specifies the kappa setting in AR-HMM. Kappa setting affects the length (duration) probability distribution prior for the learned states (syllables). Higher `kappa` value results in longer average syllable durations. If `config_data['kappa'] = None`, the kappa will be automatically set to equal the number of total frames. If `config_data['kappa'] = 'scan'`, models with different kappa values are trained and you can use [Find best model fit](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions#finding-best-model-fit). You can find more information about kappa scan in the documentation [here](https://github.com/dattalab/moseq2-app/wiki/Analysis-Tips#recommended-practice-for-modeling).
 
 - `config_data['select_groups']` is a boolean that specifies whether specific groups are modeled. `config_data['select_groups'] - False` means all data as is in moseq2-index.yaml are modeled.
 

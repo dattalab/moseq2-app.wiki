@@ -10,7 +10,7 @@ Once you have a set of parameters for the model, for final model fitting, we rec
 
 ## Get Best Model Fit
 
-Find best model fit is used to determine whether the trained model has captured median syllable durations that match the principal components' changepoints. If there are more than one trained models in `progress_paths['base_model_path']`, the feature returns the best model that matches the principal components' changepoints from a list of models.
+Get best model fit is used to determine whether the trained model has captured median syllable durations that match the principal components' changepoints. If there are more than one trained models in `progress_paths['base_model_path']`, the feature returns the best model that matches the principal components' changepoints from a list of models.
 
 The command supports comparison with respect to two objectives: `duration` and `jsd`. `duration` finds the model where **the median syllable duration** best matches that of the principal components' changepoints. `jsd` finds the model where **the distribution of syllable durations** best match that of the principal components' changepoints.
 
