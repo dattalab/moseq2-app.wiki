@@ -23,16 +23,11 @@ This wiki contains guides for:
 - [Hardware setup for data acquisition](#hardware-setup-for-data-acquisition)
 - [Documentation for data acquisition](#documentation-for-data-acquisition)
 - [Steps for MoSeq2 installation](#steps-for-moseq2-installation)
-  - [Colab notebooks](#colab-notebooks)
   - [Installation via Docker](#installation-via-docker)
   - [Installation via Anaconda](#installation-via-anaconda)
 - [Guides for running the MoSeq2 pipeline](#guides-for-running-the-moseq2-pipeline)
 - [Upgrading MoSeq](#upgrading-moseq)
-  - [Upgrading with Conda](#upgrading-with-conda)
-    - [Upgrading the Jupyter notebooks](#upgrading-the-jupyter-notebooks)
-  - [Upgrading with Docker](#upgrading-with-docker)
-    - [Upgrading the Jupyter notebooks](#upgrading-the-jupyter-notebooks-1)
-  - [Other tutorials and Resources](#other-tutorials-and-resources)
+- [Other tutorials and Resources](#other-tutorials-and-resources)
 
 Many of MoSeq's interactive features require using a Jupyter notebook or JupyterLab. Please take some time to get familiar with these tools.
 - [Jupyter notebook documentation](https://jupyter-notebook.readthedocs.io/en/latest/examples/Notebook/Notebook%20Basics.html)
