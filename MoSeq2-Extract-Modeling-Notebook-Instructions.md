@@ -217,6 +217,7 @@ Initially, all sessions are labeled "default" and the Group Setter tool below is
 **Running Further Extraction Diagnostics tool is optional.** Running this tool, scalar values such as mouse sizes and speeds are plotted and you can interactively identify sessions that may be outliers.
 
 ![Sclar Summary](https://github.com/dattalab/moseq2-app/blob/release/media/scalar.png)
+
 If you are modeling more than one group, **mouse sizes must be similar**.
 We typically use the `area_mm` scalar to inspect the distribution of mouse sizes in our dataset. 
 Additionally, you can look at the length, width, and height of the mouse across sessions and those metrics should also be similar. Otherwise, the data should be preprocessed before the modeling step.
