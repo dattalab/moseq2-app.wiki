@@ -27,6 +27,11 @@ This wiki contains guides for:
   - [Installation via Docker](#installation-via-docker)
   - [Installation via Anaconda](#installation-via-anaconda)
 - [Guides for running the MoSeq2 pipeline](#guides-for-running-the-moseq2-pipeline)
+- [Upgrading MoSeq](#upgrading-moseq)
+  - [Upgrading with Conda](#upgrading-with-conda)
+    - [Upgrading the Jupyter notebooks](#upgrading-the-jupyter-notebooks)
+  - [Upgrading with Docker](#upgrading-with-docker)
+    - [Upgrading the Jupyter notebooks](#upgrading-the-jupyter-notebooks-1)
   - [Other tutorials and Resources](#other-tutorials-and-resources)
 
 Many of MoSeq's interactive features require using a Jupyter notebook or JupyterLab. Please take some time to get familiar with these tools.
@@ -41,10 +46,10 @@ We hope to support other data types, such as keypoint tracking, in the future.
 
 # Hardware setup for data acquisition 
 
-Head to the [experiment setup](https://github.com/dattalab/moseq2-app/wiki/Experimental-Setup) page for links to
-- [the bill of materials](https://github.com/dattalab/moseq2-app/wiki/Bill-of-Materials) for the acquisition cage
-- [installation instructions](https://github.com/dattalab/moseq2-app/wiki/MoSeq-Cage)
-- [recording bucket preparation](https://github.com/dattalab/moseq2-app/wiki/Moseq2-Bucket-Preparation)
+Head to the [experiment setup](Experimental-Setup) page for links to
+- [the bill of materials](Bill-of-Materials) for the acquisition cage
+- [installation instructions](MoSeq-Cage)
+- [recording bucket preparation](Moseq2-Bucket-Preparation)
 
 # Documentation for data acquisition
 
@@ -63,7 +68,7 @@ There are 3 options for using MoSeq:
 
 Pick out the option that is most suitable for your needs.
 However, we _strongly_ urge first-time users to install MoSeq2 via [Docker](#installation-via-docker).
-You can also find this information on the [**MoSeq2 installation**](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Installation) page.
+You can also find this information on the [**MoSeq2 installation**](MoSeq2-Installation) page.
 
 ## Colab notebooks
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1WV97_Ko7qu6-l8sE03DCG6SRxcua_3eX?usp=sharing)
@@ -75,8 +80,8 @@ Click the button above or follow [**this link**](https://colab.research.google.c
 We strongly suggest this option for people new to using the terminal or new to programming.
 Docker runs virtual containers with MoSeq2 pre-installed.
 This means that once Docker is installed and you download the MoSeq2 Docker image, you'll be able to start using MoSeq2 immediately. Use the following links for platform-specific installation steps:
-- [MacOS](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Docker)
-- [Windows](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Windows-using-Docker)
+- [MacOS](Install-MoSeq-on-MacOS-using-Docker)
+- [Windows](Install-MoSeq-on-Windows-using-Docker)
 
 ## Installation via Anaconda
 
@@ -86,15 +91,42 @@ This installation route uses the Anaconda environment and package manager to ins
 Users have more flexibility with this method. 
 
 Links for platform-specific installation steps are found here:
-- [MacOS](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-MacOS-using-Conda)
-- [Windows (via WSL2)](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq2-on-Windows-using-Conda)
-- [Linux](https://github.com/dattalab/moseq2-app/wiki/Install-MoSeq-on-Linux-using-Conda)
+- [MacOS](Install-MoSeq-on-MacOS-using-Conda)
+- [Windows (via WSL2)](Install-MoSeq2-on-Windows-using-Conda)
+- [Linux](Install-MoSeq-on-Linux-using-Conda)
 
 # Guides for running the MoSeq2 pipeline
-After successfully installing MoSeq2, head on over to the [**pipeline documentation**](https://github.com/dattalab/moseq2-app/wiki/Analysis-Pipeline) to get familiar with the two main components of the MoSeq2 pipeline:
-- extraction and modeling: via [**Jupyter notebooks**](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Extract-Modeling-Notebook-Instructions) or the [**command-line interface**](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling)
-- analysis: via [**Jupyter notebooks**](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions) or the [**command-line interface**](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling)
+After successfully installing MoSeq2, head on over to the [**pipeline documentation**](Analysis-Pipeline) to get familiar with the two main components of the MoSeq2 pipeline:
+- extraction and modeling: via [**Jupyter notebooks**](MoSeq2-Extract-Modeling-Notebook-Instructions) or the [**command-line interface**](Command-Line-Interface-for-Extraction-and-Modeling)
+- analysis: via [**Jupyter notebooks**](MoSeq2-Analysis-Visualization-Notebook-Instructions) or the [**command-line interface**](Command-Line-Interface-for-Extraction-and-Modeling)
 
+
+# Upgrading MoSeq
+
+## Upgrading with Conda
+
+There are two routes for upgrading.
+1. Navigate into the `moseq2-app` repository and pull the latest release with `git pull origin release`. Then run `pip install .` to re-install `moseq2-app`.
+2. Create a new Conda environment and run through the [Conda installation steps](#Installation-via-Anaconda) from start to finish.
+
+**NOTE:** Run route 1 with caution, as there is a slight possibility that it will mess up your current `moseq2` Conda environment.
+If that happens, you'll have to delete your current environment any try the [Conda installation steps](#Installation-via-Anaconda) again.
+Route 2 is the safer option.
+
+### Upgrading the Jupyter notebooks
+
+Rename the old Jupyter notebooks so you don't accidentally overwrite them, then copy the notebooks in the `moseq2-app` repository 
+
+## Upgrading with Docker
+
+To upgrade via Docker, look for the most recent Docker image under the `dattalab` remote repository and download it.
+Set up a new container form this image and link it to your project folder.
+See the [Docker installation steps](#Installation-via-Docker) for more details.
+
+### Upgrading the Jupyter notebooks
+
+If you want to update the MoSeq2 Jupyter notebooks, you must rename the notebooks currently in your project folder or move them in a folder.
+Running the Docker container will automatically copy the new notebooks over to your project folder **only if it doesn't find files with the same name**.
 
 ## Other tutorials and Resources
 
