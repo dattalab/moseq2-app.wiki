@@ -147,5 +147,3 @@ Resources:
 ***
 
 *MoSeq2 logo by Sigrid Knemeyer*
-
-Updated 12/23/2021.
