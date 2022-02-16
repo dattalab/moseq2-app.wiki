@@ -39,7 +39,7 @@
 
 - Other resources
     - [[Tutorials|Tutorials]]
-    - [Google colab](https://colab.research.google.com/drive/1sKxQtn1Uk4e7dzQklvgW7u_TSbwzYXjD?usp=sharing)
+    - [Google colab](https://colab.research.google.com/drive/1HuNAkXQRregcshDfg2FZzEmJ54-KbOTZ?usp=sharing)
     - [[Download test data|Download-Test-Data]]
     - [Submit an issue or feature request](https://github.com/dattalab/moseq2-app/issues/new/choose)
     - [Existing issues](https://github.com/dattalab/moseq2-app/issues)

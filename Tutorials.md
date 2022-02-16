@@ -1,5 +1,5 @@
 ## Google Colab Demo and Test Data
-- Demo with test datasets on [Google Colab](https://colab.research.google.com/drive/1sKxQtn1Uk4e7dzQklvgW7u_TSbwzYXjD?usp=sharing)
+- Demo with test datasets on [Google Colab](https://colab.research.google.com/drive/1HuNAkXQRregcshDfg2FZzEmJ54-KbOTZ?usp=sharing)
 - [Download test datasets](https://github.com/dattalab/moseq2-app/wiki/Download-Test-Data)
 
 ## Video Tutorials

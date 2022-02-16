@@ -4,7 +4,7 @@
 
 <!---[![Build Status](https://app.travis-ci.com/dattalab/moseq2-app.svg?token=ptXpSa3Fp9PKqkxJDkDr&branch=dev)](https://app.travis-ci.com/dattalab/moseq2-app)-->
 [![MoSeq Slack Channel](https://img.shields.io/badge/slack-MoSeq-blue.svg?logo=slack)](https://moseqworkspace.slack.com)
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1sKxQtn1Uk4e7dzQklvgW7u_TSbwzYXjD?usp=sharing)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1HuNAkXQRregcshDfg2FZzEmJ54-KbOTZ?usp=sharing)
 [![Documentation](https://img.shields.io/badge/docs-GitHub%20Wiki-blue)](https://github.com/dattalab/moseq2-app/wiki)
 
 ## Overview
@@ -66,10 +66,10 @@ However, we _strongly_ urge first-time users to install MoSeq2 via [Docker](#ins
 You can also find this information on the [**MoSeq2 installation**](MoSeq2-Installation) page.
 
 ## Colab notebooks
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1sKxQtn1Uk4e7dzQklvgW7u_TSbwzYXjD?usp=sharing)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1HuNAkXQRregcshDfg2FZzEmJ54-KbOTZ?usp=sharing)
 
 This option is preferable for people just looking to play with MoSeq and get a feel for the pipeline. The colab notebooks are set up with some test data so that you can explore how data extraction and processing work.
-Click the button above or follow [**this link**](https://colab.research.google.com/drive/1sKxQtn1Uk4e7dzQklvgW7u_TSbwzYXjD?usp=sharing) to get started.
+Click the button above or follow [**this link**](https://colab.research.google.com/drive/1HuNAkXQRregcshDfg2FZzEmJ54-KbOTZ?usp=sharing) to get started.
 
 ## Installation via Docker
 We strongly suggest this option for people new to using the terminal or new to programming.
