@@ -7,13 +7,13 @@ If you are using Conda, and the environment name is `moseq2-app`, please run `co
 You can verify that all MoSeq modules by running
 ```bash
 moseq2-extract --version
-# moseq2-extract, version 1.1.1b0
+# moseq2-extract, version 1.1.1
 moseq2-pca --version
-# moseq2-pca, version 1.1.1b0
+# moseq2-pca, version 1.1.2
 moseq2-model --version
-# moseq2-model, version 1.1.1b0
+# moseq2-model, version 1.1.1
 moseq2-viz --version
-# moseq2-viz, version 1.1.1b0
+# moseq2-viz, version 1.1.2
 ```
 
 ## Currently Supported Depth File Extensions
