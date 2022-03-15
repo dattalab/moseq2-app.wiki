@@ -1,4 +1,4 @@
-[![MoSeq Slack Channel](https://img.shields.io/badge/slack-MoSeq-blue.svg?logo=slack)](https://moseqworkspace.slack.com)
+[![MoSeq Slack Channel](https://img.shields.io/badge/slack-MoSeq-blue.svg?logo=slack)](https://join.slack.com/t/moseqworkspace/shared_invite/zt-151x0shoi-z4J0_g_5rwJDlO1IfCU34A)
 # Git Branching Model
 We keep two main permanent branches, release and dev, to keep track of the code release and development. The release branch has the most updated stable version of the code and users should use the numbered releases, which are only made from the release branch. The dev branch has all the most updated delivered development changes, and it reflects the code that is staged for inclusion in the next stable release.
 
@@ -46,4 +46,4 @@ You can read more about anti-patterns [here](https://deepsource.io/blog/8-new-py
 We encourage users to submit bug reports and feature requests [here](https://github.com/dattalab/moseq2-app/issues/new/choose) when there is a bug or a desired feature that is not implemented. We encourage you to check out the [troubleshooting and tips section](https://github.com/dattalab/moseq2-app/wiki/Troubleshooting-and-Tips) and search your issues in existing issues first.
 
 ## Feedback
-Please join our Slack channel [![MoSeq Slack Channel](https://img.shields.io/badge/slack-MoSeq-blue.svg?logo=slack)](https://moseqworkspace.slack.com) for more discussion!
+Please join our Slack channel [![MoSeq Slack Channel](https://img.shields.io/badge/slack-MoSeq-blue.svg?logo=slack)](https://join.slack.com/t/moseqworkspace/shared_invite/zt-151x0shoi-z4J0_g_5rwJDlO1IfCU34A) for more discussion!

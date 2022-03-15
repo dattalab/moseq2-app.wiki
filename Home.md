@@ -3,7 +3,7 @@
 </p>
 
 <!---[![Build Status](https://app.travis-ci.com/dattalab/moseq2-app.svg?token=ptXpSa3Fp9PKqkxJDkDr&branch=dev)](https://app.travis-ci.com/dattalab/moseq2-app)-->
-[![MoSeq Slack Channel](https://img.shields.io/badge/slack-MoSeq-blue.svg?logo=slack)](https://moseqworkspace.slack.com)
+[![MoSeq Slack Channel](https://img.shields.io/badge/slack-MoSeq-blue.svg?logo=slack)](https://join.slack.com/t/moseqworkspace/shared_invite/zt-151x0shoi-z4J0_g_5rwJDlO1IfCU34A)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1HuNAkXQRregcshDfg2FZzEmJ54-KbOTZ?usp=sharing)
 [![Documentation](https://img.shields.io/badge/docs-GitHub%20Wiki-blue)](https://github.com/dattalab/moseq2-app/wiki)
 
@@ -13,7 +13,7 @@ Welcome to the MoSeq2 Wiki!
 MoSeq is a tool to extract mouse pose from depth video and model how pose evolves over time.
 The documentation should reflect the latest version of MoSeq2.
 If it does not, please [**submit an issue**](https://github.com/dattalab/moseq2-app/issues/new?assignees=&labels=bug&template=bug_report.md) describing where the documentation needs updating.
-Please [join our Slack channel](https://moseqworkspace.slack.com)! Once you join you'll be able to talk to the MoSeq team directly for help or information and talk to other community members about how you use MoSeq.
+Please [join our Slack channel](https://join.slack.com/t/moseqworkspace/shared_invite/zt-151x0shoi-z4J0_g_5rwJDlO1IfCU34A)! Once you join you'll be able to talk to the MoSeq team directly for help or information and talk to other community members about how you use MoSeq.
 
 Start here to learn more about how to use MoSeq for your experiments.
 Please read through these guides before setting up MoSeq to gain familiarity with the pipeline.
