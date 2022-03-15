@@ -140,7 +140,13 @@ Run the following command to plot the syllable transition graphs and their diffe
 # Assuming your working directory is base_dir
 moseq2-viz plot-transition-graph moseq2-index.yaml model_dir/my_model.p
 ```
+If you are interested in plotting specific group(s), you could use `-- group` to specify the group(s) to plot.
 
+```bash
+# Assuming your working directory is base_dir
+moseq2-viz plot-transition-graph --group drugA --group drugB moseq2-index.yaml model_dir/my_model.p
+```
+ 
 # Additional Resources
 **moseq2-extract** [[Repository](https://github.com/dattalab/moseq2-extract)][[Documentation](https://github.com/dattalab/moseq2-extract/blob/release/Documentation.pdf)]
 
