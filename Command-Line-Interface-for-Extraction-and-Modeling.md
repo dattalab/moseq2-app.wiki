@@ -296,7 +296,7 @@ moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p --index ./moseq
 moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p --index ./moseq2-index.yaml --robust --separate-trans
 ```
 
-The most important free parameter is `kappa`, which corresponds to the model's prior probability distribution for outputted syllable durations. By default, kappa is set to the total number of frames in the dataset**. Increasing the value of kappa will increase the outputted syllable durations by the model, and vice versa. To find the best kappa value that matches the PC score changepoints, you can use `moseq2-model kappa-scan` to run models with a series of kappa values. You can find more information about the CLI options by running `moseq2-model kappa-scan --help`.
+The most important free parameter is `kappa`, which corresponds to the model's prior probability distribution for outputted syllable durations. **By default, kappa is set to the total number of frames in the dataset**. Increasing the value of kappa will increase the outputted syllable durations by the model, and vice versa. To find the best kappa value that matches the PC score changepoints, you can use `moseq2-model kappa-scan` to run models with a series of kappa values. You can find more information about the CLI options by running `moseq2-model kappa-scan --help`.
 
 You can find the file structure after fitting AR-HMM model [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-training-the-ar-hmm-model).
 
