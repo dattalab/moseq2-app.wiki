@@ -117,8 +117,9 @@ The widget will remain on the current session.
 You still must click either `Compute arena mask` or `Compute extraction`.
 
 ### Version update notes
-- This widgets has mutliple important upgrades and updates. The version called "Interactive ROI Detection Tool" is deprecated and no longer supported. If you are using a version of the MoSeq Extraction and Modeling Notebook that says "Interactive ROI Detection Tool", please update MoSeq2 package suite to the latest version. 
-- In `moseq2-app v1.1.2`, we fixed a bug to ensure the session-specific parameters are used in the extraction step. If your `moseq2-app` version is less than `v1.1.2`, please update your MoSeq2 package suite. Alternatively, you can manually add `session_config_path: <path to your session_config.yaml>` to the `config.yaml` file. Partial `config.yaml` example below:
+- This widgets has mutliple important upgrades and updates. Please check the version number of `moseq2-app` to see if you are using the most up-to-date version.
+- All versions before `v1.0.2beta`: The wiget is called "Interactive ROI Detection Tool". All versions of this widget called "Interactive ROI Detection Tool" are deprecated and no longer suported. If you are using a version of the MoSeq Extraction and Modeling Notebook that says "Interactive ROI Detection Tool", please update MoSeq2 package suite to the latest version.
+- Version `v1.1.0beta` to `v1.1.1`: The widget is called "Interactive Arena Detection Tool". These versions don't automatically add `session-config.yaml` file path to `config.yaml`, therefore, the session specific extract paramters are not used in the extraction step. Please update your MoSeq2 package suite. Alternatively, you can manually add `session_config_path: <path to your session_config.yaml>` to the `config.yaml` file. Partial `config.yaml` example below:
 ```
 ...
 pixel_format: gray16le
@@ -132,6 +133,7 @@ tail_filter_iters: 1
 tail_filter_shape: ellipse
 ...
 ```
+- Version `v1.1.2`: we fixed the bug to ensure the session-specific parameters are used in the extraction step. 
 
 
 ## Extract sessions
