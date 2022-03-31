@@ -100,7 +100,7 @@ You can use the Interactive Arena Detection Tool in the [MoSeq2 Extract Modeling
 
 ## Extract Data
 
-To extract data, pass path to any `depth.dat` file in a session subfolder and specify the path to `config.yaml` using `--config-file` option. The extraction step uses parameters specified in `config.yaml` and the the path to the flip classifier. If you use the interactive arena detection tool to find the parameters for each sessions, use `--config-file ./<base_dir>/session_config.yaml` instead of `--config-file ./<base_dir>/config.yaml`.
+To extract data, pass path to any `depth.dat` file in a session subfolder and specify the path to `config.yaml` using `--config-file` option. The extraction step uses parameters specified in `config.yaml` and the the path to the flip classifier. If you use the interactive arena detection tool to find the parameters for each session, you should still use `--config-file ./<base_dir>/config.yaml` to specify the path to the config file.
 
 ```sh
 moseq2-extract extract ./<base_dir>/session_1/depth.dat --config-file ./<base_dir>/config.yaml 
