@@ -241,7 +241,7 @@ Computing the distribution of block durations of the behaviors as captured by th
 Computing the Model-Free Changepoints of your dataset requires both the `pca.h5` and `pca_scores.h5`. Run the following command to compute the Model-Free Changepoints captured by your Principal Components.
  
 ```sh
-moseq2-pca compute-changepoints --config-file config.yaml 
+moseq2-pca compute-changepoints -i aggregate_results/ --config-file config.yaml 
 ```
 
 You can find the file structure after running Computer model-free changpoints [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-computing-model-free-changepoints).
