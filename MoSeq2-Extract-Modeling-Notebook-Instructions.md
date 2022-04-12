@@ -396,7 +396,7 @@ In our lab, we tend to set `config_data['alpha'] = 5.7` and `config_data['gamma'
 ***
 ### SLURM PARAMETERS
 
-**Effective when `config_data['kappa'] == 'scan'` and config_data['culuster_type'] = 'slurm'`. Only edit these parameters if cluster_type == 'slurm'**
+**Effective when `config_data['kappa'] == 'scan'` and `config_data['culuster_type'] = 'slurm'`. Only edit these parameters if cluster_type == 'slurm'**
 
 - `config_data['prefix']` specifies prefix that activates the conda environment. `config_data['prefix'] = 'conda activate moseq2-app; '` activates a conda environment named moseq2-app.
 - `config_data['memory']` specifies the memory to be requested. `config_data['memory'] = '16GB'` requests 16GB of memeory for each model training.
