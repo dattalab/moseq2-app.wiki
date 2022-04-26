@@ -239,6 +239,8 @@ You can find the file structure afte the PCA steps [here](https://github.com/dat
 Computing the distribution of block durations of the behaviors as captured by the PC Scores. The Model-Free Changepoints is used to compare with your AR-HMM model fits.
 
 Computing the Model-Free Changepoints of your dataset requires both the `pca.h5` and `pca_scores.h5`. Run the following command to compute the Model-Free Changepoints captured by your Principal Components.
+
+Note: Please make sure you specify `-i aggregate_results` in the command so the sessions that go into the computation have no duplicates or the command will fail.
  
 ```sh
 moseq2-pca compute-changepoints -i aggregate_results/ --config-file config.yaml 
