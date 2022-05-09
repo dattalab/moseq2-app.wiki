@@ -111,6 +111,8 @@ Create a Conda environment to install the MoSeq2 package suite. This creates a n
 
 Navigate to the `moseq2-app` folder (if you have followed [step 5](#step-5-clone-download-the-moseq2-app-repository) exactly, you should already be in the folder) and run:
 ```bash
+# set conda channel configuration
+conda config --set channel_priority strict
 # assuming you're in the moseq2-app directory
 conda env create -n moseq2-app --file scripts/moseq2-env.yaml
 ```
