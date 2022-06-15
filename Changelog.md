@@ -1,3 +1,32 @@
+# v1.1.2 03-02-2022
+- Bug fixes for Arena mask detection tool
+
+# v1.1.1 02-16-2022 PUBLIC RELEASE
+- Bug fixes
+- Updated Wiki and notebook documentations
+
+# v1.1.1beta 02-12-2022
+- Bug fixes
+- Updated Wiki and notebook documentations
+- Removed speed and scalar threshold from transition graphs
+- Changed graph layouts
+- Removed linear classifier in the analysis and modeling notebook
+
+# v1.1.0beta 02-16-2022
+- Bug fixes
+- Updated Wiki and notebook documentations
+- All figures now exportable
+- Changed Interactive ROI Detection Tool to Interactive Arena Detection Tool
+- Updated `dask` and related packages in `moseq2-pca`
+
+# v1.1.0beta 02-16-2022
+- Bug fixes
+- Updated Wiki and notebook documentations
+- All figures now exportable
+- Changed Interactive ROI Detection Tool to Interactive Arena Detection Tool
+- Fix kernel death issues in in `moseq2-pca`
+
+
 ## 1.0.2beta / 11-18-2021
 - Update to moseq2-app == 1.0.2beta
 - Update to moseq2-model == 1.0.1beta

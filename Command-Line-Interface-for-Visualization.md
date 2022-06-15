@@ -9,13 +9,13 @@ If you are using Conda, and the environment name is `moseq2-app`, please run `co
 You can verify that all MoSeq modules by running
 ```bash
 moseq2-extract --version
-# moseq2-extract, version 1.0.1b0
+# moseq2-extract, version 1.1.1
 moseq2-pca --version
-# moseq2-pca, version 1.0.1b0
+# moseq2-pca, version 1.1.2
 moseq2-model --version
-# moseq2-model, version 1.0.1b0
+# moseq2-model, version 1.1.1
 moseq2-viz --version
-# moseq2-viz, version 1.0.2b0
+# moseq2-viz, version 1.1.2
 ```
 
 ## Directory Structure
@@ -140,7 +140,13 @@ Run the following command to plot the syllable transition graphs and their diffe
 # Assuming your working directory is base_dir
 moseq2-viz plot-transition-graph moseq2-index.yaml model_dir/my_model.p
 ```
+If you are interested in plotting specific group(s), you could use `-- group` to specify the group(s) to plot.
 
+```bash
+# Assuming your working directory is base_dir
+moseq2-viz plot-transition-graph --group drugA --group drugB moseq2-index.yaml model_dir/my_model.p
+```
+ 
 # Additional Resources
 **moseq2-extract** [[Repository](https://github.com/dattalab/moseq2-extract)][[Documentation](https://github.com/dattalab/moseq2-extract/blob/release/Documentation.pdf)]
 

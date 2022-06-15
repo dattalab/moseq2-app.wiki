@@ -116,6 +116,26 @@ The widget will remain on the current session.
 **Note:** selecting a different session does not automatically compute the arena mask or extraction.
 You still must click either `Compute arena mask` or `Compute extraction`.
 
+### Version update notes
+- This widgets has mutliple important upgrades and updates. Please check the version number of `moseq2-app` to see if you are using the most up-to-date version.
+- All versions before `v1.0.2beta`: The wiget is called "Interactive ROI Detection Tool". All versions of this widget called "Interactive ROI Detection Tool" are deprecated and no longer suported. If you are using a version of the MoSeq Extraction and Modeling Notebook that says "Interactive ROI Detection Tool", please update MoSeq2 package suite to the latest version.
+- Version `v1.1.0beta` to `v1.1.1`: The widget is called "Interactive Arena Detection Tool". These versions don't automatically add `session-config.yaml` file path to `config.yaml`, therefore, the session specific extract paramters are not used in the extraction step. Please update your MoSeq2 package suite. Alternatively, you can manually add `session_config_path: <path to your session_config.yaml>` to the `config.yaml` file. Partial `config.yaml` example below:
+```
+...
+pixel_format: gray16le
+prefix: ''
+progress_bar: false
+recompute_bg: false
+session_config_path: ./session_config.yaml
+skip_completed: false
+spatial_filter_size: [3]
+tail_filter_iters: 1
+tail_filter_shape: ellipse
+...
+```
+- Version `v1.1.2`: we fixed the bug to ensure the session-specific parameters are used in the extraction step. 
+
+
 ## Extract sessions
 Each session takes a while to extract if the data is extracted locally, and each extraction is run serially.
 A 30-minute session typically takes about 10 minutes to extract using default settings.
@@ -134,7 +154,7 @@ To extract data using Slurm, modify the following keys within the `config_data` 
 | partition    | 'short'   | the partition on Slurm to submit your job to. This is specific to the Slurm cluster you're using.                                    |
 | memory       | '5GB'     | the amount of memory to request for an extraction job.                                                                               |
 | ncpus        | 1         | the number of CPUs to request for an extraction job. 1 CPU is enough because the extraction runs on a single process.               |
-| wall_time    | '3:00:00' | the amount of time you expect the extraction job to run. You should request a bit more time than the actual extraction time as a buffer. |
+| wall_time    | '3:00:00' | the amount of time you expect the extraction job to run. You should request a bit more time t vehan the actual extraction time as a buffer. |
 | run_cmd      | False     | Flag used to automatically submit the Slurm jobs. Set to `True` to submit jobs within the notebook.                                  |
 | prefix       | ''        | A command to run before starting the extraction. For example, if MoSeq is installed on a specific conda environment, you should activate the conda environment first. In this case, `prefix` could be set to `'source ~/.bashrc; conda activate moseq2-app;'` |
 | extract_out_script | 'extract_out.sh' | File name to store the actual extraction commands used. |
@@ -217,6 +237,7 @@ Initially, all sessions are labeled "default" and the Group Setter tool below is
 **Running Further Extraction Diagnostics tool is optional.** Running this tool, scalar values such as mouse sizes and speeds are plotted and you can interactively identify sessions that may be outliers.
 
 ![Sclar Summary](https://github.com/dattalab/moseq2-app/blob/release/media/scalar.png)
+
 If you are modeling more than one group, **mouse sizes must be similar**.
 We typically use the `area_mm` scalar to inspect the distribution of mouse sizes in our dataset. 
 Additionally, you can look at the length, width, and height of the mouse across sessions and those metrics should also be similar. Otherwise, the data should be preprocessed before the modeling step.
@@ -375,7 +396,7 @@ In our lab, we tend to set `config_data['alpha'] = 5.7` and `config_data['gamma'
 ***
 ### SLURM PARAMETERS
 
-**Effective when `config_data['kappa'] == 'scan'` and config_data['culuster_type'] = 'slurm'`. Only edit these parameters if cluster_type == 'slurm'**
+**Effective when `config_data['kappa'] == 'scan'` and `config_data['culuster_type'] = 'slurm'`. Only edit these parameters if cluster_type == 'slurm'**
 
 - `config_data['prefix']` specifies prefix that activates the conda environment. `config_data['prefix'] = 'conda activate moseq2-app; '` activates a conda environment named moseq2-app.
 - `config_data['memory']` specifies the memory to be requested. `config_data['memory'] = '16GB'` requests 16GB of memeory for each model training.

@@ -7,13 +7,13 @@ If you are using Conda, and the environment name is `moseq2-app`, please run `co
 You can verify that all MoSeq modules by running
 ```bash
 moseq2-extract --version
-# moseq2-extract, version 1.1.1b0
+# moseq2-extract, version 1.1.1
 moseq2-pca --version
-# moseq2-pca, version 1.1.1b0
+# moseq2-pca, version 1.1.2
 moseq2-model --version
-# moseq2-model, version 1.1.1b0
+# moseq2-model, version 1.1.1
 moseq2-viz --version
-# moseq2-viz, version 1.1.1b0
+# moseq2-viz, version 1.1.2
 ```
 
 ## Currently Supported Depth File Extensions
@@ -100,7 +100,7 @@ You can use the Interactive Arena Detection Tool in the [MoSeq2 Extract Modeling
 
 ## Extract Data
 
-To extract data, pass path to any `depth.dat` file in a session subfolder and specify the path to `config.yaml` using `--config-file` option. The extraction step uses parameters specified in `config.yaml` and the the path to the flip classifier. If you use the interactive arena detection tool to find the parameters for each sessions, use `--config-file ./<base_dir>/session_config.yaml` instead of `--config-file ./<base_dir>/config.yaml`.
+To extract data, pass path to any `depth.dat` file in a session subfolder and specify the path to `config.yaml` using `--config-file` option. The extraction step uses parameters specified in `config.yaml` and the the path to the flip classifier. If you use the interactive arena detection tool to find the parameters for each session, you should still use `--config-file ./<base_dir>/config.yaml` to specify the path to the config file.
 
 ```sh
 moseq2-extract extract ./<base_dir>/session_1/depth.dat --config-file ./<base_dir>/config.yaml 
@@ -239,9 +239,11 @@ You can find the file structure afte the PCA steps [here](https://github.com/dat
 Computing the distribution of block durations of the behaviors as captured by the PC Scores. The Model-Free Changepoints is used to compare with your AR-HMM model fits.
 
 Computing the Model-Free Changepoints of your dataset requires both the `pca.h5` and `pca_scores.h5`. Run the following command to compute the Model-Free Changepoints captured by your Principal Components.
+
+Note: Please make sure you specify `-i aggregate_results` in the command so the sessions that go into the computation have no duplicates or the command will fail.
  
 ```sh
-moseq2-pca compute-changepoints --config-file config.yaml 
+moseq2-pca compute-changepoints -i aggregate_results/ --config-file config.yaml 
 ```
 
 You can find the file structure after running Computer model-free changpoints [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-computing-model-free-changepoints).
@@ -296,7 +298,7 @@ moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p --index ./moseq
 moseq2-model learn-model _pca/pca_scores.h5 model_dir/my_model.p --index ./moseq2-index.yaml --robust --separate-trans
 ```
 
-The most important free parameter is `kappa`, which corresponds to the model's prior probability distribution for outputted syllable durations. By default, kappa is set to the total number of frames in the dataset**. Increasing the value of kappa will increase the outputted syllable durations by the model, and vice versa. To find the best kappa value that matches the PC score changepoints, you can use `moseq2-model kappa-scan` to run models with a series of kappa values. You can find more information about the CLI options by running `moseq2-model kappa-scan --help`.
+The most important free parameter is `kappa`, which corresponds to the model's prior probability distribution for outputted syllable durations. **By default, kappa is set to the total number of frames in the dataset**. Increasing the value of kappa will increase the outputted syllable durations by the model, and vice versa. To find the best kappa value that matches the PC score changepoints, you can use `moseq2-model kappa-scan` to run models with a series of kappa values. You can find more information about the CLI options by running `moseq2-model kappa-scan --help`.
 
 You can find the file structure after fitting AR-HMM model [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#after-training-the-ar-hmm-model).
 

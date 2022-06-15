@@ -3,8 +3,8 @@
 </p>
 
 <!---[![Build Status](https://app.travis-ci.com/dattalab/moseq2-app.svg?token=ptXpSa3Fp9PKqkxJDkDr&branch=dev)](https://app.travis-ci.com/dattalab/moseq2-app)-->
-[![MoSeq Slack Channel](https://img.shields.io/badge/slack-MoSeq-blue.svg?logo=slack)](https://moseqworkspace.slack.com)
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1WV97_Ko7qu6-l8sE03DCG6SRxcua_3eX?usp=sharing)
+[![MoSeq Slack Channel](https://img.shields.io/badge/slack-MoSeq-blue.svg?logo=slack)](https://join.slack.com/t/moseqworkspace/shared_invite/zt-151x0shoi-z4J0_g_5rwJDlO1IfCU34A)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1HuNAkXQRregcshDfg2FZzEmJ54-KbOTZ?usp=sharing)
 [![Documentation](https://img.shields.io/badge/docs-GitHub%20Wiki-blue)](https://github.com/dattalab/moseq2-app/wiki)
 
 ## Overview
@@ -13,7 +13,7 @@ Welcome to the MoSeq2 Wiki!
 MoSeq is a tool to extract mouse pose from depth video and model how pose evolves over time.
 The documentation should reflect the latest version of MoSeq2.
 If it does not, please [**submit an issue**](https://github.com/dattalab/moseq2-app/issues/new?assignees=&labels=bug&template=bug_report.md) describing where the documentation needs updating.
-Please [join our Slack channel](https://moseqworkspace.slack.com)! Once you join you'll be able to talk to the MoSeq team directly for help or information and talk to other community members about how you use MoSeq.
+Please [join our Slack channel](https://join.slack.com/t/moseqworkspace/shared_invite/zt-151x0shoi-z4J0_g_5rwJDlO1IfCU34A)! Once you join you'll be able to talk to the MoSeq team directly for help or information and talk to other community members about how you use MoSeq.
 
 Start here to learn more about how to use MoSeq for your experiments.
 Please read through these guides before setting up MoSeq to gain familiarity with the pipeline.
@@ -23,16 +23,11 @@ This wiki contains guides for:
 - [Hardware setup for data acquisition](#hardware-setup-for-data-acquisition)
 - [Documentation for data acquisition](#documentation-for-data-acquisition)
 - [Steps for MoSeq2 installation](#steps-for-moseq2-installation)
-  - [Colab notebooks](#colab-notebooks)
   - [Installation via Docker](#installation-via-docker)
   - [Installation via Anaconda](#installation-via-anaconda)
 - [Guides for running the MoSeq2 pipeline](#guides-for-running-the-moseq2-pipeline)
 - [Upgrading MoSeq](#upgrading-moseq)
-  - [Upgrading with Conda](#upgrading-with-conda)
-    - [Upgrading the Jupyter notebooks](#upgrading-the-jupyter-notebooks)
-  - [Upgrading with Docker](#upgrading-with-docker)
-    - [Upgrading the Jupyter notebooks](#upgrading-the-jupyter-notebooks-1)
-  - [Other tutorials and Resources](#other-tutorials-and-resources)
+- [Other tutorials and Resources](#other-tutorials-and-resources)
 
 Many of MoSeq's interactive features require using a Jupyter notebook or JupyterLab. Please take some time to get familiar with these tools.
 - [Jupyter notebook documentation](https://jupyter-notebook.readthedocs.io/en/latest/examples/Notebook/Notebook%20Basics.html)
@@ -71,10 +66,10 @@ However, we _strongly_ urge first-time users to install MoSeq2 via [Docker](#ins
 You can also find this information on the [**MoSeq2 installation**](MoSeq2-Installation) page.
 
 ## Colab notebooks
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1WV97_Ko7qu6-l8sE03DCG6SRxcua_3eX?usp=sharing)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1HuNAkXQRregcshDfg2FZzEmJ54-KbOTZ?usp=sharing)
 
 This option is preferable for people just looking to play with MoSeq and get a feel for the pipeline. The colab notebooks are set up with some test data so that you can explore how data extraction and processing work.
-Click the button above or follow [**this link**](https://colab.research.google.com/drive/1WV97_Ko7qu6-l8sE03DCG6SRxcua_3eX?usp=sharing) to get started.
+Click the button above or follow [**this link**](https://colab.research.google.com/drive/1HuNAkXQRregcshDfg2FZzEmJ54-KbOTZ?usp=sharing) to get started.
 
 ## Installation via Docker
 We strongly suggest this option for people new to using the terminal or new to programming.
@@ -142,14 +137,12 @@ Resources:
 
 ---
 **Latest versions**
- - `moseq2-extract==1.1.1beta`
- - `moseq2-pca==1.1.1beta`
- - `moseq2-model==1.1.1beta`
- - `moseq2-viz==1.1.1beta`
- - `moseq2-app==1.1.1beta`
+ - `moseq2-extract==1.1.1`
+ - `moseq2-pca==1.1.2`
+ - `moseq2-model==1.1.1`
+ - `moseq2-viz==1.1.2`
+ - `moseq2-app==1.1.2`
 
 ***
 
 *MoSeq2 logo by Sigrid Knemeyer*
-
-Updated 12/23/2021.

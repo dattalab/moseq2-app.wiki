@@ -129,6 +129,8 @@ Create a Conda environment to install the MoSeq2 package suite. This creates a n
 
 Navigate to the `moseq2-app` folder (if you have followed [step 5](#step-5-clone-download-the-moseq2-app-repository) exactly, you should already be in the folder) and run:
 ```bash
+# set conda channel configuration
+conda config --set channel_priority strict
 # assuming you're in the moseq2-app directory
 conda env create -n moseq2-app --file scripts/moseq2-env.yaml
 ```
@@ -146,13 +148,13 @@ conda activate moseq2-app
 Finally, verify that all the MoSeq2 related packages are installed by checking the version number of each package. You can print the version number of each package by running the following commands:
 ```bash
 moseq2-extract --version
-# moseq2-extract, version 1.1.1b0
+# moseq2-extract, version 1.1.1
 moseq2-pca --version
-# moseq2-pca, version 1.1.1b0
+# moseq2-pca, version 1.1.2
 moseq2-model --version
-# moseq2-model, version 1.1.1b0
+# moseq2-model, version 1.1.1
 moseq2-viz --version
-# moseq2-viz, version 1.1.1b0
+# moseq2-viz, version 1.1.2
 ```
 If you get an error and the commands do not print something similar as shown above, you may have to restart the installation process.
 

@@ -39,10 +39,10 @@
 
 - Other resources
     - [[Tutorials|Tutorials]]
-    - [Google colab](https://colab.research.google.com/drive/1WV97_Ko7qu6-l8sE03DCG6SRxcua_3eX?usp=sharing)
+    - [Google colab](https://colab.research.google.com/drive/1HuNAkXQRregcshDfg2FZzEmJ54-KbOTZ?usp=sharing)
     - [[Download test data|Download-Test-Data]]
     - [Submit an issue or feature request](https://github.com/dattalab/moseq2-app/issues/new/choose)
     - [Existing issues](https://github.com/dattalab/moseq2-app/issues)
     - [[Developer guidelines|MoSeq-Developer-Guidelines]]
-    - [User survey](https://forms.gle/FbtEN8E382y8jF3p6)
+    - [User survey](https://forms.gle/S88jptAEs41mQjff7)
     - [[Changelog]]
