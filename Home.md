@@ -100,7 +100,6 @@ After successfully installing MoSeq2, head on over to the [**pipeline documentat
 - extraction and modeling: via [**Jupyter notebooks**](MoSeq2-Extract-Modeling-Notebook-Instructions) or the [**command-line interface**](Command-Line-Interface-for-Extraction-and-Modeling)
 - analysis: via [**Jupyter notebooks**](MoSeq2-Analysis-Visualization-Notebook-Instructions) or the [**command-line interface**](Command-Line-Interface-for-Extraction-and-Modeling)
 
-
 # Upgrading MoSeq
 
 ## Upgrading with Conda
