@@ -51,14 +51,14 @@ If there are multiple models in the inputted folder, then the outputted figure w
 <!-- Note about how this doesn't discriminate between models with the same kappa (i.e., model restarts)? -->
 
 # Compute Syllable Statistics
-This section produces two dataframes: `scalar_df` and `mean_df`.
+This section produces two dataframes: `moseq_df` and `mean_df`.
 The two dataframes are used to generate behavioral summaries, which we call fingerprints, and are used generally for analysis.
 
-## `scalar_df`
-`scalar_df` is a vertically stacked dataframe of scalar values measured during the extraction step, aligned with the model_labels and timestamps.
-The shape would be (sum_of_session_frames, 31). To view all the measured scalars, type `print(scalar_df.columns)`.
+## `moseq_df`
+`moseq_df` is a vertically stacked dataframe of scalar values measured during the extraction step, aligned with the model_labels and timestamps.
+The shape would be (sum_of_session_frames, 31). To view all the measured scalars, type `print(moseq_df.columns)`.
 This dataframe can be used to plot the scalar feature values for any session over time.
-The cell output in the notebook shows a preview of the top 5 rows in the dataframe, with `scalar_df.head()`.
+The cell output in the notebook shows a preview of the top 5 rows in the dataframe, with `moseq_df.head()`.
 
 **Note:** the rows in the `labels` columns contain `-5` for the first 3 frames of each session's recordings.
 This is because we use the first 3 frames to initialize the AR-HMM, and thus cannot supply a syllable label to them. We generally remove these frames from the analysis.
@@ -114,7 +114,7 @@ If we use the same set of original labels as in 1., syllable 2 is assigned to 10
 The new mapping: 2 -> 0, 5 -> 1, 10 -> 2. The new sequence: `[0, 0, 0, 0, 2, 2, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 0, 0, 0]`.
 
 ## `mean_df`
-`mean_df` is a dataframe of the average syllable/scalar values for all the features included in `scalar_df` grouped by the resorted syllable labels, model groups, and UUIDs.
+`mean_df` is a dataframe of the average syllable/scalar values for all the features included in `moseq_df` grouped by the resorted syllable labels, model groups, and UUIDs.
 This dataframe will be used to plot mean syllable statistics and perform hypothesis testing.
 The cell output in the notebook shows a preview of the top 5 rows in the dataframe, with `mean_df.head()`.
 
@@ -240,7 +240,7 @@ Nodes outside these thresholds will be hidden.
 
 # Fingerprint plots
 Fingerprint plots summarize behavior by showing distributions of MoSeq scalar values and MoSeq syllables.
-The plots are generated using `scalar_df` and `mean_df` above.
+The plots are generated using `moseq_df` and `mean_df` above.
 
 ## Interpretation
 

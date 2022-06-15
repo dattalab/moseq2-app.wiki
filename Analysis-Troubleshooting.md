@@ -47,7 +47,7 @@ raw_frames = reshape(fread(fid, (width * height) * frames_to_read, '*int16'), [w
 *A: First, make sure that the floor of the arena is between the bounds set by `--bg-roi-depth-range` in `moseq2-extract find-roi` or `moseq2-extract extract`.  If that doesn't work you will likely need to tweak `--bg-roi-weights`, which set weights for the area, extent, and distance from the center for the ROI, e.g. if you only want the largest ROI by area, set to `--bg-roi-weights 1 0 0`, which excludes extent and distance altogether.  The ROI detector finds all planes within the specified depth range and ranks them according to their area (higher weight favors larger area), extent (using the OpenCV contour definition, higher weight favors larger extent), and distance from the center (higher weight favors closeness to the center).  Note that only the relative magnitudes are used, the absolute magnitudes of the weights do not matter. If you find it hard to exclude walls, also turn on the gradient filter with `--bg-roi-gradient-filter True`.*
 
 ***
-**Q: I have specified the group names for my experimental groups but I receive warning messages in the modeling step and in the compute scalar_df step in the MoSeq2 Anlaysis Visualiation Notebook. Example warnings are:**
+**Q: I have specified the group names for my experimental groups but I receive warning messages in the modeling step and in the compute moseq_df step in the MoSeq2 Anlaysis Visualiation Notebook. Example warnings are:**
 ```
 UserWarning: groups key not found in h5 file, assigning each session to unique group...
   warnings.warn('groups key not found in h5 file, assigning each session to unique group...')

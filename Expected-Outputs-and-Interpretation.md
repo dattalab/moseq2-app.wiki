@@ -5,8 +5,8 @@
 ![Best Model Fit](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/best_model_fit.jpg)
 
 ## Syllable Statistics
-### scalar_df
-![scalar_df](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/scalar_df.jpg)
+### moseq_df
+![moseq_df](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/scalar_df.jpg)
 ### mean_df
 ![mean_df](https://github.com/dattalab/moseq2-app/blob/release/media/notebookoutputs/mean_df.jpg)
 ## Behavioral Summary (Fingerprints)
