@@ -163,6 +163,7 @@ If you don't want this to happen, you must manually rename the `syll_info.yaml` 
 
 ### Version update notes
 - In `v1.2.0`, min, max, standard deviation were added to the `stats_df` dataframe (previously `mean_df`). If you have dataframe parquet files such as `syll_df.parquet` or `moseq_scalar_dataframe.parquet`, you may see `KeyError: 'velocity_2d_mm_mean` when you run the Crowd Movie Generation and Interactive Syllable Labelling Tool. Please delete the parquet files and rerun the cell.
+
 ![Interactive Syllable Labeller](https://github.com/dattalab/moseq2-app/blob/release/media/photoisl.png)
 ### Instructions
 
