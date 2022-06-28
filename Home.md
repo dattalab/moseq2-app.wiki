@@ -137,11 +137,11 @@ Resources:
 
 ---
 **Latest versions**
- - `moseq2-extract==1.1.1`
- - `moseq2-pca==1.1.2`
- - `moseq2-model==1.1.1`
- - `moseq2-viz==1.1.2`
- - `moseq2-app==1.1.2`
+ - `moseq2-extract==1.1.2`
+ - `moseq2-pca==1.1.3`
+ - `moseq2-model==1.1.2`
+ - `moseq2-viz==1.2.0`
+ - `moseq2-app==1.2.0`
 
 ***
 
