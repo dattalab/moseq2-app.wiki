@@ -63,7 +63,6 @@ The cell output in the notebook shows a preview of the top 5 rows in the datafra
 **Note:** the rows in the `labels` columns contain `-5` for the first 3 frames of each session's recordings.
 This is because we use the first 3 frames to initialize the AR-HMM, and thus cannot supply a syllable label to them. We generally remove these frames from the analysis.
 
-
 This dataframe contains the following columns:
 | column name          | description                                                                           | unit         |
 |----------------------|---------------------------------------------------------------------------------------|--------------|
@@ -114,9 +113,9 @@ If we use the same set of original labels as in 1., syllable 2 is assigned to 10
 The new mapping: 2 -> 0, 5 -> 1, 10 -> 2. The new sequence: `[0, 0, 0, 0, 2, 2, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 0, 0, 0]`.
 
 ## `mean_df`
-`mean_df` is a dataframe of the average syllable/scalar values for all the features included in `moseq_df` grouped by the resorted syllable labels, model groups, and UUIDs.
+`stats_df` is a dataframe of the average syllable/scalar values for all the features included in `stats_df` grouped by the resorted syllable labels, model groups, and UUIDs.
 This dataframe will be used to plot mean syllable statistics and perform hypothesis testing.
-The cell output in the notebook shows a preview of the top 5 rows in the dataframe, with `mean_df.head()`.
+The cell output in the notebook shows a preview of the top 5 rows in the dataframe, with `stats_df.head()`.
 
 **Notes:** In the `compute_behavioral_statistics` function, the `count` parameter can be either set to `'usage'` or `'frames'`, which determines how syllables are re-labeled.
 See [above](#sorting-syllable-labels) for details on about each sorting.
@@ -162,6 +161,8 @@ Use the contents of the `syll_info.yaml` file or the crowd movie file names to f
 **Note:** each time new crowd movies are created, the `syll_info.yaml` file gets re-written.
 If you don't want this to happen, you must manually rename the `syll_info.yaml` file before re-running this widget. 
 
+### Version update notes
+- In `v1.2.0`, min, max, standard deviation were added to the `stats_df` dataframe (previously `mean_df`). If you have dataframe parquet files such as `syll_df.parquet` or `moseq_scalar_dataframe.parquet`, you may see `KeyError: 'velocity_2d_mm_mean` when you run the Crowd Movie Generation and Interactive Syllable Labelling Tool. Please delete the parquet files and rerun the cell.
 ![Interactive Syllable Labeller](https://github.com/dattalab/moseq2-app/blob/release/media/photoisl.png)
 ### Instructions
 
