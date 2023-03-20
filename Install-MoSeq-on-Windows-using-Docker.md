@@ -5,10 +5,7 @@ Learn more about the differences between a Docker images and containers [here](h
 If you run into any problems, refer to the [troubleshooting](Installation-Troubleshooting) section to see if we have a solution.
 
 ### Docker installation prerequisites
-Before following this installation guide, you must complete the following prerequisites to get access to the MoSeq2 Docker image:
-1. create an account with [Docker Hub](https://hub.docker.com/signup)
-2. Email your Docker Hub email address and username to <dattalab@hms.harvard.edu>
-3. Wait for us to add you to our private Docker repository and email you back
+Before following this installation guide, you must create an account with [Docker Hub](https://hub.docker.com/signup) to have access to the image.
 
 If you would like to try out MoSeq2 but don't have any data, download one of our multiple datasets using [[the file download guide|Download Test Data]] before installing Docker and MoSeq2.
 
@@ -35,9 +32,6 @@ After installing, launch Docker Desktop. It takes a while for it to finish launc
 ![Docker Dashboard](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_dockerimg1.jpg)
 
 ## Step 2: Sign in to Docker Desktop
-The MoSeq2 Docker image is in a private repository so you will need to sign in to Docker Desktop to pull the image.
-Make sure you follow the [Docker installation prerequisites](#docker-installation-prerequisites) to get access to the MoSeq image. Then, sign in to Docker Desktop.
-
 Sign in to Docker Desktop as shown in the image below.
 ![docker sign in](https://github.com/dattalab/moseq2-app/blob/release/media/docker/window_docker_signin.jpg)
 

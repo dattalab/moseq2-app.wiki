@@ -19,25 +19,13 @@ which curl
 If you have `curl`, it should print out a path like `/usr/bin/curl` and you can go to the next step. Otherwise, you will see `curl not found`, and will need to install `curl`. macOS should come with `curl` so if the command is not found, you may need additional resources such as Google search, IT support, Apple Support, etc.
 
 ## Step 2: Install and configure `git`
-`git` is used to download the `moseq2-app` repository and the other MoSeq related repositories from GitHub. You can skip to the ["remember" username and password step](#exclamation-important-exclamation-you-must-run-the-following-git-command-to-remember-the-username-and-password-to-avoid-installation-failure-due-to-github-authentication) if `git` is already installed.
+`git` is used to download the `moseq2-app` repository and the other MoSeq related repositories from GitHub. You can skip this step if `git` is already installed.
 
 Check if you have `git` installed in the environment by running the following commands:
 ```bash
 which git
 ```
 If you have `git`, it should print out a path like `/usr/bin/git` and you can go to the next step. Otherwise, you will see `git not found`, and please follow the Installing on macOS section in the [official documentation](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git/) to install git.
-
-### :exclamation: **Important** :exclamation:: you must run the following `git` command to "remember" the username and password to avoid installation failure due to GitHub authentication. 
-
-Later in the installation, you will be asked to provide your GitHub username and password to download all the packages in the MoSeq2 package suite.
-
-Since each package is private, they all require a username and password for authentication. Many beta testers have reported issues when installing MoSeq2 this way because it is easy to mistype passwords.
-
-To avoid this failure mode, run the following command to make sure you only have to type in your GitHub username and password once during the installation process.
-```bash
-git config --global credentials.helper osxkeychain
-```
-Find more information [here](https://git-scm.com/book/en/v2/Git-Tools-Credential-Storage) if you want to learn more about what this command is doing.
 
 ## Step 3: Install Anaconda/Miniconda
 Anaconda is a distribution of python and Miniconda is a minimal version of Anaconda. Conda is the package and virtual environment management component of Anaconda/Miniconda. It allows users to install python packages and set up virtual environments more reproducibly.
@@ -97,15 +85,6 @@ Navigate to the `moseq2-app` directory by running:
 cd moseq2-app
 ```
 
-### :exclamation: STOP: :exclamation: read this section carefully to avoid authentication failure
-
-`moseq2-app` is a private repository so you will be prompted to input your username and password running the code block above.
-
-Importantly, if you have 2-Factor Authentication (2FA) enabled, **you must generate a personal token and use that as your password in place of your log-in password**.
-Learn more about generating this password [here](https://docs.github.com/en/github/authenticating-to-github/securing-your-account-with-two-factor-authentication-2fa/accessing-github-using-two-factor-authentication#using-two-factor-authentication-with-the-command-line).
-
-To determine of you have 2FA enabled, go to your profile and navigate to the [account security tab in settings](https://github.com/settings/security). Next to the "Two-factor authentication" header, you should see a button that says "Enabled" or "Disabled". We recommend that you enable 2FA as it provides more security.
-
 ## Step 6: Create a Conda environment using `moseq2-env.yaml`
 Create a Conda environment to install the MoSeq2 package suite. This creates a new conda environment with the name `moseq2-app` where all MoSeq2 related packages will be installed.
 
@@ -156,10 +135,6 @@ Navigate to your project folder in the terminal, and run `jupyter notebook`.
 You should see a window pop up in your browser that lists the MoSeq notebooks and the folders that contain your data.
 
 ## Common failure modes
-**I input my GitHub password but I run into authentication errors**
-
-You may need to follow the [official documentation](https://docs.github.com/en/github/authenticating-to-github/securing-your-account-with-two-factor-authentication-2fa/accessing-github-using-two-factor-authentication#using-two-factor-authentication-with-the-command-line) to generate a personal token as your password and input the token whenever you are prompted to input your password. You may want to save the personal token somehow because you will be prompted to input the token in both step 5 and step 7.
-
 **I am not able to install `autoregressive` and `pyshmm`**
 
 Repeat step 4 and make sure you have `gcc-7` and `g++-7` in your environment and the paths should be exported using the following command:

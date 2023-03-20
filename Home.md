@@ -4,9 +4,8 @@
 
 <!---[![Build Status](https://app.travis-ci.com/dattalab/moseq2-app.svg?token=ptXpSa3Fp9PKqkxJDkDr&branch=dev)](https://app.travis-ci.com/dattalab/moseq2-app)-->
 [![MoSeq Slack Channel](https://img.shields.io/badge/slack-MoSeq-blue.svg?logo=slack)](https://join.slack.com/t/moseqworkspace/shared_invite/zt-151x0shoi-z4J0_g_5rwJDlO1IfCU34A)
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1HuNAkXQRregcshDfg2FZzEmJ54-KbOTZ?usp=sharing)
 [![Documentation](https://img.shields.io/badge/docs-GitHub%20Wiki-blue)](https://github.com/dattalab/moseq2-app/wiki)
-
+<!--[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1HuNAkXQRregcshDfg2FZzEmJ54-KbOTZ?usp=sharing)-->
 ## Overview
 
 Welcome to the MoSeq2 Wiki!
@@ -27,7 +26,11 @@ This wiki contains guides for:
   - [Installation via Anaconda](#installation-via-anaconda)
 - [Guides for running the MoSeq2 pipeline](#guides-for-running-the-moseq2-pipeline)
 - [Upgrading MoSeq](#upgrading-moseq)
-- [Other tutorials and Resources](#other-tutorials-and-resources)
+  - [Upgrading with Conda](#upgrading-with-conda)
+    - [Upgrading the Jupyter notebooks](#upgrading-the-jupyter-notebooks)
+  - [Upgrading with Docker](#upgrading-with-docker)
+    - [Upgrading the Jupyter notebooks](#upgrading-the-jupyter-notebooks-1)
+  - [Other tutorials and Resources](#other-tutorials-and-resources)
 
 Many of MoSeq's interactive features require using a Jupyter notebook or JupyterLab. Please take some time to get familiar with these tools.
 - [Jupyter notebook documentation](https://jupyter-notebook.readthedocs.io/en/latest/examples/Notebook/Notebook%20Basics.html)
@@ -51,25 +54,24 @@ Head to the [experiment setup](Experimental-Setup) page for links to
 Click the following link for instructions on how to use the acquisition software with the Kinect v2.
 - [acquisition software documenation](https://github.com/dattalab/kinect2-nidaq/wiki)
 
-Although we don't currently support the newest Microsoft depth sensor, the Azure Kinect, we plan to support it in the future.
-Follow updates on the documentation here:
-- [Azure Kinect acquisition documentation](https://github.com/dattalab/moseq-azure/wiki)
+We are currently working on testing the Azure Kinect acquistion pipeline and you can find the beta version and the documentation here:
+- [Azure Kinect acquisition documentation](https://github.com/dattalab/azure-acquire)
 
 # Steps for MoSeq2 installation
-There are 3 options for using MoSeq:
-- [Google Colab](#colab-notebooks) (for trying out and exploring MoSeq)
+There are 2 options for using MoSeq:
 - [Docker](#installation-via-docker) (recommended installation route)
 - [Anaconda](#installation-via-anaconda) (recommended for experienced python users or HPC/SLURM users)
+  <!--- [Google Colab](#colab-notebooks) (for trying out and exploring MoSeq)-->
 
 Pick out the option that is most suitable for your needs.
 However, we _strongly_ urge first-time users to install MoSeq2 via [Docker](#installation-via-docker).
 You can also find this information on the [**MoSeq2 installation**](MoSeq2-Installation) page.
 
-## Colab notebooks
+<!--## Colab notebooks
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1HuNAkXQRregcshDfg2FZzEmJ54-KbOTZ?usp=sharing)
 
 This option is preferable for people just looking to play with MoSeq and get a feel for the pipeline. The colab notebooks are set up with some test data so that you can explore how data extraction and processing work.
-Click the button above or follow [**this link**](https://colab.research.google.com/drive/1HuNAkXQRregcshDfg2FZzEmJ54-KbOTZ?usp=sharing) to get started.
+Click the button above or follow [**this link**](https://colab.research.google.com/drive/1HuNAkXQRregcshDfg2FZzEmJ54-KbOTZ?usp=sharing) to get started.-->
 
 ## Installation via Docker
 We strongly suggest this option for people new to using the terminal or new to programming.

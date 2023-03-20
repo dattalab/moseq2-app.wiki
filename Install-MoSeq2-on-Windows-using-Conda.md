@@ -25,7 +25,7 @@ sudo apt upgrade
 sudo apt install curl
 ```
 ## Step 3: Install and configure `git`
-`git` is used to download the `moseq2-app` repository and the other MoSeq related repositories from GitHub. You can skip to the ["remember" username and password step](#exclamation-important-exclamation-you-must-run-the-following-git-command-to-remember-the-username-and-password-to-avoid-installation-failure-due-to-github-authentication) if `git` is already installed.
+`git` is used to download the `moseq2-app` repository and the other MoSeq related repositories from GitHub. You can skip this step if `git` is already installed.
 
 Check if you have `git` installed in the environment by running the following commands:
 ```bash
@@ -39,18 +39,6 @@ sudo apt install git
 ```
 
 If the installation code block above fails, visit the [GitHub official documentation](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git/) and [Microsoft official documentation](https://docs.microsoft.com/en-us/windows/wsl/tutorials/wsl-git) for more information and alternative ways of installing `git`.
-
-### :exclamation: **Important** :exclamation:: you must run the following `git` command to "remember" the username and password to avoid installation failure due to GitHub authentication. 
-
-Later in the installation, you will be asked to provide your GitHub username and password to download all the packages in the MoSeq2 package suite.
-
-Since each package is private, they all require a username and password for authentication. Many beta testers have reported issues when installing MoSeq2 this way because it is easy to mistype passwords.
-
-To avoid this failure mode, run the following command to make sure you only have to type in your GitHub username and password once during the installation process.
-```bash
-git config --global credential.helper "/mnt/c/Program\ Files/Git/mingw64/libexec/git-core/git-credential-manager-core.exe"
-```
-Find more information [here](https://docs.microsoft.com/en-us/windows/wsl/tutorials/wsl-git) and [here](https://git-scm.com/book/en/v2/Git-Tools-Credential-Storage) if you want to learn more about what this command is doing.
 
 ## Step 4: Install Anaconda/Miniconda
 Anaconda is a distribution of python and Miniconda is a minimal version of Anaconda. Conda is the package and virtual environment management component of Anaconda/Miniconda. It allows users to install python packages and set up virtual environments more reproducibly.
@@ -115,15 +103,6 @@ Navigate to the `moseq2-app` directory by running:
 ```bash
 cd moseq2-app
 ```
-### :exclamation: STOP: :exclamation: read this section carefully to avoid authentication failure
-
-`moseq2-app` is a private repository so you will be prompted to input your username and password running the code block above.
-
-Importantly, if you have 2-Factor Authentication (2FA) enabled, **you must generate a personal token and use that as your password in place of your log-in password**.
-Learn more about generating this password [here](https://docs.github.com/en/github/authenticating-to-github/securing-your-account-with-two-factor-authentication-2fa/accessing-github-using-two-factor-authentication#using-two-factor-authentication-with-the-command-line).
-
-To determine if you have 2FA enabled, go to your profile and navigate to the [account security tab in settings](https://github.com/settings/security). Next to the "Two-factor authentication" header, you should see a button that says "Enabled" or "Disabled". We recommend that you enable 2FA as it provides more security.
-
 ## Step 7: Create a Conda environment Using `moseq2-env.yaml`
 Create a Conda environment to install the MoSeq2 package suite. This creates a new conda environment with the name `moseq2-app` where all MoSeq2 related packages will be installed.
 
