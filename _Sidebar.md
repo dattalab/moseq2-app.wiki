@@ -2,7 +2,8 @@
     - [Pipeline home](https://github.com/dattalab/moseq2-app/wiki/Analysis-Pipeline)
 - [**Acquisition**](https://github.com/dattalab/moseq2-app/wiki/Experimental-Setup)
     - [[Experimental setup|Experimental Setup]]
-    - [Acquisition user interface](https://github.com/dattalab/kinect2-nidaq/wiki)
+    - [Kinect 2 Acquisition user interface](https://github.com/dattalab/kinect2-nidaq/wiki)
+    - [Azure Kinect Acquisition software](https://github.com/dattalab/azure-acquire/wiki)
 
 - **[[MoSeq2 installation|MoSeq2 Installation]]**
     - Conda installation
