@@ -24,7 +24,7 @@ If you do an exceptional job sanding, you can get nearly noiseless data:
 
 Use this bucket comparison as a guide as you sand!
 
-[[https://github.com/dattalab/moseq2-docs/blob/master/media/images/bucket/bucket-finshes.png]]
+[[https://github.com/dattalab/moseq2-docs/blob/master/media/images/bucket/bucket-finshes.jpg]]
 >Note: The difference between "Good" and "Bad" sanding is subtle. The crucial difference between the two is that the "Good" sand is more uniformly rough and there are no small areas of smooth material. This is particularly noticeable in the top->down picture. It will take multiple "coats" of sanding to achieve "Good" quality.
 
 # Cleaning
