@@ -1,8 +1,8 @@
 ## Overview
 Here you can find instructions on how to install MoSeq on your system. There are 2 routes of use/installation:
 <!--1. Google colab (for trying out MoSeq)-->
-1. Docker (recommended route of installation)
-2. Anaconda/conda (for those experienced with python or using computing clusters)
+1. Docker (may be easier for non-technical individuals, but slightly out of date and not well-supported anymore)
+2. Anaconda/conda (recommended route of installation)
 
 <!--## Google colab
 If you are new to MoSeq and interested to know if it suits your needs, you can try our [Google Colab Notebook](https://colab.research.google.com/drive/1HuNAkXQRregcshDfg2FZzEmJ54-KbOTZ?usp=sharing).
