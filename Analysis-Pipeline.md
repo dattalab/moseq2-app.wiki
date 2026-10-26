@@ -1,5 +1,5 @@
 ## Overview
-There are three ways to run the MoSeq analysis pipeline, which are Jupyter notebooks and CLI. The Jupyter notebooks and CLI can be accessed through installation using Conda or the MoSeq2 Docker Image. The fosllowing sections contain instructions for Jupyter notebooks and CLI. You can find more information about the directory structure and intermediate yaml files in the analysis pipeline [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline).
+There are two ways to run the MoSeq analysis pipeline: the Jupyter notebooks and the command line interface. Both come with `pip install moseq2-app`. The following sections contain instructions for each. You can find more information about the directory structure and intermediate yaml files in the analysis pipeline [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline).
 
 
 ## Jupyter notebooks Instructions
@@ -54,7 +54,6 @@ If you are interested in using the CLI for extraction and modeling, but using th
 - [Directory Structures and yaml Files in MoSeq Pipeline](Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline)
   - [Directory Structures](Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#directory-structures)
   - [yaml Files in MoSeq Pipeline](Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#yaml-files-in-the-moseq-pipeline)
-<- [Google Colab](https://colab.research.google.com/drive/1HuNAkXQRregcshDfg2FZzEmJ54-KbOTZ?usp=sharing)>
   
 ## Try Our Test Data
 If you want to explore MoSeq functionalities, check out our [test data](Download-Test-Data). 

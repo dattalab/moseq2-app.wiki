@@ -6,13 +6,6 @@
     - [Azure Kinect Acquisition software](https://github.com/dattalab/azure-acquire/wiki)
 
 - **[[MoSeq2 installation|MoSeq2 Installation]]**
-    - Conda installation
-        - [[MacOS|Install MoSeq on MacOS using Conda]]
-        - [[Linux|Install MoSeq on Linux using Conda]]
-        - [[Windows (WSL2)|Install MoSeq2 on Windows using Conda]]
-    - Docker installation
-        - [[MacOS|Install MoSeq on MacOS using Docker]]
-        - [[Windows|Install MoSeq on Windows using Docker]]
 - **[[Depth data and intermediate file organization|Directory Structures and yaml Files in MoSeq Pipeline]]**
 - **[[Extraction and modeling notebook|MoSeq2 Extract Modeling Notebook Instructions]]**
 
@@ -40,7 +33,6 @@
 
 - Other resources
     - [[Tutorials|Tutorials]]
-    - [Google colab](https://colab.research.google.com/drive/1HuNAkXQRregcshDfg2FZzEmJ54-KbOTZ?usp=sharing)
     - [[Download test data|Download-Test-Data]]
     - [Submit an issue or feature request](https://github.com/dattalab/moseq2-app/issues/new/choose)
     - [Existing issues](https://github.com/dattalab/moseq2-app/issues)
