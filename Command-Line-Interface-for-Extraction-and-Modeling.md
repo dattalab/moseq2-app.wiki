@@ -4,17 +4,15 @@ Besides the Juypter notebooks, MoSeq also offers a series of Command Line Interf
 # Project Setup
 If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your Docker is up and running, and you should see `moseq` next to your terminal prompt. 
 
-You can verify that all MoSeq modules by running
+You can verify that all four MoSeq command line tools are installed by running
 ```bash
 moseq2-extract --version
-# moseq2-extract, version 1.1.2
 moseq2-pca --version
-# moseq2-pca, version 1.1.3
 moseq2-model --version
-# moseq2-model, version 1.1.2
 moseq2-viz --version
-# moseq2-viz, version 1.2.0
 ```
+
+All four print the same version number, since the MoSeq2 packages are released together.
 
 ## Currently Supported Depth File Extensions
 We currently support `.dat`, `.tar.gz`, `.avi` and `.mkv`. You can read more about these depth data extensions [here](https://github.com/dattalab/moseq2-app/wiki/Directory-Structures-and-yaml-Files-in-MoSeq-Pipeline#currently-supported-depth-file-extensions).
@@ -78,7 +76,7 @@ moseq2-extract download-flip-file <specific path>/config.yaml
 ```
 
 ## Train Your Own Flip Classifier  
-If your dataset does not work well with our pre-trained flip classifiers, we provide a [flip-classifier training notebook](https://github.com/dattalab/moseq2-app/blob/dev/notebooks/Flip%20Classifier%20Training%20Notebook.ipynb). After using this notebook, add the absolute path of your custom classifier to the `flip_classifier` field `config.yaml` file.
+If your dataset does not work well with our pre-trained flip classifiers, we provide a [flip-classifier training notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/Flip-Classifier-Training-Notebook.ipynb). After using this notebook, add the absolute path of your custom classifier to the `flip_classifier` field `config.yaml` file.
 
 
 ## (Optional) Using the Interactive Arena Detection Tool to find Extraction Parameters
@@ -252,7 +250,7 @@ The changepoint distribution is typically a left-skewed distribution that has a 
 
  Below is an example of an outputted changepoint distribution.
  
-<img src="https://github.com/dattalab/moseq2-pca/blob/dev/media/CP_Ex.png" width=450 height=450>
+<img src="https://github.com/dattalab/moseq2-app/blob/release/media/CP_Ex.png" width=450 height=450>
 
 # AR-HMM Modeling
 
@@ -349,10 +347,10 @@ moseq2-viz get-best-model model_dir/ _pca/changepoints.h5 model_pca_changepoints
 ```
 
 # Additional Resources
-**moseq2-extract** [[Repository](https://github.com/dattalab/moseq2-extract)][[Documentation](https://github.com/dattalab/moseq2-extract/blob/release/Documentation.pdf)]
+**moseq2-extract** [[Source](https://github.com/dattalab/moseq2-app/tree/release/packages/moseq2-extract)][[Documentation](https://github.com/dattalab/moseq2-app/blob/release/packages/moseq2-extract/Documentation.pdf)]
 
-**moseq2-pca** [[Repository](https://github.com/dattalab/moseq2-pca)][[Documentation](https://github.com/dattalab/moseq2-pca/blob/release/Documentation.pdf)]
+**moseq2-pca** [[Source](https://github.com/dattalab/moseq2-app/tree/release/packages/moseq2-pca)][[Documentation](https://github.com/dattalab/moseq2-app/blob/release/packages/moseq2-pca/Documentation.pdf)]
 
-**moseq2-model** [[Repository](https://github.com/dattalab/moseq2-model)][[Documentation](https://github.com/dattalab/moseq2-model/blob/release/Documentation.pdf)]
+**moseq2-model** [[Source](https://github.com/dattalab/moseq2-app/tree/release/packages/moseq2-model)][[Documentation](https://github.com/dattalab/moseq2-app/blob/release/packages/moseq2-model/Documentation.pdf)]
 
-**moseq2-viz** [[Repository](https://github.com/dattalab/moseq2-viz)][[Documentation](https://github.com/dattalab/moseq2-viz/blob/release/Documentation.pdf)]
+**moseq2-viz** [[Source](https://github.com/dattalab/moseq2-app/tree/release/packages/moseq2-viz)][[Documentation](https://github.com/dattalab/moseq2-app/blob/release/packages/moseq2-viz/Documentation.pdf)]

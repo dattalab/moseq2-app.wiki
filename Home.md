@@ -86,19 +86,15 @@ Other tutorials:
 - [Video tutorials](https://github.com/dattalab/moseq2-app/wiki/Tutorials#video-tutorials)
 
 Resources:
-- [Troubleshooting and rips](https://github.com/dattalab/moseq2-app/wiki/Troubleshooting-and-Tips) 
+- [Installation troubleshooting](https://github.com/dattalab/moseq2-app/wiki/Installation-Troubleshooting)
+- [Analysis troubleshooting](https://github.com/dattalab/moseq2-app/wiki/Analysis-Troubleshooting)
 - [Developer guidelines](https://github.com/dattalab/moseq2-app/wiki/MoSeq-Developer-Guidelines)
 - [Review existing issues](https://github.com/dattalab/moseq2-app/issues)
 - [Submit a bug report](https://github.com/dattalab/moseq2-app/issues/new/choose)
 
 
 ---
-**Latest versions**
- - `moseq2-extract==1.1.2`
- - `moseq2-pca==1.1.3`
- - `moseq2-model==1.1.2`
- - `moseq2-viz==1.2.0`
- - `moseq2-app==1.2.0`
+**Latest version:** the five MoSeq2 packages are released together at one version, listed on [moseq2-app's PyPI page](https://pypi.org/project/moseq2-app/).
 
 ***
 

@@ -18,7 +18,7 @@
 ***
 
 **Q: How do I load the raw data in Python or MATLAB?**  
-*A: The depth frames are saved as binary data in 16-bit little Endian format.  See [this function](https://github.com/dattalab/moseq2-extract/blob/master/moseq2_extract/io/video.py#L33) to load in raw data in Python. In MATLAB use the following code:*
+*A: The depth frames are saved as binary data in 16-bit little Endian format.  See [this function](https://github.com/dattalab/moseq2-app/blob/release/packages/moseq2-extract/moseq2_extract/io/video.py#L51) to load in raw data in Python. In MATLAB use the following code:*
 
 ```MATLAB
 width=512;

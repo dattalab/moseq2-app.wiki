@@ -1,22 +1,20 @@
 # Overview
 The MoSeq2 Analysis Visualization Notebook offers a series of interactive widgets for you to explore model results. Besides the Juypter notebook, MoSeq also offers a series of Command Line Interface (CLI) tools to visualize model results. You can access a short description of the tool by running `moseq2-viz --help` in the Terminal. You can use `--help` to access the available options for a specific command, eg. `moseq2-viz make-crowd-movie --help`.
 
-You can use the [MoSeq2 Analysis Visualization Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/Interactive-Model-Results-Exploration.ipynb) to explore model results and generate model results interactively. You can find the documentation for the notebook [here](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions).
+You can use the [MoSeq2 Analysis Visualization Notebook](https://github.com/dattalab/moseq2-app/blob/release/notebooks/MoSeq2-Analysis-Visualization-Notebook.ipynb) to explore model results and generate model results interactively. You can find the documentation for the notebook [here](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Analysis-Visualization-Notebook-Instructions).
 
 # Project Setup
 If you are using Conda, and the environment name is `moseq2-app`, please run `conda activate moseq2-app` to activate the environment. If you are using the Docker container, please make sure your Docker is up and running, and you should see `moseq` next to your terminal prompt. 
 
-You can verify that all MoSeq modules by running
+You can verify that all four MoSeq command line tools are installed by running
 ```bash
 moseq2-extract --version
-# moseq2-extract, version 1.1.2
 moseq2-pca --version
-# moseq2-pca, version 1.1.3
 moseq2-model --version
-# moseq2-model, version 1.1.2
 moseq2-viz --version
-# moseq2-viz, version 1.2.0
 ```
+
+All four print the same version number, since the MoSeq2 packages are released together.
 
 ## Directory Structure
 **Note: if you are modeling more than one experimental group, you should first assign group labels in the `moseq2-index.yaml` file before creating any visualizations. You can find more information on using CLI to assign group labels [here](https://github.com/dattalab/moseq2-app/wiki/Command-Line-Interface-for-Extraction-and-Modeling#assign-groups-in-moseq2-indexyaml).**
@@ -53,7 +51,7 @@ moseq2-viz get-best-model model_dir/ _pca/changepoints.h5 model_pca_changepoints
 
 Syllable crowd movies are movies that show the mice's behavior within the syllable. They act as a tool to understand what behavior the syllables represent. The following commands generate crowd movies for the syllables. You can use the crowd movies to understand the mouse's behavior during the syllables, and you can use the method of your choice to record descriptions and behavior labels for the syllables. you can access information about the CLI flags associated with the command by running `moseq2-viz make-crowd-movies --help`.
 
-<img src="https://github.com/dattalab/moseq2-viz/blob/release/media/rear_up_wall.gif" width=500 height=500></img>
+<img src="https://github.com/dattalab/moseq2-app/blob/release/packages/moseq2-viz/media/rear_up_wall.gif" width=500 height=500></img>
 
 The following command generates crowd movies for the top 40 syllables with a maximum of 20 different examples of the syllable. The generated crowd movies will be in `crowd_movies` folder.
 ```bash
@@ -148,10 +146,10 @@ moseq2-viz plot-transition-graph --group drugA --group drugB moseq2-index.yaml m
 ```
  
 # Additional Resources
-**moseq2-extract** [[Repository](https://github.com/dattalab/moseq2-extract)][[Documentation](https://github.com/dattalab/moseq2-extract/blob/release/Documentation.pdf)]
+**moseq2-extract** [[Source](https://github.com/dattalab/moseq2-app/tree/release/packages/moseq2-extract)][[Documentation](https://github.com/dattalab/moseq2-app/blob/release/packages/moseq2-extract/Documentation.pdf)]
 
-**moseq2-pca** [[Repository](https://github.com/dattalab/moseq2-pca)][[Documentation](https://github.com/dattalab/moseq2-pca/blob/release/Documentation.pdf)]
+**moseq2-pca** [[Source](https://github.com/dattalab/moseq2-app/tree/release/packages/moseq2-pca)][[Documentation](https://github.com/dattalab/moseq2-app/blob/release/packages/moseq2-pca/Documentation.pdf)]
 
-**moseq2-model** [[Repository](https://github.com/dattalab/moseq2-model)][[Documentation](https://github.com/dattalab/moseq2-model/blob/release/Documentation.pdf)]
+**moseq2-model** [[Source](https://github.com/dattalab/moseq2-app/tree/release/packages/moseq2-model)][[Documentation](https://github.com/dattalab/moseq2-app/blob/release/packages/moseq2-model/Documentation.pdf)]
 
-**moseq2-viz** [[Repository](https://github.com/dattalab/moseq2-viz)][[Documentation](https://github.com/dattalab/moseq2-viz/blob/release/Documentation.pdf)]
+**moseq2-viz** [[Source](https://github.com/dattalab/moseq2-app/tree/release/packages/moseq2-viz)][[Documentation](https://github.com/dattalab/moseq2-app/blob/release/packages/moseq2-viz/Documentation.pdf)]

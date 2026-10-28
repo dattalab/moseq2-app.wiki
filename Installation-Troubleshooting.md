@@ -1,10 +1,5 @@
 ## Installation
 
-**I: Installation process is stalling when running `./scripts/install_moseq2_app.sh`.**  
-*S: If GitHub is stalling when trying to clone MoSeq repos, run `git pull` before the installation command.*
-
-***
-
 **Q: I am using Windows 10 with WSL but I am not able to install MoSeq?**
 
 A: Make sure you have WSL VERSION 2. You can check your version in Command Prompt by running
