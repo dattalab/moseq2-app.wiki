@@ -17,11 +17,6 @@
 
 ***
 
-**Q: My crowd movies are empty and the movies are 0 bytes in size but I don't see any errors, why?**  
-*A: You likely are using the wrong version of FFmpeg, or don't have the proper movie encoders. Make sure you download FFmpeg like so: `conda install -c conda-forge ffmpeg`.*
-
-***
-
 **Q: How do I load the raw data in Python or MATLAB?**  
 *A: The depth frames are saved as binary data in 16-bit little Endian format.  See [this function](https://github.com/dattalab/moseq2-extract/blob/master/moseq2_extract/io/video.py#L33) to load in raw data in Python. In MATLAB use the following code:*
 

@@ -1,13 +1,12 @@
 ## Overview
 
 MoSeq2 installs from PyPI with `pip`. This page is the whole procedure: an
-environment, ffmpeg, the package, the notebooks, and how to launch Jupyter so
-the notebooks work.
+environment, the package, the notebooks, and how to launch Jupyter so the
+notebooks work.
 
-**MoSeq2 1.4.0 is verified on Linux. macOS and Windows support is being
+**MoSeq2 1.4.3 is verified on Linux. macOS and Windows support is being
 verified**, and this page gains their instructions once it is. If you are on
-either and want to try anyway, everything below except the ffmpeg command is
-the same.
+either and want to try anyway, everything below is the same.
 
 ## Environment
 
@@ -23,28 +22,10 @@ stack does not yet publish wheels for.
 A Conda environment is not strictly required. If you are comfortable with
 Python, any environment with Python 3.10 or newer works.
 
-## ffmpeg
-
-`moseq2-extract` reads and writes depth video by calling **ffmpeg** and
-**ffprobe**, which it expects to find on your `PATH`. They are not Python
-packages and no `pip install` brings them with it, so install them yourself
-first:
-
-```bash
-conda install -c conda-forge ffmpeg   # any platform, if you use conda
-sudo apt install ffmpeg               # Debian / Ubuntu
-brew install ffmpeg                   # macOS
-```
-
-For anything else, see [the ffmpeg download page](https://ffmpeg.org/download.html).
-
-ffmpeg 4.2 and newer are supported. Every command checks before it starts work
-and reports what it found and what it needs.
-
 ## Package
 
 ```bash
-pip install moseq2-app
+python -m pip install moseq2-app
 ```
 
 This pulls `moseq2-extract`, `moseq2-pca`, `moseq2-viz` and `moseq2-model` with

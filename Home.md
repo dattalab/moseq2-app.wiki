@@ -55,11 +55,11 @@ We are currently working on testing the Azure Kinect acquistion pipeline and you
 ```bash
 conda create -n moseq2-app "python>=3.10,<3.15"
 conda activate moseq2-app
-pip install moseq2-app
+python -m pip install moseq2-app
 ```
 
-ffmpeg is a separate requirement, the notebooks are downloaded rather than
-installed, and Jupyter needs one flag for the interactive widgets to render.
+The notebooks are downloaded rather than installed, and Jupyter needs one
+flag for the interactive widgets to render.
 The [**MoSeq2 installation**](https://github.com/dattalab/moseq2-app/wiki/MoSeq2-Installation) page carries all of it.
 
 Verified on Linux. macOS and Windows support is being verified.
