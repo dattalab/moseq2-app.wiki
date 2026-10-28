@@ -53,10 +53,12 @@ We are currently working on testing the Azure Kinect acquistion pipeline and you
 # Steps for MoSeq2 installation
 
 ```bash
-conda create -n moseq2-app "python>=3.10,<3.15"
-conda activate moseq2-app
 python -m pip install moseq2-app
 ```
+
+Python 3.10 or newer is the only prerequisite. If you run several Python
+projects on the same computer, you may want a fresh environment for MoSeq2;
+the installation page shows how with conda.
 
 The notebooks are downloaded rather than installed, and Jupyter needs one
 flag for the interactive widgets to render.

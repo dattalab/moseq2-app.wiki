@@ -1,35 +1,32 @@
 ## Overview
 
-MoSeq2 installs from PyPI with `pip`. This page is the whole procedure: an
-environment, the package, the notebooks, and how to launch Jupyter so the
-notebooks work.
+MoSeq2 installs from PyPI with `pip`. This page is the whole procedure: the
+package, the notebooks, and how to launch Jupyter so the notebooks work.
 
 **MoSeq2 1.4.3 is verified on Linux. macOS and Windows support is being
 verified**, and this page gains their instructions once it is. If you are on
 either and want to try anyway, everything below is the same.
 
-## Environment
+## Install
 
-```bash
-conda create -n moseq2-app "python>=3.10,<3.15"
-conda activate moseq2-app
-```
-
-The upper bound matters. Without it, conda-forge resolves Python 3.15, which no
-version of MoSeq2 has been tested against and which much of the scientific
-stack does not yet publish wheels for.
-
-A Conda environment is not strictly required. If you are comfortable with
-Python, any environment with Python 3.10 or newer works.
-
-## Package
+You need Python 3.10 or newer on your system. Then:
 
 ```bash
 python -m pip install moseq2-app
 ```
 
-This pulls `moseq2-extract`, `moseq2-pca`, `moseq2-viz` and `moseq2-model` with
-it, along with their command line interfaces.
+If you have several projects on your computer using Python, you may want to
+install MoSeq2 into a fresh Python environment so its packages cannot collide
+with theirs. One way to do that is
+[conda](https://docs.conda.io/projects/conda/en/stable/user-guide/getting-started.html):
+
+```bash
+conda create -n moseq2-app "python>=3.10,<3.15"
+conda activate moseq2-app
+python -m pip install moseq2-app
+```
+
+Any environment with Python 3.10 or newer works just as well.
 
 ## Verification
 
