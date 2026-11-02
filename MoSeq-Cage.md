@@ -42,7 +42,7 @@ Then, slide four inside corner brackets into those beams (these tighten with a 1
 
 ![](https://github.com/dattalab/moseq2-docs/blob/master/media/images/cage/inside_corner_bracket_install.JPG)
 
-Next, assemble the tube bracket -- this will hold a tube that the Kinect will be secured to. Slide two nuts (80/20 part #3202) into an 18.5" (47cm) 80/20 beam, then secure the bracket to the beam:
+Next, assemble the tube bracket -- this will hold a tube that the Kinect will be secured to. Slide two nuts (80/20 part #3202) into an 18.5" (47cm) 80/20 beam, then secure the bracket to the beam with two 1/4-20 × 0.875" screws (80/20 part #3068). A 0.75" screw only reaches about two threads into the nut here:
 
 ![](https://github.com/dattalab/moseq2-docs/blob/master/media/images/cage/tube_holder.jpg)
 
