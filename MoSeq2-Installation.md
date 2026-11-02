@@ -28,6 +28,8 @@ python -m pip install moseq2-app
 
 Any environment with Python 3.10 or newer works just as well.
 
+If a fresh install fails, or behaves differently, after one of MoSeq2's dependencies publishes a new release, you can install exactly the versions that release of MoSeq2 was tested with. Each release on GitHub carries one constraints file per operating system and Python version; pass yours to pip, for example `python -m pip install moseq2-app==1.5.0 -c https://github.com/dattalab/moseq2-app/releases/download/v1.5.0/constraints-linux-py3.12.txt`.
+
 ## Verification
 
 ```bash

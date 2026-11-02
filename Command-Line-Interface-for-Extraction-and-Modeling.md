@@ -108,7 +108,7 @@ If everything worked, you should see an extraction movie that looks like the fol
 [[https://github.com/dattalab/moseq2-docs/blob/master/media/videos/good_recording.gif]]
 
 
-You can run the following command to extract the sessions sequentially. If your depth file extension is not `.dat`, you can specify your file extension using `--extensions` flag, eg `--extensions .avi`. If you use the interactive arena detection tool to find the parameters for each sessions, use `--config-file ./<base_dir>/session_config.yaml` instead of `--config-file ./<base_dir>/config.yaml`.
+You can run the following command to extract the sessions sequentially. If your depth file extension is not `.dat`, you can specify your file extension using `--extensions` flag, eg `--extensions .avi`. If you use the interactive arena detection tool to find the parameters for each session, pass `--config-file ./<base_dir>/config.yaml` as well: the tool writes the path of `session_config.yaml` into it (`session_config_path`), and `batch-extract` takes each recording's arena tool settings from its entry there.
 
 ```
 moseq2-extract batch-extract <base_dir> --config-file ./<base_dir>/config.yaml

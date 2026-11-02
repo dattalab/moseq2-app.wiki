@@ -87,7 +87,7 @@ This dataframe contains the following columns:
 | group                | the assigned experimental group                                                       | NA           |
 | uuid                 | session uuid assigned during extraction                                               | NA           |
 | h5_path              | extraction h5 file path                                                               | NA           |
-| timestamps           | frame timestamp                                                                       | seconds      |
+| timestamps           | frame timestamp                                                                       | milliseconds |
 | frame index          | index of the frame in the recording                                                   | NA           |
 | SessionName          | name of the session pulled from the metadata.json file                                | NA           |
 | SubjectName          | name of the subject/mouse pulled from the metadata.json file                          | NA           |
@@ -141,7 +141,7 @@ This dataframe contains the following columns:
 | width_mm          | mouse width                                                      | mm           |
 | width_px          | mouse width                                                      | pixels       |
 | dist_to_center_px | distance between mouse center and arena center                   | pixels       |
-| timestamps        | averge frame timestamp in the syllable                           | seconds      |
+| timestamps        | averge frame timestamp in the syllable                           | milliseconds |
 | frame index       | average index of the frames in the syllable                      | NA           |
 | usage             | the probability a syllable is used                               | NA           |
 | duration          | average syllable duration                                        | seconds      |

@@ -360,17 +360,23 @@ Parameters will be added to this file as you progress through the notebook.
 The config file can be used to run an identical pipeline in future analyses.
 
 ### session-config.yaml
-The notebook generates a `session-config.yaml` that holds all configurable extraction parameters for each session.
-Each session contains the same parameters as in the `moseq2-extract` section of the [example config file](https://github.com/dattalab/moseq2-app/blob/release/example_files/config.yaml).
-During initialization, the depth of the bucket in each session gets detected and the values are stored in `session-config.yaml`.
-If you use the Interactive ROI Detection Tool to configure parameters for specific sessions, the new parameters are stored in`session-config.yaml`. 
+The Interactive Arena Detection Tool generates a `session_config.yaml` with one entry per recording.
+An entry starts as a copy of `config.yaml`, taken when the tool first lists the recording, with the camera parameters detected for that recording.
+When you save a session's parameters in the tool, they are stored in its entry.
+Running the tool again keeps the saved entries and adds entries only for recordings it has not listed yet.
+
+Extraction takes from a recording's entry only the settings the tool sets (arena detection, mouse height, crop size, the cleaning filters, noise tolerance, the tracking model, flip smoothing, compression, chunk overlap and the camera formats), and every other setting, such as `flip_classifier` or `frame_trim`, from `config.yaml`.
+Where an entry holds a different value for one of those other settings, extraction prints a line naming the recordings, the setting and both values.
+A recording without an entry is extracted with `config.yaml`.
+
+Each entry is named by its session folder's name. When two session folders share a name (`GroupA/mouse1` and `GroupB/mouse1`), each is named by its path below the project folder.
 
 The file structure looks like the following:
 ```
 session1_name:
     moseq2_extract_parameter1: value1
     moseq2_extract_parameter2: value2
-session2_name:
+GroupA/mouse1:
     moseq2_extract_parameter1: value1
     moseq2_extract_parameter2: value2
 ```

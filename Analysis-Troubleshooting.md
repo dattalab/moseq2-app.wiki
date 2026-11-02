@@ -3,17 +3,13 @@
 
 **Q: My ROI is not being detected at all, what parameters do I change to fix this?**   
 *A: Edit the following configuration parameters to control how the ROI is being computed:*
- - Set the `camera_type` to `'manual'`.
  - Increase the `noise_tolerance` for more depth values to be counted in the depth range (included in the ROI).
- - Edit the `bg_roi_weights` to accept larger depth value regions. The `bg_roi_weights` parameters is a 3-tuple describing `(area, extent, dist)`.
+ - Edit the `bg_roi_weights` to accept larger depth value regions. The `bg_roi_weights` parameters is a 3-tuple describing `(area, extent, dist)`. Weights you set are kept whatever the `camera_type`.
     - Increase the `area` value to be less restrictive.
     - Set the `dist` value to equal the number of corners (1 for circular arenas), and
     - Scan the extent values `[0.1, 1, 2, 4, 10]`, sticking with the value that yields the best ROI.  
-- To edit the parameters in the Jupyter Notebook, use the following example template (as seen in the Interactive ROI Tool Cell):
-`config_data['camera_type'] = 'manual'`
-`config_data['noise_tolerance'] = 100`
-`config_data['bg_roi_weights'] = (1, .1, 1)`
-- To edit the parameters using the CLI, using the parameter flags `--camera-type manual`, etc.
+- To edit the parameters in the Jupyter Notebook, check "Show advanced arena mask parameters" in the Interactive Arena Detection Tool, change them there, and save the session's parameters.
+- To edit the parameters using the CLI, use the parameter flags, for example `--noise-tolerance 100 --bg-roi-weights 1 0.1 1`.
 
 ***
 

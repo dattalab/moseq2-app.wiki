@@ -243,7 +243,7 @@ We typically use the `area_mm` scalar to inspect the distribution of mouse sizes
 Additionally, you can look at the length, width, and height of the mouse across sessions and those metrics should also be similar. Otherwise, the data should be preprocessed before the modeling step.
 
 If you see sessions with very low average velocity, you may want to further examine the extracted data and/or exclude the sessions in the modeling step.
-This only becomes an issue during the modeling step if you see the following error: `numpy.linalg.LinAlgError: Matrix is not positive definite`.
+This only becomes an issue during the modeling step if the fit stops with `ModelNaNError` ("The model fit stopped after sweep N of M: the model holds NaNs").
 This error is described in more detail [below](#Potential-errors-running-the-model).
 
 There are two columns of plots, one plotting the mean scalar value on the left, and one column plotting the standard deviation of the scalar value on the right.
@@ -365,7 +365,7 @@ For final model fitting, set `kappa` to the chosen value and fit for ~1000 itera
 - `config_data['select_groups']` is a boolean that specifies whether specific groups are modeled. `config_data['select_groups'] - False` means all data as is in moseq2-index.yaml are modeled.
 
 - `config_data['cluster_type']` specifies the platform the modeling process runs on. `config_data['cluster_type'] = 'local'` means the training is run locally. We currently also supported `config_data['cluster_type'] = 'slurm'`.
-- `config_data['ncpus']`  specifies the number of cpus used in the model training. `config_data['ncpus'] = 0` means all the CPU cores will be used.
+- `config_data['ncpus']` specifies the number of CPUs each kappa-scan job requests on Slurm (`sbatch -c`). `config_data['ncpus'] = 0` requests 8. It does not change the CPUs a single model fit uses.
 
 <!-- TODO: turn into table and break out some of the more wordy sections into their own paragraph beneath the table -->
 ### Advanced model parameters - hold out parameters
@@ -414,7 +414,7 @@ You can find the file structure after fitting the AR-HMM model [here](https://gi
 
 ### Potential errors running the model
 
-`numpy.linalg.LinAlgError: Matrix is not positive definite`: this error can sometimes occur if a mouse is too still in some of the sessions, or if it isn't detected in a significant number of frames, and thus is trying to fit the AR-HMM to sections of data that display no change.
+`ModelNaNError: The model fit stopped after sweep N of M: the model holds NaNs`: this error can occur if a mouse is too still in some of the sessions, or if it isn't detected in a significant number of frames, and thus the AR-HMM is fit to sections of data that display no change. No model file is written. The message says what to check and how to leave sessions out of the fit.
 
 ## Continue to the analysis notebook
 
